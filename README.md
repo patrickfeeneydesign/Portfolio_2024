@@ -6,7 +6,7 @@ The portfolio at [patrickfeeneydesign.com](https://patrickfeeneydesign.com). Pla
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home, as a cascade or a grid |
+| `index.html` | Home, as a cascade or a grid (phones open on the grid) |
 | `about.html` | About and experience |
 | `gaze24` `spec` `trust` `meta` `card` `path` `52` `gaze23` `pol` `tech` `goodluck` `un` `flag` `newtennant` `for` `aidiversity` `care` | One page per project |
 | `cardgame.html` | The Cast of Characters card deck |

@@ -63,7 +63,7 @@ h2 { font-size: clamp(34px, 4vw, 68px); }
 
 /* ---------- cover: poster ---------- */
 .poster { background: var(--ground); color: var(--on); padding: 14px var(--g) var(--g); }
-.poster h1 { margin: clamp(26px, 3vw, 52px) 0 clamp(36px, 5vw, 84px); max-width: 15em; text-wrap: pretty; }
+.poster h1 { margin: clamp(26px, 3vw, 52px) 0 clamp(36px, 5vw, 84px); max-width: 15em; text-wrap: wrap; }
 .poster h1:last-child { margin-bottom: clamp(10px, 1.6vw, 28px); }
 .poster-art { position: relative; }
 .poster-art > img { width: 100%; margin-inline: auto; }
@@ -94,7 +94,7 @@ h2 { font-size: clamp(34px, 4vw, 68px); }
 .hung { background: var(--paper); overflow: hidden; }   /* bunting, strung from edge to edge */
 .hung img { width: 100%; margin-bottom: -5.6vw; }
 .lead { background: var(--paper); padding: clamp(60px, 8vw, 140px) var(--g); position: relative; }
-.lead p.serif { font-size: clamp(27px, 3.15vw, 56px); line-height: 1.12; letter-spacing: -.022em; text-indent: var(--c4); max-width: 27em; }
+.lead p.serif { font-size: clamp(27px, 3.15vw, 56px); line-height: 1.12; letter-spacing: -.022em; text-indent: var(--c4); max-width: 27em; text-wrap: wrap; }   /* Safari's 'pretty' trips over an indent and over the black boxes, and breaks lines far too soon */
 .lead p.serif + p.serif { margin-top: .7em; text-indent: 0; margin-left: var(--c4); max-width: calc(27em - var(--c4) + 1.2em); }
 .lead .label { position: absolute; font: 400 13px/1.45 var(--mono); padding-top: .9em; width: 20%; }
 

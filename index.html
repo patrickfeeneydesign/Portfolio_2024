@@ -15,9 +15,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=af35f3e2">
+  <link rel="stylesheet" href="assets/css/site.css?v=b7829481">
   <link rel="stylesheet" href="assets/css/home.css?v=7c2ccd2c">
-  <script>document.documentElement.className = "js"; try { if (localStorage.getItem("view") === "grid") document.documentElement.className += " grid" } catch {}</script>
+  <script>/* phones open on the grid, everything else on the cascade, until the visitor picks one */
+    { let view; try { view = localStorage.getItem("view") } catch {}
+      view ||= matchMedia("(max-width: 760px), (hover: none) and (max-height: 500px)").matches ? "grid" : "cascade";
+      document.documentElement.className = view === "grid" ? "js grid" : "js"; }</script>
 </head>
 <body class="home" style="--ground:#f4f3ef;--paper:#f4f3ef">
   <a class="skip" href="#index">Skip to project index</a>
