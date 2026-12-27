@@ -27,6 +27,10 @@ The portfolio at [patrickfeeneydesign.com](https://patrickfeeneydesign.com). Pla
 | `assets/cards` | The character cards |
 | `assets/fonts` | Supply Mono. The other typefaces come from Adobe Fonts and Google Fonts |
 
+## Changing a stylesheet or script
+
+Browsers hold on to files for a while, so each page asks for them with a version on the end, such as `home.css?v=1a2b3c4d`. After editing a file in `assets/css` or `assets/js`, change its version (any new letters or numbers) in every page that uses it. Otherwise returning visitors can see the new page with the old styling.
+
 ## Adding a project
 
 1. Copy a project page, then change its words, pictures and the colours set on `<body>`.
