@@ -5,6 +5,7 @@
    Set on each .row:  --c project colour, --gap space below, --ink trims the blank sliver before the first letter,
                       --tx where a title on the right starts, --sx where an engraving near the middle starts.
    Sizes, when they differ from the defaults:  --fs cascade title, --mf the same on a phone, --gf grid title.
+   Set on each .snap: --x --y --w place and size, --ar its shape, --r tilt.
    Set on each .bit:  --x --y --w place and size in the cascade, --gw size in the grid, --c colour, --r turn. All in vw. */
 
 .home { --col: 33.3333vw; --tall: calc(var(--col) * 2022 / 1400); overflow-x: clip; }
@@ -17,9 +18,18 @@
 .hello h1 { position: absolute; left: var(--g); top: calc(56px + 1.6vw); font-size: 11.2vw; line-height: .84; letter-spacing: -.055em; }
 .hello h1 span { display: block; white-space: nowrap; }
 .bio { position: absolute; left: var(--g); bottom: var(--g); width: 48vw; display: grid; gap: clamp(16px, 2vw, 34px); justify-items: start; }
-.intro { font: 300 2.6vw/1.13 var(--serif); letter-spacing: -.024em; text-wrap: pretty; }
+.intro { position: relative; font: 300 2.6vw/1.13 var(--serif); letter-spacing: -.024em; text-wrap: pretty; }
 .intro a { font-style: italic; text-underline-offset: .12em; }
-.intro a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+.intro a:is(:hover, :focus-visible) { background: var(--c); text-decoration: none; outline: 0; }
+
+/* reach for one of its links and the project it leads to stands up above the sentence, level with the word (its left edge is
+   wherever it falls in the text), so nothing being read is ever covered */
+.bio:has(a:hover, a:focus-visible) { z-index: 4; }
+.peek { position: absolute; bottom: calc(100% + 1.1vw); width: calc(sqrt(var(--ar)) * 14vw); pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(1.8vw) scale(.88); transform-origin: 0 100%; transition: transform .45s cubic-bezier(.2, .9, .25, 1), opacity .15s, visibility 0s .15s; }
+.intro a:is(:hover, :focus-visible) .peek { visibility: visible; opacity: 1; transform: rotate(var(--r)); transition-delay: 0s; }
+.peek img { width: 100%; }
+.peek b { position: absolute; left: 0; bottom: -9px; background: var(--ink); color: var(--paper); font: normal 400 13px/1 var(--mono); letter-spacing: 0; white-space: nowrap; padding: 7px 9px 6px; }
+@media (hover: none), (max-width: 760px) { .peek { display: none; } }
 
 /* an invitation to the game, straight after the greeting and much quieter than it */
 .dare { position: absolute; left: var(--g); top: calc(56px + 1.6vw + 18.8vw + 1.3vw); display: flex; align-items: center; gap: 12px; text-decoration: none; font: 360 clamp(20px, 2.08vw, 38px)/1 var(--serif); letter-spacing: -.018em; }
@@ -82,7 +92,7 @@ html:not(.js) .views { display: none; }
 .what > span { overflow: hidden; font: 400 14px/1.5 var(--mono); }
 .what i { display: block; font-style: normal; transform: translateY(110%); opacity: 0; transition: transform .45s cubic-bezier(.5, 0, .15, 1) .12s, opacity .3s .12s; }
 .what i:first-child { margin-top: calc(var(--fs) * .17vw); }
-.row:has(h2 a:hover, h2 a:focus-visible, .print:hover) {
+.row:has(h2 a:hover, h2 a:focus-visible, .print:hover, .snap:hover) {
   & h2 span::before { transform: none; transition-delay: 0s; }
   & h2 a { color: var(--t); transition-delay: 0s; }
   & .what { grid-template-rows: 1fr; transition-delay: 0s; }
@@ -103,14 +113,20 @@ html:not(.js) .views { display: none; }
 @media (min-width: 761px) and (max-width: 1180px) { .bit { scale: .78; } }
 @media (min-width: 761px) and (max-width: 900px) { .bit { scale: .64; } }
 
-/* ---------- loose things: prints and shapes can be picked up ---------- */
-.print, .bit { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* ---------- a picture from the project, tilted and lapping over the edge of its engraving ---------- */
+.snap { position: absolute; left: calc(var(--x) * 1vw); top: calc(var(--y) * 1vw); width: calc(var(--w) * 1vw); aspect-ratio: var(--ar); z-index: 2; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(calc(var(--r) + var(--turn, 0deg))); transition: transform 1.9s cubic-bezier(.5, 0, .15, 1) .05s, opacity .45s .05s; }   /* the engraving's own pace */
+.snap.set { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.snap img { width: 100%; height: 100%; pointer-events: none; }
+.js .snap:not(.in) { opacity: 0; transform: translateY(3vw); }   /* it rises into place as soon as it comes into view */
+
+/* ---------- loose things: engravings, pictures and shapes can be picked up ---------- */
+.print, .snap, .bit { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .held { transition: none !important; cursor: grabbing !important; }
 .row:has(.moved), .hello:has(.moved) { z-index: 3; }
 .row:has(.held), .hello:has(.held) { z-index: 9; }
 @media (hover: hover) {
-  .print:hover > img, .bit:hover > svg { animation: wiggle .55s cubic-bezier(.3, .6, .4, 1); }
-  .held > * { animation: none !important; }
+  .print:hover img, .snap:hover img, .bit:hover > svg { animation: wiggle .55s cubic-bezier(.3, .6, .4, 1); }
+  .held * { animation: none !important; }
 }
 @media (hover: none) { .bit.in > svg { animation: wiggle .7s .3s cubic-bezier(.3, .6, .4, 1); } }
 @keyframes wiggle { 0%, 100% { rotate: 0deg; } 22% { rotate: calc(var(--shake, 1) * -1.3deg); } 48% { rotate: calc(var(--shake, 1) * 1deg); } 74% { rotate: calc(var(--shake, 1) * -.5deg); } }
@@ -133,7 +149,7 @@ html:not(.js) .views { display: none; }
 @media (max-width: 760px) {
   .home { --col: 78vw; --far: .55; }
   .hello, .row { height: auto; display: flow-root; }
-  .hello { padding-top: 74px; padding-bottom: 19vw; margin: 0; }
+  .hello { padding-top: 74px; padding-bottom: 7vw; margin: 0; }
   .hello h1 { position: static; font-size: 17.4vw; padding: 0 var(--g); }
   .bio { position: static; display: block; width: auto; }
   .intro { font-size: 7.1vw; line-height: 1.12; padding: 7vw var(--g) 6.4vw; }
@@ -145,7 +161,10 @@ html:not(.js) .views { display: none; }
   .slot { position: relative; height: var(--tall); left: 0 !important; }
   .flush .slot { left: 5vw !important; }
   .m .slot { left: 11vw !important; }
-  .r .slot, .hello .slot { left: 22vw !important; }
+  .r .slot { left: 22vw !important; }
+  /* the portrait keeps to the greeting, exactly as tall as its two lines, so it is never taken for a project */
+  .hello .slot { position: absolute; top: calc(74px - 1.2vw); left: auto !important; right: 3vw; width: 19vw; height: calc(19vw * 2022 / 1400); }
+  .hello .print { --far: .32; }
   .row { padding-bottom: 15vw; margin-bottom: 0; }
   .row.row .title { transform: none; position: relative; inset: auto; display: block; padding: 8.6vw var(--g) 0; font-size: calc(var(--mf) * 1vw); }
   .title h2 { line-height: .86; }
@@ -157,7 +176,10 @@ html:not(.js) .views { display: none; }
   .bit:last-of-type { display: block; --w: 15; width: 15vw; left: 81.5vw; top: 5vw; }
   .r .bit:last-of-type { left: 3.5vw; }
   .m .bit:last-of-type { display: none; }
-  .hello .bit:last-of-type { left: 4vw; top: auto; bottom: 21vw; }
+  .hello .bit:last-of-type { display: none; }
+
+  .snap { width: calc(var(--w) * 1.8vw); left: auto; right: 3vw; top: calc(var(--tall) - var(--w) * 1.8vw / var(--ar) - 5vw); }
+  .r .snap { right: auto; left: 3vw; }
 
   .index { padding-top: 6vw; }
   .index h2 { font-size: 17.4vw; }
@@ -167,8 +189,8 @@ html:not(.js) .views { display: none; }
 }
 
 /* ---------- grid view ----------
-   No pictures. Each project is its two paper shapes over its title, and the whole cell is the link. Reach for it and the
-   shapes each make their own small move, the title is marked and the byline comes up. Nothing here is loose */
+   Each project is its two paper shapes over its title, and the whole cell is the link. Reach for it and the shapes each make
+   their own small move, the title is marked, the byline comes up and its picture trails the pointer. Nothing here is loose */
 .grid .tip, .grid .rows .slot { display: none; }
 .grid .print { cursor: pointer; } .grid .bit { cursor: default; }
 .grid .rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; column-gap: 2.2vw; row-gap: calc(5.4vw + 40px); padding: 2.6vw var(--g) calc(3vw + 34px); }
@@ -199,6 +221,13 @@ html:not(.js) .views { display: none; }
   .grid .hello .slot { left: auto; right: 4.4vw; width: 27vw; height: 39vw; }   /* a smaller portrait, so the work starts sooner */
   .grid .hello .print { --far: .81; }
 }
+
+/* the picture travels with the pointer, to the side of its own words. home.js says where, and when it is .shown */
+.grid .rows .snap { position: fixed; left: 0; top: 0; z-index: 6; width: calc(sqrt(var(--ar)) * 17vw); opacity: 0; pointer-events: none; transform: none; transition: opacity .2s; }
+.grid .rows .row:has(.snap.shown) { z-index: 4; }
+.grid .rows .snap img { scale: .82; transition: scale .5s cubic-bezier(.2, .9, .25, 1), rotate .5s cubic-bezier(.2, .9, .25, 1); }
+.grid .rows .snap.shown { opacity: 1; }
+.grid .rows .snap.shown img { scale: 1; rotate: calc(var(--r) * .7 + var(--lean, 0) * 1deg); }
 
 /* every shape has a move of its own; the second of each pair answers a moment later */
 .grid .rows .bit svg, .grid .rows .bit svg * { transition: transform .75s cubic-bezier(.3, 1.35, .45, 1) var(--late, 0s); }
@@ -242,7 +271,7 @@ html:not(.js) .views { display: none; }
 /* shapes and titles fly between the two views */
 .flying::view-transition-group(*) { animation-duration: .95s; animation-timing-function: cubic-bezier(.6, 0, .1, 1); }
 .flying::view-transition-old(*), .flying::view-transition-new(*) { animation-duration: .95s; }
-.flying .print, .flying .bit { transition: none !important; }
+.flying :is(.print, .snap, .bit) { transition: none !important; }
 .flying::view-transition-old(.name) { display: none; }   /* a title is only ever drawn once in flight */
 .flying::view-transition-new(.name) { animation: none; opacity: 1; }
 .flying .bar { view-transition-name: bar; }
@@ -250,15 +279,24 @@ html:not(.js) .views { display: none; }
 .flying .views button:first-of-type { view-transition-name: to-cascade; }
 .flying .views button:last-of-type { view-transition-name: to-grid; }
 
-@media (hover: none) { .grid .rows .what { position: static; } .grid .rows { row-gap: 5.4vw; } .grid .rows .what i + i { display: none; } }
+/* No pointer to follow, on phones and touch screens: every picture is simply there, tilted, standing up behind its shapes.
+   --k is one hundredth of the page on a tablet and about twice that on a phone, where there are two columns and not four */
+@media (hover: none), (max-width: 760px) {
+  .grid .rows { --k: 1vw; row-gap: 6vw; }
+  .grid .rows .row { padding-top: calc(13.4 * var(--k)); }
+  .grid .rows .snap { position: absolute; z-index: -1; left: auto; right: 0; top: calc(17.6 * var(--k)); width: calc(min(sqrt(var(--ar)) * 17.4, 22, var(--ar) * 16.6) * var(--k)); opacity: 1; transform: translateY(-100%) rotate(var(--r)); transition: none; }
+  .grid .rows .snap img { scale: 1; }
+  .grid .rows .row:last-child .snap { left: 0; right: auto; }
+  .grid .rows .what { position: static; }
+  .grid .rows .what i + i { display: none; }
+}
 
 /* ---------- phones, grid ---------- */
 @media (max-width: 760px) {
-  .grid .rows { grid-template-columns: 1fr 1fr; column-gap: 5vw; row-gap: 11vw; padding: 4vw 16px 10vw; }
+  .grid .rows { --k: 1.94vw; grid-template-columns: 1fr 1fr; column-gap: 5vw; row-gap: 12vw; padding: 5vw 16px 10vw; }
   .grid .rows .row { grid-template-rows: 19.5vw auto; column-gap: 2.4vw; }
   .grid .rows .bit { width: calc(var(--gw) * 1.95vw); }
   .grid .rows .row .title { font-size: calc(var(--gf) * 1.86vw); padding-top: 5.4vw; }
-  .grid .rows .what { position: static; padding-top: 1.8vw; }
+  .grid .rows .what { padding-top: 1.8vw; }
   .grid .rows .what > span { font-size: 13px; }
-  .grid .rows .what i + i { display: none; }
 }

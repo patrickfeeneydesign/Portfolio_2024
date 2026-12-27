@@ -23,6 +23,7 @@ The portfolio at [patrickfeeneydesign.com](https://patrickfeeneydesign.com). Pla
 | `assets/js` | `site.js` for project pages, then `home.js`, `game.js` and `cards.js` |
 | `assets/img/<page>` | Pictures, in a folder named after the page that uses them. `-s` and `-m` are smaller copies for smaller screens, `-still` is the first frame of an animation |
 | `assets/img/etchings` | The striped engravings |
+| `assets/img/heroes` | The small tilted pictures on the home page, one per project |
 | `assets/cards` | The character cards |
 | `assets/fonts` | Supply Mono. The other typefaces come from Adobe Fonts and Google Fonts |
 
