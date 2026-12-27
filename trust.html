@@ -1,578 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trust Fall</title>
-    <meta name="description" content="Patrick Feeney Designer">
-    <link rel="icon" href="img/black_circle.png" type="image/png">
-    <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
-    <link rel="stylesheet" href="https://use.typekit.net/kyu3tgb.css">
-    <style>
-
-html, body {
-    overflow-x: hidden;
-}
-@-moz-document url-prefix() {
-    /* Your specific styles for Firefox go here */
-    .band h1 {
-        line-height: 65pt;
-    }
-    .band h3 {
-        line-height: 35pt;
-
-    }
-}
-
-
-
-    /* MAIN HEADER */
-    header {
-    position: fixed;
-    text-align: left;
-     border-radius: 0 0 40px 40px;
-     background-color:  rgb(194, 88, 255);
-     right: -9vw;
-     top: -0.1vw;
-    margin: 0;
-    padding: 0;
-    z-index: 1000;
-}
-
-    /* MAIN HEADER */
-    header.firstpage {
-        position: fixed;
-        text-align: left;
-        margin: 0;
-        height: 3vw;
-        padding-left: 1vw;
-        padding-right: 10vw;
-        padding-top: 0.8vw;
-        padding-bottom: 0.8vw;
-        z-index: 4000;
-        align-content: center;
-    }
-
-
-header img {
-    height: 1vw;
-    width: auto;
-    filter: invert(100%);
-    padding: 0 0 0 1vw;
-    -moz-transition: all 0.3s; /* Mozilla specific transition */
-    transition: all 0.3s;
-}
-
-
-
-
-        body {
-            font-family: tt-commons-pro, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #eeeeee;
-            scrollbar-width: none; /* For Firefox */
-        }
-
-        #backButton {
-            position: fixed;
-            padding: 1vw 1.5vw;
-            top: 0;
-            left: 0;
-            font-size: 1.2vw;
-            font-weight: 700;
-            background-color: #c258ff;
-            color: rgb(20, 20, 20);
-            border: none;
-            cursor: pointer;
-            z-index: 1000; /* Ensures the button is above other elements */
-        }
-
-
-    .band {
-        width: 100vw;
-        height: 7vw;
-        background-color: rgb(18, 18, 18);
-        margin: 0;
-        padding: 8vh 15vh 15vh 25vh;
-    }
-
-    .band h3 {
-        font-weight: 200;
-        margin: 0;
-        padding: 0;
-        font-size: 3vh;
-        color: #eeeeee;
-    }
-
-    .band h1 {
-        font-weight: 500;
-        font-size: 6vh;
-        padding: 0;
-        margin: 0;
-        color: #eeeeee;
-    }
-    .band h2 {
-        font-weight: 400;
-        padding: 0.7vh 0 0 0;
-        margin: 0;
-        font-size: 3vh;
-        color: rgb(194, 88, 255);
-    }
-#blue h2 {
-    color: rgb(194, 88, 255);
-
-}
-
-.band a {
-    margin: 0;
-    text-decoration: none;
-    color: #706700;
-}
-
-
-article {
-        background-color: #eeeeee;
-        padding:  8vw 45vw 8vw 8vw;
-    }
-
-    article p {
-        font-size: 1.1vw;
-        line-height: 1.9vw;
-    }
-
-article h2 {
-    font-weight: 600;
-}
-
-
-
-
-
-.splash {
-   
-   background-color: rgb(18, 18, 18);
-   padding: 7vw 8vw;
-   color: #eeeeee;
-}
-
-.splash h1 {
-   font-weight: 500;
-   font-size: 3vw;
-   line-height: 4.4vw;
-}
-
-.splash p {
-
-   font-weight: 300;
-   font-size: 1.7vw;
-   line-height: 0;
-    color: #c258ff;
-}
-
-
-
-
-.bodyimg {
-    display: flex; /* Use flexbox for centering */
-    justify-content: center; /* Center horizontally */
-    align-items: center; /* Center vertically */
-    width: 100vw; /* Full viewport width */
-    height: 100vh; /* Fixed height */
-    overflow: hidden; /* Prevent overflow */
-    position: relative; /* Ensure proper positioning */
-    margin: 0; /* Remove margin */
-    padding: 5vw 0 5vw 0;
-    background-color: rgb(0, 0, 0);
-}
-
-.bodyimg img {
-    height: 70%; /* Fixed height */
-    width: auto; /* Automatically scale width relative to height */
-    object-fit: contain; /* Maintain aspect ratio and prevent distortion */
-    transition: transform 3s ease; /* Smooth transition for transform property */
-}
-
-.bodyimg img.zoom-effect {
-    transform: scale(1.1); /* Scale up to 120% */
-}
-
-
-
-
-
-
-   /* Footer */
-   footer {
-        background-color: #1d1c1c;
-        height: 3.5vw;
-        width: 32vw;
-        position: fixed;
-        bottom: 0;
-       left: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 1000;
-        color: #e0e0e0;
-        border-radius: 0px 30px 0 0;
-        
-    }
-    
-    .social-icons {
-        display: flex;
-        gap: 20px;
-
-    }
-    
-    .social-icons a img {
-        height: 1.2vw;
-        width: auto;
-        padding-left: 1vw;
-        padding-right: 1vw;
-        /* filter: invert(100%); */
-    }
-
-    
-
-    .footer-text {
-        color: #e0e0e0; /* Text color for readability on dark background */
-        font-size: 0.7vw; /* Adjusted to fit the smaller footer height on desktop */
-        text-align: right; /* Text aligned to the left */
-        padding-left: 2vw;
-        font-weight: 300;
-    }
-    footer.black-background .footer-text {
-        color: #161717; /* Sets the text color to white when within a 'white-background' footer */
-    }
-
-
-
-
-    .band2 {
-            width: 100vw;
-            height: 3vw;
-            background-color: rgb(18, 18, 18);
-            margin: 0;
-            padding: 5vh 15vh 24vh 8vw;
-        }
-
-        .band2 h3 {
-            font-weight: 200;
-            margin: 0;
-            padding: 0;
-            font-size: 3vh;
-            color: #eeeeee;
-        }
-
-        .band2 h1 {
-            font-weight: 500;
-            font-size: 6vh;
-            padding: 0;
-            margin: 0;
-            color: #eeeeee;
-        }
-
-        .band2 h2 {
-            font-weight: 400;
-            padding: 1vh 1.6vh 1vh 2vh;
-            margin: 2vh 0 0 0;
-            width: fit-content;
-            border-radius: 40px;
-            font-size: 2vh;
-        }
-
-        .band2 h2:hover {
-            border: none !important;
-            color:rgb(26, 26, 26) !important;
-            background-color: rgb(235, 235, 235) !important;
-        }
-
-        .band2 a {
-            margin: 0;
-            text-decoration: none;
-            color: #706700;
-        }
-
-
-
-
-
-/* Mobile Styles */
-@media (max-width: 600px) {
-    html, body {
-        overflow-x: hidden;
-    }
-
-    body {
-        font-size: 4vw; /* scale text for mobile */
-        line-height: 1.4;
-    }
-
-    .bodyimg img {
-        width: 100vw;
-    }
-
-    .bodyimg {
-        height: 40vh;
-    }
-
-
-    header.firstpage {
-        height: auto;
-        padding: 2vw;
-        right: 0;
-        top: 0;
-        border-radius: 0;
-    }
-
-    header img {
-        height: 3vw; 
-        width: auto;
-    }
-
-    #backButton {
-        font-size: 4vw;
-        padding: 2vw;
-    }
-
-    .band {
-        padding: 10vw 15vw;
-        height: auto;
-    }
-    .band h1 {
-        font-size: 5vw;
-        line-height: 1.2;
-    }
-    .band h2, .band h3 {
-        font-size: 4vw;
-    }
-
-    article {
-        padding: 10vw;
-    }
-
-    article p {
-        font-size: 4vw;
-        line-height: 1.5;
-        font-weight: 300;
-    }
-
-    .splash {
-        padding: 10vw ;
-    }
-    .splash h1 {
-        font-size: 5vw;
-        line-height: 1.3;
-    }
-    .splash p {
-        font-size: 4vw;
-        line-height: 1.2;
-    }
-
-    /* Ensure images fill at least 35% of viewport width */
-    .draggable,
-    .draggable img {
-        width: 55vw !important;
-        height: auto !important;
-    }
-
-    .toggle-button1, .toggle-button2 {
-        font-size: 3vw;
-        padding: 2vw 9vw 2vw 4vw;
-    }
-
-    /* Footer adjustments */
-    footer {
-        width: 100%;
-        height: 5vh;
-        border-radius: 0;
-        padding: 3vw;
-        gap: 2vw;
-        position: relative;
-    }
-
-    .social-icons a img {
-        height: 3vw;
-    }
-
-    .footer-text {
-        font-size: 2vw;
-    }
-
-    .info-text {
-        font-size: 2.5vw;
-        padding: 2.3vw;
-        z-index: 1000;
-    }
-    .band2 {
-                padding: 10vw 5vw;
-                height: auto;
-            }
-            .band2 h1 {
-                font-size: 5vw;
-                line-height: 1.2;
-            }
-            .band2 h2, .band h3 {
-                font-size: 4vw;
-                width: fit-content;
-            }
-}
-
-
-
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trust Fall | Patrick Feeney Design</title>
+  <meta name="description" content="A game exploring how organisational trust can be built, broken and repaired.">
+  <meta property="og:title" content="Trust Fall | Patrick Feeney Design">
+  <meta property="og:description" content="A game exploring how organisational trust can be built, broken and repaired.">
+  <meta property="og:image" content="https://patrickfeeneydesign.com/assets/img/trust/hero.webp">
+  <meta property="og:url" content="https://patrickfeeneydesign.com/trust.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/star.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
-    <button id="backButton" onclick="history.back();">&#x2B05;</button>
-
-    <header tabindex="0" aria-label="Home Button" class="firstpage">
-        <a href="index.html" style="display: inline-block; cursor: pointer;">
-            <img class="mobilehide" src="img/logo.png">
-        </a>
+<body style="--ground:#c79bff;--second:#1a1c1c;--paper:#f8f2fd">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="bar" aria-label="Main">
+    <a href="index.html">Patrick Feeney</a>
+    <ul><li><a href="index.html">Work</a></li><li><a href="index.html#index">Index</a></li><li><a href="about.html">About</a></li></ul>
+  </nav>
+  <main id="main">
+    <header class="poster">
+      <div class="meta"><p class="tag">Interaction design</p><p>Accenture, Human Sciences Studio</p><p>100 Archive, 2023</p><p>Trust Fall</p></div>
+      <h1>Trust Fall <span class="chip w" aria-hidden="true"></span> is a game exploring how <span class="chip" aria-hidden="true"></span> organisational trust can be built, broken <span class="chip n" aria-hidden="true"></span> and&nbsp;repaired.</h1>
+      <div class="poster-art"><img src="assets/img/trust/hero.webp" srcset="assets/img/trust/hero-s.webp 800w, assets/img/trust/hero-m.webp 1600w, assets/img/trust/hero.webp 1920w" sizes="100vw" width="1920" height="877" alt="Close view of the Trust Fall floor mat, magenta cage and black marbles" style="--n:1920" data-zoom></div>
+      <div class="poster-foot"><p class="mono">Official Selection, 100 Archive, 2023</p><p>An exercise in self-reflection, Trust Fall asks industry professionals to place their organisation under the microscope when it comes to building and maintaining trustworthy practices.</p><p class="mono end">Shortlisted, IDI Awards, 2024</p></div>
     </header>
-
-
-    <div class="band">
-        <h3>Interaction Design</h3>
-        <h1>Trust Fall | The Game</h1>
-        <h2>Accenture, Human Sciences Studio</h2>
-
-    </div>
-
-
-    <figure class="bodyimg">
-        <img src="img/Slide10.webp" alt="Gallery Image">
-    </figure>
-
-
-
-    <article class="splash">
-        <p>Outline</p>
-        <h1>Trust Fall is a game exploring how organizational trust can be built, broken & repaired.</h1>
-    </article>
-
-
-        <article>
-            <h2>Introduction</h2>
-            <p>
-                An exercise in self- reflection, Trust Fall asks industry professionals to place their organisation
-                under the microscope when it comes to building and maintaining trustworthy
-                practices. Inspired by KerPlunk, a game of dexterity in which a collection of
-                marbles is held in place by a nest of straws, this giant version asks players to
-                consider a piece of technology – such as a product or service – and explore
-                the importance of earning and maintaining trust.
-            </p>
-            <p>
-                <em>Official Selection | 100 Archive | 2023
-                    <br>
-                    Shortlisted | IDI Awards | 2024
-                </em>
-            </p>
-        </article>
-
-
-
-            <figure class="bodyimg">
-                <img src="img/top+down.png" alt="Gallery Image">
-            </figure>
-
-
-            <article>
-                <p>
-                    The sticks represent some of the core foundations of trustworthy technology: Data Protection, Ethics,
-                    Inclusivity, and Transparency. The balls themselves symbolize the trust, precariously supported by these
-                    foundations. As players progress, they face rapid-fire questions about organizational policy, design, and
-                    public perception. For each pain point or unclear answer, players must remove three sticks, watching their
-                    trust fall in the process. At the game’s conclusion, you get a review of your processes to help fortify success
-                    or address issues. Because, in real life, you rarely get a second go.
-                </p>
-            </article>
-
-
-            <figure class="bodyimg">
-                <img src="img/Slide12.jpeg" alt="Gallery Image">
-            </figure>
-            
-            <article>
-                <h2>Creative Development</h2>
-                <p>
-                    The concept for Trust Fall emerged during a creative team sprint, where we explored innovative
-                    ways to represent both the fragility of trust, and how it can be built and supported over time.
-                    The visual identity I created was inspired by the game itself, riffing on the intersection between
-                    the foundations of trust and the gaps that inevitably occur. To enhance the game, we also
-                    developed a digital app that accompanies the physical setup. This app allows users to answer
-                    questions in real-time and receive a personalised printout of their results to take with them.
-                    This project was awarded a place in the 100 archive for its design excellence.
-                </p>
-            </article>
-
-            <figure class="bodyimg">
-                <img src="img/Slide8.jpeg" alt="Gallery Image">
-            </figure>
-
-            <article>
-                <h2>Engaging Audiences</h2>
-                <p>
-                    I ran this engagement with a variety of cross-industry Accenture clients to pinpoint their
-                    organisational weaknesses, potential threats to public trust & safety, and socialise the
-                    themes and methodologies of the Human Sciences Studio. Most notably, I ran a session
-                    with a C-Suite member of a Global South CSO. We used the game to analyse the potential
-                    harms of using AI chatbots to augment support for victims of gender based violence.
-                </p>
-            </article>
-
-            <div class="band2">
-                <h1>Explore The Design Process</h1>
-                <a href="trustpro.html" ><h2 style="color:#c258ff;  border: 1px solid #c258ff;">Explore</h2></a>
-            </div>
-
-            <footer>
-                <div class="social-icons">
-                    <a href="https://www.instagram.com/patrickfeeneydesigner/" target="_blank" aria-label="Instagram" role="link">
-                        <img src="img/instagram-icon.png" alt="Link to Instagram page" tabindex="0">
-                    </a>
-                    <a href="mailto:patfeeney1098@gmail.com" target="_blank" aria-label="Email" role="link">
-                        <img src="img/email.png" alt="Email Me" tabindex="0">
-                    </a>
-                </div>
-                <div class="footer-text">
-                    &copy; Patrick Feeney Design 2024 | All rights reserved
-                </div>
-            </footer>
-
-
-            
-<!--
-            <img src="img/37377337.png" alt="Gallery Image">
-            <img src="img/gaze large format.png" alt="Gallery Image">
-            <img src="img/GAZE_01.png" alt="Gallery Image">
-            <img src="img/GAZE-Poster-2021-81.png" alt="Gallery Image">
-            <img src="img/gazefilm.gif" alt="Gallery Image">
-            <img src="img/IMG_7865cover-4-4.jpg" alt="Gallery Image">
-             -->
-
-
-
-
-             <script>
-                document.addEventListener("scroll", function() {
-                    const images = document.querySelectorAll('.bodyimg img'); // Select all images within .bodyimg
-                    const windowHeight = window.innerHeight; // Get the viewport height
-                
-                    images.forEach(img => {
-                        const imgTop = img.getBoundingClientRect().top; // Get the top position of the image relative to the viewport
-                
-                        if (imgTop < windowHeight && imgTop > -img.height) {
-                            img.classList.add('zoom-effect'); // Add zoom effect if image is within the viewport
-                        } else {
-                            img.classList.remove('zoom-effect'); // Remove zoom effect if image is outside the viewport
-                        }
-                    });
-                });
-                </script>
-
-
+    <section class="lead">
+      <p class="label">Introduction</p>
+      <p class="serif">Inspired by KerPlunk, a game of dexterity in which a collection of marbles is held in place by a nest of straws, this giant version asks players to consider a piece of technology, such as a product or service, and explore the importance of earning and maintaining trust.</p>
+    </section>
+    <section class="split">
+      <figure style="--pos:43% 50%"><img src="assets/img/trust/top.webp" srcset="assets/img/trust/top-s.webp 800w, assets/img/trust/top.webp 1464w" sizes="50vw" width="1464" height="982" alt="Looking down into the cage as a hand reaches for the marbles" style="--n:1464" loading="lazy" data-zoom></figure>
+      <div class="body"><p class="mono">Sticks and marbles</p><div><h2>How it plays</h2>
+        <p>The sticks represent some of the core foundations of trustworthy technology: Data Protection, Ethics, Inclusivity, and Transparency. The balls themselves symbolise the trust, precariously supported by these foundations.</p>
+        <p>As players progress, they face rapid-fire questions about organisational policy, design, and public perception. For each pain point or unclear answer, players must remove three sticks, watching their trust fall in the process.</p>
+        <p>At the game’s conclusion, you get a review of your processes to help fortify success or address issues. Because, in real life, you rarely get a second go.</p>
+      </div></div>
+    </section>
+    <figure class="full"><img src="assets/img/trust/play.webp" srcset="assets/img/trust/play-s.webp 800w, assets/img/trust/play-m.webp 1600w, assets/img/trust/play.webp 2800w" sizes="100vw" width="2800" height="1426" alt="A player reaches up to remove sticks from the full-size game" style="--n:2800" loading="lazy" data-zoom><figcaption>The full-size game in play. © 2024 Accenture The Dock</figcaption></figure>
+    <section class="copy">
+      <h2>Creative development</h2>
+      <div class="body">
+        <p>The concept for Trust Fall emerged during a creative team sprint, where we explored innovative ways to represent both the fragility of trust, and how it can be built and supported over time. The visual identity I created was inspired by the game itself, riffing on the intersection between the foundations of trust and the gaps that inevitably occur.</p>
+        <p>To enhance the game, we also developed a digital app that accompanies the physical setup. This app allows users to answer questions in real-time and receive a personalised printout of their results to take with them. This project was awarded a place in the 100 Archive for its design excellence.</p>
+      </div>
+    </section>
+    <section class="split flip" style="--bg:#ffdf5e;--fg:#1a1a19">
+      <figure><img src="assets/img/trust/client.webp" srcset="assets/img/trust/client-s.webp 800w, assets/img/trust/client.webp 1839w" sizes="50vw" width="1839" height="1835" alt="A participant studies the cage of labelled sticks" style="--n:1839" loading="lazy" data-zoom></figure>
+      <div class="body"><p class="mono">With clients</p><div><h2>Engaging audiences</h2>
+        <p>I ran this engagement with a variety of cross-industry Accenture clients to pinpoint their organisational weaknesses, potential threats to public trust and safety, and socialise the themes and methodologies of the Human Sciences Studio.</p>
+        <p>Most notably, I ran a session with a C-Suite member of a Global South CSO. We used the game to analyse the potential harms of using AI chatbots to augment support for victims of gender based violence.</p>
+      </div></div>
+    </section>
+    <section class="bench" id="process">
+      <header><h2>Process</h2><p class="mono">Pick things up. Click to enlarge.</p></header>
+      <section class="step">
+        <div class="scrap slip" style="--r:-1.2deg"><h3>Research</h3><p>After developing the concept for the game, we collaborated to explore how the physical object would resolve. Positioning wood and metal in contrast to one another.</p></div>
+        <figure class="scrap pic" style="--r:0.9deg"><img src="assets/img/trust/p1.webp" srcset="assets/img/trust/p1-s.webp 800w, assets/img/trust/p1-m.webp 1600w, assets/img/trust/p1.webp 2800w" sizes="50vw" width="2800" height="1575" alt="Render of the game beside a figure for scale" style="--n:2800" loading="lazy"></figure>
+      </section>
+      <section class="step narrow">
+        <div class="scrap slip" style="--r:2.2deg"><h3>Iterations</h3><p>Initially, my designs were direct re-creations of the object itself and relied on bright colours.</p></div>
+        <figure class="scrap pic" style="--r:1.6deg"><img src="assets/img/trust/p2.webp" srcset="assets/img/trust/p2-s.webp 800w, assets/img/trust/p2.webp 1299w" sizes="50vw" width="1299" height="1748" alt="Early lime and purple poster test" style="--n:1299" loading="lazy"></figure>
+      </section>
+      <section class="step">
+        <div class="scrap slip" style="--r:1.3deg"><h3>Too clinical</h3><p>However, this approach felt clinical. Distracting from the object as opposed to enhancing its presence.</p></div>
+        <figure class="scrap pic" style="--r:0.7deg"><img src="assets/img/trust/p3.webp" srcset="assets/img/trust/p3-s.webp 800w, assets/img/trust/p3-m.webp 1600w, assets/img/trust/p3.webp 2016w" sizes="50vw" width="2016" height="1513" alt="3D render of a lime and black floor graphic" style="--n:2016" loading="lazy"></figure>
+      </section>
+      <section class="step">
+        <div class="scrap slip" style="--r:-3.0deg"><h3>Refining</h3><p>So I began to explore softer colours and more abstract representations of the object.</p></div>
+        <figure class="scrap pic" style="--r:0.2deg"><img src="assets/img/trust/p4.webp" srcset="assets/img/trust/p4-s.webp 800w, assets/img/trust/p4-m.webp 1600w, assets/img/trust/p4.webp 2132w" sizes="50vw" width="2132" height="1386" alt="Trust Fall logo in purple and magenta" style="--n:2132" loading="lazy"></figure>
+      </section>
+      <section class="step two narrow">
+        <div class="scrap slip" style="--r:-1.7deg"><h3>Final approach</h3><p>The final approach utilised a softer palette, seeking to augment the game without dominating it.</p></div>
+        <figure class="scrap pic" style="--r:0.9deg"><img src="assets/img/trust/g1.webp" data-still="assets/img/trust/g1-still.webp" width="1080" height="1430" alt="Animation of the game being played" style="--n:1080" loading="lazy"></figure>
+        <figure class="scrap pic" style="--r:-0.3deg"><img src="assets/img/trust/g2.webp" data-still="assets/img/trust/g2-still.webp" width="1080" height="1527" alt="Animation of sticks in their branded stand" style="--n:1080" loading="lazy"></figure>
+      </section>
+    </section>
+    <a class="next" href="meta.html" style="--nx:#fd6b56">
+      <span class="mono">Next project</span>
+      <span class="big"><span>Meta</span> <span>Summer Fête</span></span>
+      <img src="assets/img/etchings/meta-s.webp" srcset="assets/img/etchings/meta-s.webp 700w, assets/img/etchings/meta.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" loading="lazy">
+    </a>
+  </main>
+  <footer class="foot">
+    <p>© Patrick Feeney Design 2026</p>
+    <ul>
+      <li><a href="mailto:patfeeney1098@gmail.com">patfeeney1098@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/patrickfeeneydesigner/">Instagram</a></li>
+      <li><a href="Patrick_Feeney_Resume.pdf">Résumé (PDF)</a></li>
+    </ul>
+  </footer>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>

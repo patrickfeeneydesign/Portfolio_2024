@@ -1,1200 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Patrick Feeney Design</title>
-  <meta property="og:title" content="Patrick Feeney Design" />
-  <meta property="og:description" content="Integrated Designer" />
-  <meta property="og:image" content="https://patrickfeeneydesign.com/img/Slide10.webp" />
-  <meta property="og:url" content="https://patrickfeeneydesign.com/" />
-  <meta property="og:type" content="website" />
-  <link rel="icon" href="img/black_circle.png" type="image/png" />
-  <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css" />
-  <link rel="stylesheet" href="https://use.typekit.net/kyu3tgb.css" />
-  <style>
-    html, body {
-      overflow-x: hidden;
-      touch-action: manipulation;
-    }
-    header {
-      position: fixed;
-      text-align: left;
-      border-radius: 0 0 40px 40px;
-      background-color: #fd86ff;
-      right: -9vw;
-      top: -0.1vw;
-      margin: 0;
-      padding: 0;
-      z-index: 90000 !important;
-    }
-    header:hover {
-      background-color: #acacac;
-    }
-    header.firstpage {
-      position: fixed;
-      text-align: left;
-      margin: 0;
-      height: 3vw;
-      padding-left: 1vw;
-      padding-right: 10vw;
-      padding-top: 0.8vw;
-      padding-bottom: 0.8vw;
-      z-index: 90000 !important;
-      align-content: center;
-    }
-    header img {
-      height: 1vw;
-      width: auto;
-      filter: invert(100%);
-      padding: 0 0 0 1vw;
-      transition: all 0.3s;
-    }
-    body {
-      font-family: tt-commons-pro, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #eeeeee;
-      scrollbar-width: none;
-    }
-    #backButton {
-      position: fixed;
-      padding: 1vw 1.5vw;
-      top: 0;
-      left: 0;
-      font-size: 1.2vw;
-      font-weight: 700;
-      background-color: #fd86ff;
-      color: rgb(20, 20, 20);
-      border: none;
-      cursor: pointer;
-      /* Increase z-index so that backButton is also above dynamic elements */
-      z-index: 10000 !important;
-    }
-    .band {
-      width: 100%;
-      height: fit-content;
-      background-color: rgb(18, 18, 18);
-      margin: 0;
-      padding: 5vh 30vh 5vh 25vh;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-    .band h3 {
-      font-weight: 200;
-      margin: 0;
-      padding: 0;
-      font-size: 3vh;
-      color: #eeeeee;
-    }
-    .band h1 {
-      font-weight: 500;
-      font-size: 5vh;
-      padding: 0;
-      margin: 0;
-      color: #eeeeee;
-    }
-    .band h2 {
-      font-weight: 400;
-      padding: 1vh 1.6vh 1vh 2vh;
-      margin: 2vh 0 0 0;
-      width: fit-content;
-      border-radius: 40px;
-      font-size: 2vh;
-    }
-    .band h2:hover {
-      border: none !important;
-      color: rgb(26, 26, 26) !important;
-      background-color: rgb(235, 235, 235) !important;
-    }
-    .band a {
-      margin: 0;
-      text-decoration: none;
-      color: #706700;
-    }
-    article {
-      background-color: #eeeeee;
-      padding: 10vw 23vw;
-    }
-    article p {
-      font-size: 1.3vw;
-      line-height: 2.5vw;
-    }
-    article h2 {
-      font-weight: 600;
-    }
-
-
-/* This is for the grey text that changes opacity, the logic is in js */
-    .fade-me {
-  transition: opacity 1.3s ease;
-}
-
-    .splash {
-      background-color: rgb(18, 18, 18);
-      padding: 6vw 7vw 7vw 8vw;
-      color: #d9d9d9;
-    }
-    .splash h1 {
-      font-weight: 100;
-      font-size: 4vw;
-      letter-spacing: 1.1px;
-      line-height: 5.7vw;
-      color: #acacaca5;
-    }
-    .splash p {
-      font-weight: 300;
-      font-size: 2vw;
-      letter-spacing: 1.2px;
-      line-height: 0;
-    }
-    .splash a {
-      text-decoration: none;
-      font-weight: 500;
-      color: #eeeeee;
-    }
-    .splash a img {
-      height: 0;
-      width: auto;
-      position: absolute;
-      margin: 10vw 0 0 0;
-      opacity: 0;
-      z-index: 1000;
-      transition: all 0.3s ease;
-    }
-    .splash a:hover img {
-      opacity: 100%;
-      margin: 0;
-      height: 6vw;
-    }
-    #gaze2 .fill, #trust .fill, #un .fill {
-      color: #fd86ff;
-    }
-    .hover-text {
-      position: relative;
-      display: inline-block;
-      cursor: pointer;
-    }
-    .hover-text .base {
-      color: white;
-    }
-    .hover-text .fill {
-      position: absolute;
-      color: #afeb2f;
-      top: 0;
-      left: 0;
-      clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
-      transition: clip-path 0.7s ease;
-      pointer-events: none;
-    }
-    .hover-text:hover .fill {
-      clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
-    }
-    .bodyimg {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100vw;
-      height: 120vh;
-      overflow: hidden;
-      position: relative;
-      margin: 0;
-      padding: 5vw 0 5vw 0;
-      background-color: rgb(16, 16, 16);
-    }
-    .bodyimg img {
-      height: 70%;
-      width: auto;
-      object-fit: contain;
-      transition: transform 3s ease;
-    }
-    .bodyimg img.zoom-effect {
-      transform: scale(1.1);
-    }
-    footer {
-      background-color: #1d1c1c;
-      height: 3.5vw;
-      width: 32vw;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 10000 !important;
-      color: #e0e0e0;
-      border-radius: 0px 30px 0 0;
-    }
-    .social-icons {
-      display: flex;
-      gap: 20px;
-    }
-    .social-icons a img {
-      height: 1.2vw;
-      width: auto;
-      padding-left: 1vw;
-      padding-right: 1vw;
-    }
-    .footer-text {
-      color: #e0e0e0;
-      font-size: 0.7vw;
-      text-align: right;
-      padding-left: 2vw;
-      font-weight: 300;
-    }
-    footer.black-background .footer-text {
-      color: #161717;
-    }
-    #container1, #container2, #container3 {
-      width: 100vw;
-      height: 160vh;
-      position: relative;
-      overflow: hidden;
-      background-color: rgb(0, 0, 0);
-    }
-    .info-text {
-      position: absolute;
-      top: 0;
-      right: 0;
-      color: rgb(234, 234, 234);
-      background-color: rgb(27, 27, 27);
-      padding: 0 30px 0 30px;
-      font-weight: 400;
-      font-size: 1.2rem;
-      z-index: 10000 !important;
-      display: inline-flex;
-      align-items: center;
-      cursor: pointer;
-    }
-    .info-text:hover {
-      background-color: #afeb2f;
-      color: #161717;
-    }
-    .info-text:hover span {
-      color: #161717;
-    }
-    .info-text span {
-      font-weight: 500;
-      color: #afeb2f;
-      margin: 0;
-      padding-right: 10px;
-      font-size: 1.4rem;
-      line-height: 1;
-      display: inline-block;
-    }
-    .draggable {
-      position: absolute;
-      cursor: grab;
-      text-decoration: none;
-      user-select: none;
-      max-width: 30vw;
-      width: 100%;
-      height: auto;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      background-color: #161717;
-    }
-    .draggable a {
-      text-decoration: none;
-    }
-    .draggable h1 {
-      opacity: 0;
-      height: 0;
-      text-decoration: none;
-      font-weight: 300;
-      font-size: 1.1rem;
-      color: #e0e0e0;
-      padding: 0;
-      margin: 0;
-      transition: all ease-in-out 0.1s;
-    }
-    .draggable:hover h1 {
-      opacity: 1;
-      height: fit-content;
-      text-decoration: none;
-      font-weight: 300;
-      font-size: 1.1rem;
-      color: #e0e0e0;
-      padding: 1vw;
-      margin: 0;
-    }
-    .draggable img.low-res {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: filter 0.5s ease;
-    }
-    .draggable img.high-res {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: auto;
-      opacity: 0;
-      transition: opacity 0.5s ease;
-    }
-    .draggable img.high-res.loaded {
-      opacity: 1;
-    }
-    .draggable.dragging {
-      transform: scale(1.1) rotate(1deg);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.766);
-      cursor: grabbing;
-    }
-    .draggable.dropped {
-      animation: bounce 2s ease;
-    }
-    @keyframes bounce {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(0); }
-    }
-    .toggle-next, .toggle-back {
-      position: sticky;
-      top: 0;
-      left: 0;
-      background-color: rgb(234, 234, 234);
-      color: rgb(19, 19, 19);
-      border: none;
-      padding: 10px 20px;
-      font-size: 1.7rem;
-      font-weight: 400;
-      cursor: pointer;
-      /* Always keep these above dynamic elements */
-      z-index: 10000 !important;
-      transition: background-color 0.3s ease;
-    }
-    .toggle-next:hover, .toggle-back:hover {
-      background-color: #afeb2f;
-      color: rgb(12, 12, 12);
-    }
-    #no2 {
-      display: none;
-    }
-    .fade-in {
-      opacity: 0;
-      transition: opacity 0.5s ease;
-    }
-    .fade-in.loaded {
-      opacity: 1;
-    }
-    @media (max-width: 600px) {
-      html, body {
-        overflow-x: hidden;
-      }
-      body {
-        font-size: 4vw;
-        line-height: 1.4;
-      }
-      header.firstpage {
-        height: auto;
-        padding: 2vw;
-        right: 0;
-        top: 0;
-        border-radius: 0;
-      }
-      header img {
-        height: 3vw;
-        width: auto;
-      }
-      #backButton {
-        font-size: 4vw;
-        padding: 2vw;
-      }
-      .band {
-        padding: 10vw 5vw;
-        height: auto;
-      }
-      .band h1 {
-        font-size: 5vw;
-        line-height: 1.2;
-      }
-      .band h2, .band h3 {
-        font-size: 4vw;
-        width: fit-content;
-      }
-      article {
-        padding: 10vw 5vw;
-      }
-      article p {
-        font-size: 4vw;
-        line-height: 1.5;
-      }
-      .splash {
-        padding: 10vw 5vw;
-      }
-      .splash h1 {
-        font-size: 5vw;
-        line-height: 1.3;
-      }
-      .splash p {
-        font-size: 4vw;
-        line-height: 1.2;
-      }
-      footer {
-        width: 100%;
-        height: 5vh;
-        border-radius: 0;
-        padding: 3vw;
-        gap: 2vw;
-        position: relative;
-      }
-      .social-icons a img {
-        height: 3vw;
-      }
-      .footer-text {
-        font-size: 2vw;
-      }
-      #mobilehide {
-        display: none;
-      }
-      .mobilehide {
-        display: none;
-      }
-      .toggle-button1, .toggle-button2 {
-        font-size: 3vw;
-        padding: 3vw;
-      }
-      .draggable {
-        max-width: 55vw;
-      }
-      .info-text {
-        font-size: 3vw;
-      }
-      .info-text span {
-        font-size: 4vw;
-      }
-      .instruction-content {
-        width: 55vw !important;
-        padding: 50px 30px 50px 30px !important;
-        border-radius: 20px;
-      }
-      .instruction-content h2 {
-        font-size: 5.7vw !important;
-      }
-      .instruction-content p {
-        font-size: 3vw !important;
-      }
-    }
-    @media (min-width: 600px) {
-      .desktophide {
-        display: none;
-      }
-    }
-    .interactive-wrapper {
-      position: relative;
-    }
-    #instructionOverlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.7);
-      display: flex;
-      justify-content: center;
-      z-index: 9999;
-    }
-    .instruction-content {
-      max-width: 80%;
-      height: fit-content;
-      margin-top: 10vw;
-      background: #1f1f1f;
-      color: #eee;
-      padding: 3.6rem 3.4rem;
-      text-align: center;
-      box-shadow: 0 0 20px rgba(0,0,0,0.5);
-      border-radius: 20px;
-    }
-    .instruction-content h2 {
-      margin-top: 0;
-      font-size: 2rem;
-      font-weight: 500;
-      margin-bottom: 0.9rem;
-    }
-    .instruction-content p {
-      font-size: 1.2rem;
-      margin-bottom: 1.7rem;
-      line-height: 1.6;
-    }
-    .instruction-content span {
-      font-weight: 500;
-      color: #fd86ff;
-    }
-    .close-overlay-btn {
-      font-size: 1rem;
-      padding: 0.7em 1.2em;
-      margin-top: 0.5rem;
-      background: #acacac;
-      color: #111;
-      border: none;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .close-overlay-btn:hover {
-      background: #eee;
-    }
-    /* fixed-toggle class: when added, button sticks at top left */
-    .fixed-toggle {
-      position: fixed !important;
-      top: 0;
-      left: 0;
-    }
-  </style>
+  <meta name="description" content="Integrated designer working across branding, technology ethics, science communication and interaction design.">
+  <meta property="og:title" content="Patrick Feeney Design">
+  <meta property="og:description" content="Integrated designer working across branding, technology ethics, science communication and interaction design.">
+  <meta property="og:image" content="https://patrickfeeneydesign.com/assets/img/social.jpg">
+  <meta property="og:url" content="https://patrickfeeneydesign.com/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/star.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script>document.documentElement.className = "js"; try { if (localStorage.getItem("view") === "grid") document.documentElement.className += " grid" } catch {}</script>
 </head>
-<body>
-  <header tabindex="0" aria-label="Home Button" class="firstpage">
-    <a href="index.html" style="display: inline-block; cursor: pointer;">
-      <img src="img/logo.png" alt="Logo" />
-    </a>
-  </header>
-  <button id="backButton"></button>
-  
-  
-  
-  <article class="splash">
-    <h1>
-      <span class="fade-me">Hi there, I'm </span>
-      <a id="me" href="Patrick_Feeney_Resume.pdf" target="_blank">
-        <div class="hover-text">
-          <span class="base">(Patrick)</span>
-          <span class="fill">(Patrick)</span>
+<body class="home" style="--ground:#f4f3ef;--paper:#f4f3ef">
+  <a class="skip" href="#index">Skip to project index</a>
+  <nav class="bar" aria-label="Main">
+    <a href="index.html">Patrick Feeney</a>
+    <ul><li><a href="index.html">Work</a></li><li><a href="index.html#index">Index</a></li><li><a href="about.html">About</a></li></ul>
+  </nav>
+  <main id="work">
+    <header class="hello">
+      <h1><span>Hi there,</span> <span>I’m Patrick</span></h1>
+      <a class="dare" href="game.html"><span>Play the port?</span> <b>Begin</b></a>
+      <div class="bio">
+        <p class="intro">An integrated designer working across <a href="gaze23.html">branding</a> and technology <a href="trust.html">ethics,</a> where I specialise in <a href="tech.html">science</a> communication and <a href="un.html">interaction</a> design.</p>
+        <div class="views" role="group" aria-label="How to see the work">
+          <button type="button" data-view="cascade" aria-pressed="true"><svg viewBox="0 0 13 13" aria-hidden="true"><path fill="currentColor" d="M0 0h6v4H0zM7 4.5h6v4H7zM0 9h6v4H0z"/></svg>Cascade</button>
+          <button type="button" data-view="grid" aria-pressed="false"><svg viewBox="0 0 13 13" aria-hidden="true"><path fill="currentColor" d="M0 0h5.8v5.8H0zM7.2 0H13v5.8H7.2zM0 7.2h5.8V13H0zM7.2 7.2H13V13H7.2z"/></svg>Grid</button>
         </div>
-        <img src="img/Silver-Touch--4.jpg" />
-      </a>
-      <span class="fade-me">— </span>
-      <span class="fade-me"><br class="mobilehide">An integrated </span>
-      <a id="gaze2" href="game.html">
-        <div class="hover-text">
-          <span class="base">(designer)</span>
-          <span class="fill">(designer)</span>
-        </div>
-        <img src="img/playing.webp" />
-      </a>
-      <span class="fade-me"> working across <br class="mobilehide"> </span>
-      <a id="gaze" href="gaze24.html">
-        <div class="hover-text">
-          <span class="base">(branding)</span>
-          <span class="fill">(branding)</span>
-        </div>
-        <img src="img/gaze large format.png" />
-      </a> 
-      <span class="fade-me"> and technology </span>
-      <a id="trust" href="trust.html">
-        <div class="hover-text">
-          <span class="base">(ethics)</span>
-          <span class="fill">(ethics)</span>
-        </div>
-        <img src="img/Slide8.jpeg" />
-      </a>
-      <span class="fade-me">, where <br class="mobilehide"> I specialise in </span>
-      <a id="tech" href="tech.html">
-        <div class="hover-text">
-          <span class="base">(science)</span>
-          <span class="fill">(science)</span>
-        </div>
-        <img src="img/techad.png" />
-      </a>
-      <span class="fade-me"> communication , <br class="mobilehide"> and </span>
-      <a id="un" href="un.html">
-        <div class="hover-text">
-          <span class="base">(interaction)</span>
-          <span class="fill">(interaction)</span>
-        </div>
-        <img src="img/unfinished.webp" />
-      </a>
-      <span class="fade-me"> design .</span>
-    </h1>
-  </article>
-  
- 
- 
- 
- 
- 
-  <div class="interactive-wrapper">
-    <!-- Instruction Overlay -->
-    <div id="instructionOverlay">
-      <div class="instruction-content">
-        <h2>How to Navigate</h2>
-        <p><span>Drag</span> an image to move it around,<br> or <span>double click</span> to learn more. <br> To see more projects, click<br> the <span>next</span> button on the top left.</p>
-        <button class="close-overlay-btn" id="closeInstructionBtn">Got it!</button>
       </div>
+      <div class="slot" style="--s:#ffb8ff;--px:-4;--py:6.4;--r:-1.4"><a class="print" href="about.html" aria-label="About Patrick" draggable="false"><img src="assets/img/etchings/patrick-s.webp" srcset="assets/img/etchings/patrick-s.webp 700w, assets/img/etchings/patrick.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false"></a></div>
+      <span class="bit" style="--x:50.4;--y:3.6;--w:9.8;--c:#ffb8ff;--r:10deg"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="39" width="22" height="100" rx="11" transform="rotate(0 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(45 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(90 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(135 50 50)"/></g><circle cx="50" cy="50" r="4" fill="#1a1a19"/></svg></span><span class="bit" style="--x:52.3;--y:34.6;--w:8.2;--c:#1a1a19;--r:-14deg"><svg viewBox="0 0 100 100" aria-hidden="true"><clipPath id="k7"><path d="M58 3C80 0 84 22 80 34S99 52 97 70S74 98 58 90S38 99 22 93S0 70 9 56S6 30 20 22S38 6 58 3Z"/></clipPath><g clip-path="url(#k7)"><g fill="currentColor"><rect x="0.0" y="0" width="2" height="100"/><rect x="4.6" y="0" width="2" height="100"/><rect x="9.2" y="0" width="2" height="100"/><rect x="13.8" y="0" width="2" height="100"/><rect x="18.4" y="0" width="2" height="100"/><rect x="23.0" y="0" width="2" height="100"/><rect x="27.6" y="0" width="2" height="100"/><rect x="32.2" y="0" width="2" height="100"/><rect x="36.8" y="0" width="2" height="100"/><rect x="41.4" y="0" width="2" height="100"/><rect x="46.0" y="0" width="2" height="100"/><rect x="50.6" y="0" width="2" height="100"/><rect x="55.2" y="0" width="2" height="100"/><rect x="59.8" y="0" width="2" height="100"/><rect x="64.4" y="0" width="2" height="100"/><rect x="69.0" y="0" width="2" height="100"/><rect x="73.6" y="0" width="2" height="100"/><rect x="78.2" y="0" width="2" height="100"/><rect x="82.8" y="0" width="2" height="100"/><rect x="87.4" y="0" width="2" height="100"/><rect x="92.0" y="0" width="2" height="100"/><rect x="96.6" y="0" width="2" height="100"/></g></g></svg></span>
+    </header>
+    <div class="rows">
+      <article class="row l end" style="--c:#6ac4f5;--gap:6;--ink:-0.32;--tx:46.56">
+        <div class="slot" style="--s:#ffb6d5;--px:8.6;--py:3.6;--r:1.5"><a class="print" href="gaze24.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/gaze24-s.webp" srcset="assets/img/etchings/gaze24-s.webp 700w, assets/img/etchings/gaze24.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="gaze24.html"><span>GAZE Film</span> <span>Fest 2024</span></a></h2>
+          <p class="what"><span><i>Visual identity</i> <i>GAZE International LGBTQIA Film Festival</i></span></p>
+        </div>
+        <span class="bit k-asterisk" style="--gw:9.2;--x:46.56;--y:6.9;--w:13;--c:#1a1a19;--r:18deg"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="5"><path d="M50 3V97" transform="rotate(0 50 50)"/><path d="M50 3V97" transform="rotate(60 50 50)"/><path d="M50 3V97" transform="rotate(120 50 50)"/></g></svg></span><span class="bit k-moon" style="--gw:11.2;--x:79.8;--y:8.9;--w:18;--c:#ffb6d5;--r:188deg"><svg viewBox="0 0 100 50" aria-hidden="true"><path d="M0 50A50 50 0 0 1 100 50Z" fill="currentColor"/></svg></span>
+      </article>
+      <article class="row r start" style="--c:#ff8c82;--gap:5;--ink:-0.16">
+        <div class="slot" style="--s:#b9e86e;--px:-4.4;--py:-3.4;--r:-1.7"><a class="print" href="spec.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/spec-s.webp" srcset="assets/img/etchings/spec-s.webp 700w, assets/img/etchings/spec.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="spec.html"><span>The Daily</span> <span>Metaverse</span></a></h2>
+          <p class="what"><span><i>Speculative design</i> <i>Accenture</i></span></p>
+        </div>
+        <span class="bit k-dash" style="--gw:8.8;--x:4.4;--y:32.1;--w:13.4;--c:#1a1a19;--r:-7deg"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1.5" y="1.5" width="97" height="97" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/></svg></span><span class="bit k-pixel" style="--gw:9.8;--x:40.15;--y:30.6;--w:16.4;--c:#ff8c82;--r:11deg"><svg viewBox="0 0 90 90" aria-hidden="true"><g fill="currentColor"><rect x="40" y="0" width="10.1" height="10.1"/><rect x="10" y="10" width="10.1" height="10.1"/><rect x="40" y="10" width="10.1" height="10.1"/><rect x="70" y="10" width="10.1" height="10.1"/><rect x="20" y="20" width="10.1" height="10.1"/><rect x="40" y="20" width="10.1" height="10.1"/><rect x="60" y="20" width="10.1" height="10.1"/><rect x="30" y="30" width="10.1" height="10.1"/><rect x="40" y="30" width="10.1" height="10.1"/><rect x="50" y="30" width="10.1" height="10.1"/><rect x="0" y="40" width="10.1" height="10.1"/><rect x="10" y="40" width="10.1" height="10.1"/><rect x="20" y="40" width="10.1" height="10.1"/><rect x="30" y="40" width="10.1" height="10.1"/><rect x="50" y="40" width="10.1" height="10.1"/><rect x="60" y="40" width="10.1" height="10.1"/><rect x="70" y="40" width="10.1" height="10.1"/><rect x="80" y="40" width="10.1" height="10.1"/><rect x="30" y="50" width="10.1" height="10.1"/><rect x="40" y="50" width="10.1" height="10.1"/><rect x="50" y="50" width="10.1" height="10.1"/><rect x="20" y="60" width="10.1" height="10.1"/><rect x="40" y="60" width="10.1" height="10.1"/><rect x="60" y="60" width="10.1" height="10.1"/><rect x="10" y="70" width="10.1" height="10.1"/><rect x="40" y="70" width="10.1" height="10.1"/><rect x="70" y="70" width="10.1" height="10.1"/><rect x="40" y="80" width="10.1" height="10.1"/></g></svg></span>
+      </article>
+      <article class="row m left start" style="--c:#c79bff;--gap:8;--ink:-0.22;--sx:38.31">
+        <div class="slot" style="--s:#ffdf5e;--px:3;--py:4.8;--r:1.3"><a class="print" href="trust.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/trust-s.webp" srcset="assets/img/etchings/trust-s.webp 700w, assets/img/etchings/trust.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="trust.html"><span>Trust</span> <span>Fall</span></a></h2>
+          <p class="what"><span><i>Interaction design</i> <i>Accenture</i></span></p>
+        </div>
+        <span class="bit k-rings" style="--gw:9.8;--x:4.4;--y:30.6;--w:16.4;--c:#c79bff;--r:0deg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="4.2"/><circle cx="50" cy="50" r="36.5" fill="none" stroke="currentColor" stroke-width="4.2"/><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="4.2"/><circle cx="50" cy="50" r="15.5" fill="none" stroke="currentColor" stroke-width="4.2"/><circle cx="50" cy="50" r="6" fill="currentColor"/></svg></span><span class="bit k-wave" style="--gw:10.8;--x:78.79;--y:21.96;--w:15.4;--c:#1a1a19;--r:-12deg"><svg viewBox="0 0 146 40" aria-hidden="true"><path d="M4 20q11.5 -30 23 0q11.5 30 23 0q11.5 -30 23 0q11.5 30 23 0q11.5 -30 23 0q11.5 30 23 0" fill="none" stroke="currentColor" stroke-width="7"/></svg></span>
+      </article>
+      <article class="row m right end" style="--c:#fd6b56;--fs:9.9;--mf:17;--gf:4.3;--gap:9;--ink:-0.15;--tx:46.4;--sx:9.07">
+        <div class="slot" style="--s:#ffc7f7;--px:-4;--py:3.6;--r:-1.6"><a class="print" href="meta.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/meta-s.webp" srcset="assets/img/etchings/meta-s.webp 700w, assets/img/etchings/meta.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="meta.html"><span>Meta</span> <span>Summer Fête</span></a></h2>
+          <p class="what"><span><i>Event identity</i> <i>Meta + FUEL Agency</i></span></p>
+        </div>
+        <span class="bit k-scallop" style="--gw:9.8;--x:46.4;--y:4;--w:15.2;--c:#fd6b56;--r:0deg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 8.0 A10.3 10.3 0 0 1 69.5 12.8 A10.3 10.3 0 0 1 84.6 26.1 A10.3 10.3 0 0 1 91.7 44.9 A10.3 10.3 0 0 1 89.3 64.9 A10.3 10.3 0 0 1 77.9 81.4 A10.3 10.3 0 0 1 60.1 90.8 A10.3 10.3 0 0 1 39.9 90.8 A10.3 10.3 0 0 1 22.1 81.4 A10.3 10.3 0 0 1 10.7 64.9 A10.3 10.3 0 0 1 8.3 44.9 A10.3 10.3 0 0 1 15.4 26.1 A10.3 10.3 0 0 1 30.5 12.8 A10.3 10.3 0 0 1 50.0 8.0Z" fill="currentColor"/></svg></span><span class="bit k-pennant" style="--gw:9.4;--x:83.4;--y:4.8;--w:14.4;--c:#1a1a19;--r:-9deg"><svg viewBox="0 0 100 100" aria-hidden="true"><clipPath id="k8"><path d="M0 4H100L50 100Z"/></clipPath><g clip-path="url(#k8)" fill="currentColor"><rect x="0.00" width="2.6" height="100"/><rect x="5.55" width="2.6" height="100"/><rect x="11.10" width="2.6" height="100"/><rect x="16.65" width="2.6" height="100"/><rect x="22.20" width="2.6" height="100"/><rect x="27.75" width="2.6" height="100"/><rect x="33.30" width="2.6" height="100"/><rect x="38.85" width="2.6" height="100"/><rect x="44.40" width="2.6" height="100"/><rect x="49.95" width="2.6" height="100"/><rect x="55.50" width="2.6" height="100"/><rect x="61.05" width="2.6" height="100"/><rect x="66.60" width="2.6" height="100"/><rect x="72.15" width="2.6" height="100"/><rect x="77.70" width="2.6" height="100"/><rect x="83.25" width="2.6" height="100"/><rect x="88.80" width="2.6" height="100"/><rect x="94.35" width="2.6" height="100"/><rect x="99.90" width="2.6" height="100"/></g></svg></span>
+      </article>
+      <article class="row l start flush" style="--c:#ff9bff;--gap:7;--ink:-0.5;--tx:41.93">
+        <div class="slot" style="--s:#a9d8f5;--px:-4.4;--py:4.4;--r:-1.4"><a class="print" href="card.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/card-s.webp" srcset="assets/img/etchings/card-s.webp 700w, assets/img/etchings/card.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="card.html"><span>Cast of</span> <span>Characters</span></a></h2>
+          <p class="what"><span><i>Interaction design</i> <i>Accenture + The Alan Turing Institute</i></span></p>
+        </div>
+        <span class="bit extra k-eye" style="--gw:10.4;--x:0;--y:0;--w:20;--c:#1a1a19;--r:-8deg"><svg viewBox="0 20 100 60" aria-hidden="true"><clipPath id="k1"><path d="M0 50Q50 -4 100 50Q50 104 0 50Z"/></clipPath><g clip-path="url(#k1)"><g fill="currentColor"><rect x="0" y="0" width="2.3" height="100"/><rect x="5" y="0" width="2.3" height="100"/><rect x="10" y="0" width="2.3" height="100"/><rect x="15" y="0" width="2.3" height="100"/><rect x="20" y="0" width="2.3" height="100"/><rect x="25" y="0" width="2.3" height="100"/><rect x="30" y="0" width="2.3" height="100"/><rect x="35" y="0" width="2.3" height="100"/><rect x="40" y="0" width="2.3" height="100"/><rect x="45" y="0" width="2.3" height="100"/><rect x="50" y="0" width="2.3" height="100"/><rect x="55" y="0" width="2.3" height="100"/><rect x="60" y="0" width="2.3" height="100"/><rect x="65" y="0" width="2.3" height="100"/><rect x="70" y="0" width="2.3" height="100"/><rect x="75" y="0" width="2.3" height="100"/><rect x="80" y="0" width="2.3" height="100"/><rect x="85" y="0" width="2.3" height="100"/><rect x="90" y="0" width="2.3" height="100"/><rect x="95" y="0" width="2.3" height="100"/><rect x="100" y="0" width="2.3" height="100"/></g></g><circle cx="50" cy="50" r="13" fill="currentColor"/></svg></span><span class="bit k-eye" style="--gw:10.4;--x:56.87;--y:30.2;--w:26;--c:#ff9bff;--r:-8deg"><svg viewBox="0 20 100 60" aria-hidden="true"><clipPath id="k2"><path d="M0 50Q50 -4 100 50Q50 104 0 50Z"/></clipPath><g clip-path="url(#k2)"><g fill="currentColor"><rect x="0" y="0" width="2.3" height="100"/><rect x="5" y="0" width="2.3" height="100"/><rect x="10" y="0" width="2.3" height="100"/><rect x="15" y="0" width="2.3" height="100"/><rect x="20" y="0" width="2.3" height="100"/><rect x="25" y="0" width="2.3" height="100"/><rect x="30" y="0" width="2.3" height="100"/><rect x="35" y="0" width="2.3" height="100"/><rect x="40" y="0" width="2.3" height="100"/><rect x="45" y="0" width="2.3" height="100"/><rect x="50" y="0" width="2.3" height="100"/><rect x="55" y="0" width="2.3" height="100"/><rect x="60" y="0" width="2.3" height="100"/><rect x="65" y="0" width="2.3" height="100"/><rect x="70" y="0" width="2.3" height="100"/><rect x="75" y="0" width="2.3" height="100"/><rect x="80" y="0" width="2.3" height="100"/><rect x="85" y="0" width="2.3" height="100"/><rect x="90" y="0" width="2.3" height="100"/><rect x="95" y="0" width="2.3" height="100"/><rect x="100" y="0" width="2.3" height="100"/></g></g><circle cx="50" cy="50" r="13" fill="currentColor"/></svg></span>
+      </article>
+      <article class="row r start" style="--c:#9affe7;--gap:6.5;--ink:-0.32">
+        <div class="slot" style="--s:#ff9a6b;--px:-7.2;--py:3.2;--r:1.5"><a class="print" href="path.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/path-s.webp" srcset="assets/img/etchings/path-s.webp 700w, assets/img/etchings/path.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="path.html"><span>Pathfinder</span></a></h2>
+          <p class="what"><span><i>Integrated design</i> <i>Accenture</i></span></p>
+        </div>
+        <span class="bit k-stairs" style="--gw:9.2;--x:4.4;--y:28.4;--w:14.4;--c:#6fe8c8;--r:-8deg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 100V75H25V50H50V25H75V0H100V100Z" fill="currentColor"/></svg></span><span class="bit k-hourglass" style="--gw:7.8;--x:41.84;--y:29.6;--w:12;--c:#1a1a19;--r:68deg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H100L50 50L100 100H0L50 50Z" fill="currentColor"/></svg></span>
+      </article>
+      <article class="row m right end tail" style="--c:#4cf05a;--gap:11.5;--ink:-0.32;--tx:46.76;--sx:9.43">
+        <div class="slot" style="--s:#ffb8ff;--px:-4.4;--py:3.8;--r:-1.5"><a class="print" href="52.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/52-s.webp" srcset="assets/img/etchings/52-s.webp 700w, assets/img/etchings/52.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="52.html"><span>52</span> <span>Insights</span></a></h2>
+          <p class="what"><span><i>Youth marketing</i> <i>THINKHOUSE Agency</i></span></p>
+        </div>
+        <span class="bit k-clover" style="--gw:9.8;--x:46.76;--y:4.6;--w:14;--c:#1a1a19;--r:16deg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50C20 50 4 38 4 22S22 0 34 8S50 30 50 50C50 20 62 4 78 4S100 22 92 34S70 50 50 50C80 50 96 62 96 78S78 100 66 92S50 70 50 50C50 80 38 96 22 96S0 78 8 66S30 50 50 50Z" fill="currentColor"/></svg></span><span class="bit k-dotfade" style="--gw:9.2;--x:82.2;--y:3.8;--w:15.6;--c:#2fd63e;--r:-6deg"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="10" cy="10" r="7.6"/><circle cx="10" cy="26" r="6.45"/><circle cx="10" cy="42" r="5.3"/><circle cx="10" cy="58" r="4.15"/><circle cx="10" cy="74" r="3.0"/><circle cx="10" cy="90" r="1.85"/><circle cx="26" cy="10" r="7.6"/><circle cx="26" cy="26" r="6.45"/><circle cx="26" cy="42" r="5.3"/><circle cx="26" cy="58" r="4.15"/><circle cx="26" cy="74" r="3.0"/><circle cx="26" cy="90" r="1.85"/><circle cx="42" cy="10" r="7.6"/><circle cx="42" cy="26" r="6.45"/><circle cx="42" cy="42" r="5.3"/><circle cx="42" cy="58" r="4.15"/><circle cx="42" cy="74" r="3.0"/><circle cx="42" cy="90" r="1.85"/><circle cx="58" cy="10" r="7.6"/><circle cx="58" cy="26" r="6.45"/><circle cx="58" cy="42" r="5.3"/><circle cx="58" cy="58" r="4.15"/><circle cx="58" cy="74" r="3.0"/><circle cx="58" cy="90" r="1.85"/><circle cx="74" cy="10" r="7.6"/><circle cx="74" cy="26" r="6.45"/><circle cx="74" cy="42" r="5.3"/><circle cx="74" cy="58" r="4.15"/><circle cx="74" cy="74" r="3.0"/><circle cx="74" cy="90" r="1.85"/><circle cx="90" cy="10" r="7.6"/><circle cx="90" cy="26" r="6.45"/><circle cx="90" cy="42" r="5.3"/><circle cx="90" cy="58" r="4.15"/><circle cx="90" cy="74" r="3.0"/><circle cx="90" cy="90" r="1.85"/></g></svg></span>
+      </article>
+      <article class="row l end flush" style="--c:#f5ea3a;--gap:6;--ink:-0.32;--tx:41.93">
+        <div class="slot" style="--s:#b9a6ff;--px:-4.4;--py:-3.6;--r:1.4"><a class="print" href="gaze23.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/gaze23-s.webp" srcset="assets/img/etchings/gaze23-s.webp 700w, assets/img/etchings/gaze23.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="gaze23.html"><span>GAZE Film</span> <span>Fest 2023</span></a></h2>
+          <p class="what"><span><i>Brand identity</i> <i>GAZE International LGBTQIA Film Festival</i></span></p>
+        </div>
+        <span class="bit k-starh" style="--gw:9.6;--x:41.93;--y:4.2;--w:14.8;--c:#1a1a19;--r:-6deg"><svg viewBox="0 0 100 100" aria-hidden="true"><clipPath id="k3"><rect x="39" width="22" height="100" rx="11" transform="rotate(0 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(45 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(90 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(135 50 50)"/></clipPath><g clip-path="url(#k3)"><g fill="currentColor"><rect x="0.0" y="0" width="2" height="100"/><rect x="4.6" y="0" width="2" height="100"/><rect x="9.2" y="0" width="2" height="100"/><rect x="13.8" y="0" width="2" height="100"/><rect x="18.4" y="0" width="2" height="100"/><rect x="23.0" y="0" width="2" height="100"/><rect x="27.6" y="0" width="2" height="100"/><rect x="32.2" y="0" width="2" height="100"/><rect x="36.8" y="0" width="2" height="100"/><rect x="41.4" y="0" width="2" height="100"/><rect x="46.0" y="0" width="2" height="100"/><rect x="50.6" y="0" width="2" height="100"/><rect x="55.2" y="0" width="2" height="100"/><rect x="59.8" y="0" width="2" height="100"/><rect x="64.4" y="0" width="2" height="100"/><rect x="69.0" y="0" width="2" height="100"/><rect x="73.6" y="0" width="2" height="100"/><rect x="78.2" y="0" width="2" height="100"/><rect x="82.8" y="0" width="2" height="100"/><rect x="87.4" y="0" width="2" height="100"/><rect x="92.0" y="0" width="2" height="100"/><rect x="96.6" y="0" width="2" height="100"/></g></g></svg></span><span class="bit k-star" style="--gw:9.8;--x:82.4;--y:3.9;--w:15.4;--c:#f5ea3a;--r:12deg"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="39" width="22" height="100" rx="11" transform="rotate(0 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(45 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(90 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(135 50 50)"/></g><circle cx="50" cy="50" r="4" fill="#1a1a19"/></svg></span>
+      </article>
+      <article class="row r start" style="--c:#ff6b6b;--gap:7.5;--ink:-0.16">
+        <div class="slot" style="--s:#8fc2ff;--px:-6.2;--py:4;--r:1.9"><a class="print" href="pol.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/pol-s.webp" srcset="assets/img/etchings/pol-s.webp 700w, assets/img/etchings/pol.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="pol.html"><span>Political</span> <span>Material</span></a></h2>
+          <p class="what"><span><i>Publication and sculpture</i> <i>Personal project</i></span></p>
+        </div>
+        <span class="bit k-leaf" style="--gw:8.8;--x:4.4;--y:31.5;--w:14.6;--c:#5b9df5;--r:14deg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H50A50 50 0 0 1 100 50V100H50A50 50 0 0 1 0 50Z" fill="currentColor"/></svg></span><span class="bit k-plus" style="--gw:9.2;--x:42.27;--y:32.6;--w:12.4;--c:#ff6b6b;--r:-12deg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M36 2H64V36H98V64H64V98H36V64H2V36H36Z" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+      </article>
+      <article class="row m left start tail" style="--c:#ffb65e;--fs:10.0;--gap:7;--ink:0.09;--sx:54.09">
+        <div class="slot" style="--s:#8fe0d2;--px:3.4;--py:3.4;--r:-1.6"><a class="print" href="tech.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/tech-s.webp" srcset="assets/img/etchings/tech-s.webp 700w, assets/img/etchings/tech.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="tech.html"><span>Tech</span> <span>Adoption</span></a></h2>
+          <p class="what"><span><i>Science communication</i> <i>Accenture Ireland</i></span></p>
+        </div>
+        <span class="bit k-fan" style="--gw:9.6;--x:4.4;--y:30.8;--w:16;--c:#ffb65e;--r:-12deg"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path d="M0 100L100.0 100.0L99.62 91.28Z"/><path d="M0 100L98.48 82.64L96.59 74.12Z"/><path d="M0 100L93.97 65.8L90.63 57.74Z"/><path d="M0 100L86.6 50.0L81.92 42.64Z"/><path d="M0 100L76.6 35.72L70.71 29.29Z"/><path d="M0 100L64.28 23.4L57.36 18.08Z"/><path d="M0 100L50.0 13.4L42.26 9.37Z"/><path d="M0 100L34.2 6.03L25.88 3.41Z"/><path d="M0 100L17.36 1.52L8.72 0.38Z"/></g></svg></span><span class="bit k-disch" style="--gw:9.2;--x:36.29;--y:32.4;--w:12.8;--c:#1a1a19;--r:24deg"><svg viewBox="0 0 100 100" aria-hidden="true"><clipPath id="k4"><circle cx="50" cy="50" r="50"/></clipPath><g clip-path="url(#k4)"><g fill="currentColor"><rect y="0.0" x="0" height="2.6" width="100"/><rect y="5.55" x="0" height="2.6" width="100"/><rect y="11.1" x="0" height="2.6" width="100"/><rect y="16.65" x="0" height="2.6" width="100"/><rect y="22.2" x="0" height="2.6" width="100"/><rect y="27.75" x="0" height="2.6" width="100"/><rect y="33.3" x="0" height="2.6" width="100"/><rect y="38.85" x="0" height="2.6" width="100"/><rect y="44.4" x="0" height="2.6" width="100"/><rect y="49.95" x="0" height="2.6" width="100"/><rect y="55.5" x="0" height="2.6" width="100"/><rect y="61.05" x="0" height="2.6" width="100"/><rect y="66.6" x="0" height="2.6" width="100"/><rect y="72.15" x="0" height="2.6" width="100"/><rect y="77.7" x="0" height="2.6" width="100"/><rect y="83.25" x="0" height="2.6" width="100"/><rect y="88.8" x="0" height="2.6" width="100"/><rect y="94.35" x="0" height="2.6" width="100"/><rect y="99.9" x="0" height="2.6" width="100"/></g></g></svg></span>
+      </article>
+      <article class="row l start flush" style="--c:#6fbdf8;--gap:7.5;--ink:-0.22;--tx:41.93">
+        <div class="slot" style="--s:#ffd98a;--px:-4.4;--py:4.2;--r:1.3"><a class="print" href="goodluck.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/goodluck-s.webp" srcset="assets/img/etchings/goodluck-s.webp 700w, assets/img/etchings/goodluck.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="goodluck.html"><span>The Good</span> <span>Luck Club</span></a></h2>
+          <p class="what"><span><i>Design identity</i> <i>ANU Productions</i></span></p>
+        </div>
+        <span class="bit k-bars" style="--gw:11.4;--x:41.93;--y:31.84;--w:22;--c:#1a1a19;--r:-5deg"><svg viewBox="0 0 100 56" aria-hidden="true"><g fill="currentColor"><rect x="0.0" width="1.4" height="56"/><rect x="5.4" width="1.4" height="56"/><rect x="8.8" width="5" height="56"/><rect x="17.8" width="1.4" height="56"/><rect x="23.2" width="1.4" height="56"/><rect x="26.6" width="3" height="56"/><rect x="33.6" width="1.4" height="56"/><rect x="37.0" width="5" height="56"/><rect x="46.0" width="5" height="56"/><rect x="53.0" width="1.4" height="56"/><rect x="56.4" width="1.4" height="56"/><rect x="61.8" width="5" height="56"/><rect x="70.8" width="1.4" height="56"/><rect x="76.2" width="1.4" height="56"/><rect x="79.6" width="1.4" height="56"/><rect x="83.0" width="1.4" height="56"/><rect x="86.4" width="5" height="56"/><rect x="95.4" width="5" height="56"/></g></svg></span><span class="bit k-drop" style="--gw:9.6;--x:85.4;--y:31.8;--w:12.4;--c:#6fbdf8;--r:14deg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C70 34 84 50 84 68A34 32 0 0 1 16 68C16 50 30 34 50 0Z" fill="currentColor"/></svg></span>
+      </article>
+      <article class="row r end" style="--c:#afeb2f;--gap:6;--ink:-0.17">
+        <div class="slot" style="--s:#b099fa;--px:-4.8;--py:-3;--r:-1.4"><a class="print" href="un.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/un-s.webp" srcset="assets/img/etchings/un-s.webp 700w, assets/img/etchings/un.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="un.html"><span>Unfinished</span> <span>Business</span></a></h2>
+          <p class="what"><span><i>Platform development</i> <i>Personal project</i></span></p>
+        </div>
+        <span class="bit k-blob" style="--gw:9.8;--x:4.4;--y:3.7;--w:15.8;--c:#afeb2f;--r:-10deg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M58 3C80 0 84 22 80 34S99 52 97 70S74 98 58 90S38 99 22 93S0 70 9 56S6 30 20 22S38 6 58 3Z" fill="currentColor"/></svg></span><span class="bit k-blobh" style="--gw:9.4;--x:41.88;--y:4.4;--w:14.4;--c:#1a1a19;--r:24deg"><svg viewBox="0 0 100 100" aria-hidden="true"><clipPath id="k5"><path d="M58 3C80 0 84 22 80 34S99 52 97 70S74 98 58 90S38 99 22 93S0 70 9 56S6 30 20 22S38 6 58 3Z"/></clipPath><g clip-path="url(#k5)"><g fill="currentColor"><rect x="0.0" y="0" width="2" height="100"/><rect x="4.6" y="0" width="2" height="100"/><rect x="9.2" y="0" width="2" height="100"/><rect x="13.8" y="0" width="2" height="100"/><rect x="18.4" y="0" width="2" height="100"/><rect x="23.0" y="0" width="2" height="100"/><rect x="27.6" y="0" width="2" height="100"/><rect x="32.2" y="0" width="2" height="100"/><rect x="36.8" y="0" width="2" height="100"/><rect x="41.4" y="0" width="2" height="100"/><rect x="46.0" y="0" width="2" height="100"/><rect x="50.6" y="0" width="2" height="100"/><rect x="55.2" y="0" width="2" height="100"/><rect x="59.8" y="0" width="2" height="100"/><rect x="64.4" y="0" width="2" height="100"/><rect x="69.0" y="0" width="2" height="100"/><rect x="73.6" y="0" width="2" height="100"/><rect x="78.2" y="0" width="2" height="100"/><rect x="82.8" y="0" width="2" height="100"/><rect x="87.4" y="0" width="2" height="100"/><rect x="92.0" y="0" width="2" height="100"/><rect x="96.6" y="0" width="2" height="100"/></g></g></svg></span>
+      </article>
+      <article class="row m right end tail" style="--c:#7b9bff;--gap:11.5;--ink:-0.07;--tx:46.0;--sx:8.67">
+        <div class="slot" style="--s:#ff9c84;--px:-3.6;--py:3.4;--r:1.6"><a class="print" href="flag.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/flag-s.webp" srcset="assets/img/etchings/flag-s.webp 700w, assets/img/etchings/flag.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="flag.html"><span>Just To</span> <span>Flag</span></a></h2>
+          <p class="what"><span><i>Public installation</i> <i>Dublin City Council</i></span></p>
+        </div>
+        <span class="bit k-asterisk" style="--gw:9.2;--x:46.0;--y:4.1;--w:15;--c:#7b9bff;--r:38deg"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="5"><path d="M50 3V97" transform="rotate(0 50 50)"/><path d="M50 3V97" transform="rotate(60 50 50)"/><path d="M50 3V97" transform="rotate(120 50 50)"/></g></svg></span><span class="bit k-moon" style="--gw:11.2;--x:78.8;--y:6.85;--w:19;--c:#1a1a19;--r:-9deg"><svg viewBox="0 0 100 50" aria-hidden="true"><path d="M0 50A50 50 0 0 1 100 50Z" fill="currentColor"/></svg></span>
+      </article>
+      <article class="row l end flush" style="--c:#c08cff;--gap:6;--ink:-0.22;--tx:41.93">
+        <div class="slot" style="--s:#a6e88f;--px:-4.4;--py:-3.6;--r:-1.3"><a class="print" href="newtennant.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/newtennant-s.webp" srcset="assets/img/etchings/newtennant-s.webp 700w, assets/img/etchings/newtennant.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="newtennant.html"><span>The New</span> <span>Tenant</span></a></h2>
+          <p class="what"><span><i>Publication design</i> <i>CATU</i></span></p>
+        </div>
+        <span class="bit k-dash" style="--gw:8.8;--x:41.93;--y:5.4;--w:12.4;--c:#1a1a19;--r:9deg"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1.5" y="1.5" width="97" height="97" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/></svg></span><span class="bit k-zig" style="--gw:9.2;--x:82.4;--y:3.9;--w:15.4;--c:#c08cff;--r:-8deg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 100V60L25 80L50 60L75 80L100 60V100ZM0 50V10L25 30L50 10L75 30L100 10V50L75 70L50 50L25 70Z" fill="currentColor"/></svg></span>
+      </article>
+      <article class="row r start tail" style="--c:#d9ff72;--gap:7;--ink:-0.32">
+        <div class="slot" style="--s:#c9c4ff;--px:-6.4;--py:3.4;--r:-1.7"><a class="print" href="for.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/for-s.webp" srcset="assets/img/etchings/for-s.webp 700w, assets/img/etchings/for.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="for.html"><span>Creative</span> <span>Foresight</span></a></h2>
+          <p class="what"><span><i>Speculative workshop</i> <i>Accenture Ireland</i></span></p>
+        </div>
+        <span class="bit k-disch" style="--gw:9.2;--x:4.4;--y:32.8;--w:12;--c:#1a1a19;--r:-30deg"><svg viewBox="0 0 100 100" aria-hidden="true"><clipPath id="k6"><circle cx="50" cy="50" r="50"/></clipPath><g clip-path="url(#k6)"><g fill="currentColor"><rect y="0.0" x="0" height="2.6" width="100"/><rect y="5.55" x="0" height="2.6" width="100"/><rect y="11.1" x="0" height="2.6" width="100"/><rect y="16.65" x="0" height="2.6" width="100"/><rect y="22.2" x="0" height="2.6" width="100"/><rect y="27.75" x="0" height="2.6" width="100"/><rect y="33.3" x="0" height="2.6" width="100"/><rect y="38.85" x="0" height="2.6" width="100"/><rect y="44.4" x="0" height="2.6" width="100"/><rect y="49.95" x="0" height="2.6" width="100"/><rect y="55.5" x="0" height="2.6" width="100"/><rect y="61.05" x="0" height="2.6" width="100"/><rect y="66.6" x="0" height="2.6" width="100"/><rect y="72.15" x="0" height="2.6" width="100"/><rect y="77.7" x="0" height="2.6" width="100"/><rect y="83.25" x="0" height="2.6" width="100"/><rect y="88.8" x="0" height="2.6" width="100"/><rect y="94.35" x="0" height="2.6" width="100"/><rect y="99.9" x="0" height="2.6" width="100"/></g></g></svg></span><span class="bit k-arches" style="--gw:11.6;--x:32.55;--y:33.3;--w:22;--c:#c4ee4f;--r:7deg"><svg viewBox="0 0 100 50" aria-hidden="true"><path d="M4 50A46 46 0 0 1 96 50" fill="none" stroke="currentColor" stroke-width="7"/><path d="M17 50A33 33 0 0 1 83 50" fill="none" stroke="currentColor" stroke-width="7"/><path d="M30 50A20 20 0 0 1 70 50" fill="none" stroke="currentColor" stroke-width="7"/><path d="M43 50A7 7 0 0 1 57 50" fill="none" stroke="currentColor" stroke-width="7"/></svg></span>
+      </article>
+      <article class="row m left start" style="--c:#8c93ff;--gap:7.5;--ink:-0.2;--sx:50.09">
+        <div class="slot" style="--s:#ffb6d5;--px:3.2;--py:3.6;--r:1.5"><a class="print" href="game.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/game-s.webp" srcset="assets/img/etchings/game-s.webp 700w, assets/img/etchings/game.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="game.html"><span>Playing</span> <span>the ’Port</span></a></h2>
+          <p class="what"><span><i>Interactive portfolio</i> <i>Personal project</i></span></p>
+        </div>
+        <span class="bit k-pixel" style="--gw:9.8;--x:4.4;--y:31.1;--w:15.4;--c:#8c93ff;--r:12deg"><svg viewBox="0 0 90 90" aria-hidden="true"><g fill="currentColor"><rect x="40" y="0" width="10.1" height="10.1"/><rect x="10" y="10" width="10.1" height="10.1"/><rect x="40" y="10" width="10.1" height="10.1"/><rect x="70" y="10" width="10.1" height="10.1"/><rect x="20" y="20" width="10.1" height="10.1"/><rect x="40" y="20" width="10.1" height="10.1"/><rect x="60" y="20" width="10.1" height="10.1"/><rect x="30" y="30" width="10.1" height="10.1"/><rect x="40" y="30" width="10.1" height="10.1"/><rect x="50" y="30" width="10.1" height="10.1"/><rect x="0" y="40" width="10.1" height="10.1"/><rect x="10" y="40" width="10.1" height="10.1"/><rect x="20" y="40" width="10.1" height="10.1"/><rect x="30" y="40" width="10.1" height="10.1"/><rect x="50" y="40" width="10.1" height="10.1"/><rect x="60" y="40" width="10.1" height="10.1"/><rect x="70" y="40" width="10.1" height="10.1"/><rect x="80" y="40" width="10.1" height="10.1"/><rect x="30" y="50" width="10.1" height="10.1"/><rect x="40" y="50" width="10.1" height="10.1"/><rect x="50" y="50" width="10.1" height="10.1"/><rect x="20" y="60" width="10.1" height="10.1"/><rect x="40" y="60" width="10.1" height="10.1"/><rect x="60" y="60" width="10.1" height="10.1"/><rect x="10" y="70" width="10.1" height="10.1"/><rect x="40" y="70" width="10.1" height="10.1"/><rect x="70" y="70" width="10.1" height="10.1"/><rect x="40" y="80" width="10.1" height="10.1"/></g></svg></span><span class="bit k-checker" style="--gw:8.2;--x:32.49;--y:32.5;--w:12.6;--c:#1a1a19;--r:-11deg"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="0" y="0" width="20" height="20"/><rect x="0" y="40" width="20" height="20"/><rect x="0" y="80" width="20" height="20"/><rect x="20" y="20" width="20" height="20"/><rect x="20" y="60" width="20" height="20"/><rect x="40" y="0" width="20" height="20"/><rect x="40" y="40" width="20" height="20"/><rect x="40" y="80" width="20" height="20"/><rect x="60" y="20" width="20" height="20"/><rect x="60" y="60" width="20" height="20"/><rect x="80" y="0" width="20" height="20"/><rect x="80" y="40" width="20" height="20"/><rect x="80" y="80" width="20" height="20"/></g></svg></span>
+      </article>
+      <article class="row l start flush tail" style="--c:#cdb5ff;--fs:7.6;--mf:12.54;--gap:5;--ink:0.07;--tx:41.93">
+        <div class="slot" style="--s:#bdeba0;--px:-4.4;--py:4.2;--r:-1.3"><a class="print" href="aidiversity.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/aidiversity-s.webp" srcset="assets/img/etchings/aidiversity-s.webp 700w, assets/img/etchings/aidiversity.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
+        <div class="title">
+          <h2><a href="aidiversity.html"><span>AI Advertising</span> <span>and the Simulation</span> <span>of Diversity</span></a></h2>
+          <p class="what"><span><i>Opinion</i> <i>Writing</i></span></p>
+        </div>
+        <span class="bit extra k-dotfade" style="--gw:9.2;--x:0;--y:0;--w:14;--c:#1a1a19;--r:0deg"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="10" cy="10" r="7.6"/><circle cx="10" cy="26" r="6.45"/><circle cx="10" cy="42" r="5.3"/><circle cx="10" cy="58" r="4.15"/><circle cx="10" cy="74" r="3.0"/><circle cx="10" cy="90" r="1.85"/><circle cx="26" cy="10" r="7.6"/><circle cx="26" cy="26" r="6.45"/><circle cx="26" cy="42" r="5.3"/><circle cx="26" cy="58" r="4.15"/><circle cx="26" cy="74" r="3.0"/><circle cx="26" cy="90" r="1.85"/><circle cx="42" cy="10" r="7.6"/><circle cx="42" cy="26" r="6.45"/><circle cx="42" cy="42" r="5.3"/><circle cx="42" cy="58" r="4.15"/><circle cx="42" cy="74" r="3.0"/><circle cx="42" cy="90" r="1.85"/><circle cx="58" cy="10" r="7.6"/><circle cx="58" cy="26" r="6.45"/><circle cx="58" cy="42" r="5.3"/><circle cx="58" cy="58" r="4.15"/><circle cx="58" cy="74" r="3.0"/><circle cx="58" cy="90" r="1.85"/><circle cx="74" cy="10" r="7.6"/><circle cx="74" cy="26" r="6.45"/><circle cx="74" cy="42" r="5.3"/><circle cx="74" cy="58" r="4.15"/><circle cx="74" cy="74" r="3.0"/><circle cx="74" cy="90" r="1.85"/><circle cx="90" cy="10" r="7.6"/><circle cx="90" cy="26" r="6.45"/><circle cx="90" cy="42" r="5.3"/><circle cx="90" cy="58" r="4.15"/><circle cx="90" cy="74" r="3.0"/><circle cx="90" cy="90" r="1.85"/></g></svg></span><span class="bit k-rings" style="--gw:9.8;--x:61.67;--y:29.8;--w:16.4;--c:#f0532d;--r:0deg"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="4.2"/><circle cx="50" cy="50" r="36.5" fill="none" stroke="currentColor" stroke-width="4.2"/><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="4.2"/><circle cx="50" cy="50" r="15.5" fill="none" stroke="currentColor" stroke-width="4.2"/><circle cx="50" cy="50" r="6" fill="currentColor"/></svg></span>
+      </article>
     </div>
-    <div id="no1">
-      <div id="container1">
-        <!-- Info-text acting as a button -->
-        <div class="info-text" role="button" tabindex="0">
-          <p><span>&#9432;</span> How to Navigate</p>
-        </div>
-        <button class="toggle-next">Next &#x27A1;</button>
-        <!-- Draggable Items with Low-res and High-res Images -->
-        <div class="draggable">
-          <a href="un.html">
-            <img src="img/low/unfinished.jpeg" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/unfinished.webp" alt="High-Res Image" class="high-res fade-in" />
-            <h1>Unfinished Business <span style="opacity: 40%;">| Platform Development</span></h1>
-          </a>
-        </div>
-
-        <div class="draggable">
-          <a href="52.html">
-            <img src="img/debt.gif" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/debt.gif" alt="High-Res Image" class="high-res fade-in" />
-            <h1>52 Insights <span style="opacity: 40%;">| Youth Marketing</span></h1>
-          </a>
-        </div>
-                <div class="draggable">
-          <a href="goodluck.html">
-            <img src="img/TGLC.webp" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/TGLC.webp" alt="High-Res Image" class="high-res fade-in" />
-            <h1>The Good Luck Club <span style="opacity: 40%;">| ANU Productions</span></h1>
-          </a>
-        </div>
-        <div class="draggable" >
-          <a href="path.html">
-            <img src="img/low/Pathfinder_Background_V1.png" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/Pathfinder_Background_V1.png" alt="High-Res Image" class="high-res fade-in" />
-            <h1>Pathfinder <span style="opacity: 40%;">| A Brief Worth Breaking</span></h1>
-          </a>
-        </div>
-
-        <div class="draggable">
-          <a href="trust.html">
-            <img src="img/low/Slide10.jpeg" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/Slide10.webp" alt="High-Res Image" class="high-res fade-in" />
-            <h1>Trust Fall <span style="opacity: 40%;">| Interaction Design</span></h1>
-          </a>
-        </div>
-
-      </div>
-    </div>
-    <div id="no2">
-      <div id="container2">
-        <!-- Info-text acting as a button here as well -->
-        <div class="info-text" role="button" tabindex="0">
-          <p><span>&#9432;</span> How to Navigate</p>
-        </div>
-        <button class="toggle-back">&#x2B05; Back</button>
-        <button class="toggle-next">Next &#x27A1;</button>
-        <!-- Draggable Items with Low-res and High-res Images -->
-        <div class="draggable">
-          <a href="gaze23.html">
-            <img src="img/low/GAZE_01.png" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/GAZE_01.webp" alt="High-Res Image" class="high-res fade-in" />
-            <h1>GAZE Film Fest 2023 <span style="opacity: 40%;">| Brand Identity</span></h1>
-          </a>
-        </div>
-
-        <div class="draggable">
-          <a href="tech.html">
-            <img src="img/low/techad.jpg" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/techadoption.gif" alt="High-Res Image" class="high-res fade-in" />
-            <h1>Tech Adoption <span style="opacity: 40%;">| Science Communication</span></h1>
-          </a>
-        </div>
-
-        <div class="draggable">
-          <a href="game.html">
-            <img src="img/playing.webp" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/playing.webp" alt="High-Res Image" class="high-res fade-in" />
-            <h1>Playing The Port' <span style="opacity: 40%;">| Interactive Portfolio</span></h1>
-          </a>
-        </div>
-        <div class="draggable">
-          <a href="gaze24.html">
-            <img src="img/low/gazefilm.jpg" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/gazefilm.gif" alt="High-Res Image" class="high-res fade-in" />
-            <h1>GAZE Film Fest 2024 <span style="opacity: 40%;">| Accessible Ecosystem</span></h1>
-          </a>
-        </div>
-
-        <div class="draggable">
-          <a href="newtennant.html">
-            <img src="img/low/catu02.png" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/catu02.png" alt="High-Res Image" class="high-res fade-in" />
-            <h1>The New Tenant <span style="opacity: 40%;">| Activism</span></h1>
-          </a>
-        </div>
-
-
-      </div>
-    </div>
-
-    <div id="no3" style="display:none;">
-      <div id="container3">
-        <!-- Info text -->
-        <div class="info-text" role="button" tabindex="0">
-          <p><span>&#9432;</span> How to Navigate</p>
-        </div>
-    
-        <!-- BACK button (goes to page-2) -->
-        <button class="toggle-back">&#x2B05; Back</button>
-    
-        <div class="draggable">
-          <a href="flag.html">
-            <img src="img/low/Final-render-New-Flag-2draft-2.png" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/Final-render-New-Flag-2draft-2.png" alt="High-Res Image" class="high-res fade-in" />
-            <h1>Just To Flag <span style="opacity: 40%;">| Public Installation</span></h1>
-          </a>
-        </div>
-        <div class="draggable" id="mobilehide">
-          <a href="card.html">
-            <img src="img/Cast Of Characters.png" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/Cast Of Characters.png" alt="High-Res Image" class="high-res fade-in" />
-            <h1>Cast of Characters <span style="opacity: 40%;">| Interaction Design</span></h1>
-          </a>
-        </div>
-        <div class="draggable">
-          <a href="pol.html">
-            <img src="img/low/BLUE-jpeg-4.jpg" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/BLUE-jpeg-4.webp" alt="High-Res Image" class="high-res fade-in" />
-            <h1>Political Material <span style="opacity: 40%;">| Material Culture</span></h1>
-          </a>
-        </div>
-
-
-        <div class="draggable">
-          <a href="spec.html">
-            <img src="img/low/newspaper1.jpg" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/newspaper1.webp" alt="High-Res Image" class="high-res fade-in" />
-            <h1>The Daily Metaverse <span style="opacity: 40%;">| Speculative Design</span></h1>
-          </a>
-        </div>
-
-        <div class="draggable">
-          <a href="for.html">
-            <img src="img/low/foresightcreative.png" alt="Low-Res Image" class="low-res loading" />
-            <img src="img/low/foresightcreative.png" alt="High-Res Image" class="high-res fade-in" />
-            <h1>Creative Foresight <span style="opacity: 40%;">| Speculative Workshop</span></h1>
-          </a>
-        </div>
-    
-      </div>
-    </div>
-
-  </div>
-  <div class="band">
-    <h1>Playing The 'Port | Interactive Portfolio</h1>
-    <a href="game.html"><h2 style="color:#afeb2f; border: 1px solid #afeb2f;">Explore</h2></a>
-  </div>
-  <div class="band" style="background-color: #171717;">
-    <h1>AI Advertising & The Simulation of Diversity | Opinion</h1>
-    <a href="aidiversity.html"><h2 style="color:#afeb2f; border: 1px solid #afeb2f;">Explore</h2></a>
-  </div>
-  <div class="band" style="height: 2vh !important; padding: 2vw !important;"></div>
-  <footer>
-    <div class="social-icons">
-      <a href="https://www.instagram.com/patrickfeeneydesigner/" target="_blank" aria-label="Instagram" role="link">
-        <img src="img/instagram-icon.png" alt="Instagram" tabindex="0" />
-      </a>
-      <a href="mailto:patfeeney1098@gmail.com" target="_blank" aria-label="Email" role="link">
-        <img src="img/email.png" alt="Email Me" tabindex="0" />
-      </a>
-    </div>
-    <div class="footer-text">
-      &copy; Patrick Feeney Design 2024 | All rights reserved
-    </div>
+    <section class="index" id="index">
+      <h2>Index</h2>
+      <ol>
+        <li style="--c:#6ac4f5"><a href="gaze24.html"><span class="n">GAZE Film Fest 2024</span><span class="d">Visual identity</span></a></li>
+        <li style="--c:#ff8c82"><a href="spec.html"><span class="n">The Daily Metaverse</span><span class="d">Speculative design</span></a></li>
+        <li style="--c:#c79bff"><a href="trust.html"><span class="n">Trust Fall</span><span class="d">Interaction design</span></a></li>
+        <li style="--c:#fd6b56"><a href="meta.html"><span class="n">Meta Summer Fête</span><span class="d">Event identity</span></a></li>
+        <li style="--c:#ff9bff"><a href="card.html"><span class="n">Cast of Characters</span><span class="d">Interaction design</span></a></li>
+        <li style="--c:#9affe7"><a href="path.html"><span class="n">Pathfinder</span><span class="d">Integrated design</span></a></li>
+        <li style="--c:#4cf05a"><a href="52.html"><span class="n">52 Insights</span><span class="d">Youth marketing</span></a></li>
+        <li style="--c:#f5ea3a"><a href="gaze23.html"><span class="n">GAZE Film Fest 2023</span><span class="d">Brand identity</span></a></li>
+        <li style="--c:#ff6b6b"><a href="pol.html"><span class="n">Political Material</span><span class="d">Publication and sculpture</span></a></li>
+        <li style="--c:#ffb65e"><a href="tech.html"><span class="n">Tech Adoption</span><span class="d">Science communication</span></a></li>
+        <li style="--c:#6fbdf8"><a href="goodluck.html"><span class="n">The Good Luck Club</span><span class="d">Design identity</span></a></li>
+        <li style="--c:#afeb2f"><a href="un.html"><span class="n">Unfinished Business</span><span class="d">Platform development</span></a></li>
+        <li style="--c:#7b9bff"><a href="flag.html"><span class="n">Just To Flag</span><span class="d">Public installation</span></a></li>
+        <li style="--c:#c08cff"><a href="newtennant.html"><span class="n">The New Tenant</span><span class="d">Publication design</span></a></li>
+        <li style="--c:#d9ff72"><a href="for.html"><span class="n">Creative Foresight</span><span class="d">Speculative workshop</span></a></li>
+        <li style="--c:#8c93ff"><a href="game.html"><span class="n">Playing the ’Port</span><span class="d">Interactive portfolio</span></a></li>
+        <li style="--c:#cdb5ff"><a href="aidiversity.html"><span class="n">AI Advertising and the Simulation of Diversity</span><span class="d">Opinion</span></a></li>
+      </ol>
+    </section>
+  </main>
+  <button type="button" class="tidy" id="tidy" hidden>Tidy up</button>
+  <footer class="foot">
+    <p>© Patrick Feeney Design 2026</p>
+    <ul>
+      <li><a href="mailto:patfeeney1098@gmail.com">patfeeney1098@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/patrickfeeneydesigner/">Instagram</a></li>
+      <li><a href="Patrick_Feeney_Resume.pdf">Résumé (PDF)</a></li>
+    </ul>
   </footer>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      let activeContainerId = "container1";
-      let isDragging = false;
-      let activeElement = null, offsetX = 0, offsetY = 0;
-      let velocityX = 0, velocityY = 0;
-      const friction = 0.95;
-      let zIndexCounter = 1000;
-  
-      const savedPositions = {
-  container1: [],
-  container2: [],
-  container3: []   // ← new
-};
-
-  
-      // Grab references to Next & Back buttons
-      const nextBtn = document.querySelector(".toggle-button1");
-      const backBtn = document.querySelector(".toggle-button2");
-  
-      // Determine which "page" (container) is visible
-      const container1 = document.getElementById("no1");
-      const container2 = document.getElementById("no2");
-  
-      // ----------------------------------------------------------
-      // 1) HELP/INFO OVERLAY LOGIC
-      // ----------------------------------------------------------
-      const overlayShown = localStorage.getItem("overlayShown") === "true";
-      const overlayClosedAt = localStorage.getItem("overlayClosedAt");
-      const oneDay = 24 * 60 * 60 * 1000;
-      const now = Date.now();
-  
-      if (!overlayShown || !overlayClosedAt || (now - parseInt(overlayClosedAt)) > oneDay) {
-        document.getElementById('instructionOverlay').style.display = 'flex';
-      } else {
-        document.getElementById('instructionOverlay').style.display = 'none';
-      }
-  
-      document.getElementById('closeInstructionBtn').addEventListener('click', () => {
-        document.getElementById('instructionOverlay').style.display = 'none';
-        localStorage.setItem("overlayShown", "true");
-        localStorage.setItem("overlayClosedAt", Date.now().toString());
-      });
-  
-      // Let the info-text also show the overlay
-      document.querySelectorAll('.info-text').forEach(infoText => {
-        infoText.addEventListener('click', () => {
-          document.getElementById('instructionOverlay').style.display = 'flex';
-        });
-      });
-  
-      // ----------------------------------------------------------
-      // 2) DRAGGABLE SETUP FUNCTION
-      // ----------------------------------------------------------
-      function setupDraggable(containerId) {
-        const container = document.getElementById(containerId);
-        const containerRect = container.getBoundingClientRect();
-        const draggables = container.querySelectorAll('.draggable');
-  
-        // If positions were already saved, restore them
-        if (savedPositions[containerId].length === draggables.length) {
-          draggables.forEach((elem, index) => {
-            const { left, top, zIndex } = savedPositions[containerId][index];
-            elem.style.left = `${left}px`;
-            elem.style.top = `${top}px`;
-            if (zIndex) {
-              elem.style.zIndex = zIndex;
-              if (zIndex > zIndexCounter) {
-                zIndexCounter = zIndex;
-              }
-            }
-          });
-          return;
-        }
-  
-        // Otherwise, place each draggable randomly without overlapping
-        let placedData = [];
-        draggables.forEach((elem, index) => {
-          const lowRes = elem.querySelector('img.low-res');
-  
-          function placeRandomly() {
-            const w = elem.offsetWidth;
-            const h = elem.offsetHeight;
-            const maxX = containerRect.width - w;
-            const maxY = containerRect.height - h;
-  
-            // Overlap check for "forbidden zone"
-            function overlapsZone(x, y, w, h) {
-              for (const d of placedData) {
-                if (
-                  x < d.fzX2 && (x + w) > d.fzX1 &&
-                  y < d.fzY2 && (y + h) > d.fzY1
-                ) {
-                  return true;
-                }
-              }
-              return false;
-            }
-  
-            let attempts = 500;
-            let randomX, randomY;
-            let foundSpot = false;
-            while (attempts > 0 && !foundSpot) {
-              randomX = Math.floor(Math.random() * maxX);
-              randomY = Math.floor(Math.random() * maxY);
-              if (!overlapsZone(randomX, randomY, w, h)) {
-                foundSpot = true;
-              }
-              attempts--;
-            }
-  
-            // If we couldn’t find a spot, place center
-            if (!foundSpot) {
-              randomX = Math.floor(maxX / 2);
-              randomY = Math.floor(maxY / 2);
-            }
-  
-            elem.style.left = `${randomX}px`;
-            elem.style.top = `${randomY}px`;
-  
-            // Create a smaller "forbidden zone" near the center of the image
-            const fzW = w * 0.22;
-            const fzH = h * 0.22;
-            const fzX1 = randomX + (w - fzW) / 2;
-            const fzY1 = randomY + (h - fzH) / 2;
-            placedData.push({
-              fzX1: fzX1,
-              fzX2: fzX1 + fzW,
-              fzY1: fzY1,
-              fzY2: fzY1 + fzH
-            });
-  
-            // Save position
-            savedPositions[containerId][index] = {
-              left: randomX,
-              top: randomY,
-              zIndex: parseInt(elem.style.zIndex) || 1000
-            };
-          }
-  
-          // If low-res is already loaded, place immediately
-          if (lowRes.complete && lowRes.naturalWidth > 0) {
-            placeRandomly();
-          } else {
-            lowRes.onload = placeRandomly;
-          }
-  
-          // Double-tap on mobile
-          let lastTapTime = 0;
-          const link = elem.querySelector('a');
-          link.addEventListener('touchend', function(e) {
-            const currentTime = new Date().getTime();
-            const gap = currentTime - lastTapTime;
-            if (gap < 300 && gap > 0) {
-              window.location.href = this.href;
-            }
-            lastTapTime = currentTime;
-            e.preventDefault();
-          }, false);
-  
-          // Double-click on desktop
-          let clickTimeout = null;
-          link.addEventListener('click', function(e) {
-            e.preventDefault();
-            if (clickTimeout !== null) {
-              clearTimeout(clickTimeout);
-              clickTimeout = null;
-              window.location.href = this.href;
-            } else {
-              clickTimeout = setTimeout(() => {
-                clickTimeout = null;
-              }, 300);
-            }
-          });
-        });
-      }
-  
-      // Init container1 by default
-      setupDraggable("container1");
-  
-      // ----------------------------------------------------------
-      // 3) DRAG EVENTS
-      // ----------------------------------------------------------
-      function startDrag(e) {
-        const container = document.getElementById(activeContainerId);
-        const target = (e.targetTouches && e.targetTouches[0]) ? e.targetTouches[0].target : e.target;
-        if (target.closest && target.closest('.draggable')) {
-          activeElement = target.closest('.draggable');
-          const rect = activeElement.getBoundingClientRect();
-          const containerRect = container.getBoundingClientRect();
-          const clientX = (e.targetTouches && e.targetTouches[0]) ? e.targetTouches[0].clientX : e.clientX;
-          const clientY = (e.targetTouches && e.targetTouches[0]) ? e.targetTouches[0].clientY : e.clientY;
-  
-          offsetX = clientX - rect.left;
-          offsetY = clientY - rect.top;
-          isDragging = true;
-          velocityX = 0;
-          velocityY = 0;
-  
-          zIndexCounter++;
-          activeElement.style.zIndex = zIndexCounter;
-          activeElement.classList.add('dragging');
-          e.preventDefault();
-        }
-      }
-  
-      function onMove(e) {
-        if (isDragging && activeElement) {
-          const container = document.getElementById(activeContainerId);
-          const containerRect = container.getBoundingClientRect();
-          const clientX = (e.targetTouches && e.targetTouches[0]) ? e.targetTouches[0].clientX : e.clientX;
-          const clientY = (e.targetTouches && e.targetTouches[0]) ? e.targetTouches[0].clientY : e.clientY;
-  
-          const newX = clientX - containerRect.left - offsetX;
-          const newY = clientY - containerRect.top - offsetY;
-  
-          velocityX = newX - parseFloat(activeElement.style.left || 0);
-          velocityY = newY - parseFloat(activeElement.style.top || 0);
-  
-          activeElement.style.left = `${newX}px`;
-          activeElement.style.top = `${newY}px`;
-        }
-      }
-  
-      function endDrag() {
-        if (isDragging) {
-          isDragging = false;
-          if (activeElement) {
-            activeElement.classList.remove('dragging');
-            activeElement.classList.add('dropped');
-            activeElement.addEventListener('animationend', function handleAnimationEnd() {
-              activeElement.classList.remove('dropped');
-              activeElement.removeEventListener('animationend', handleAnimationEnd);
-            });
-  
-            // Update saved positions
-            const container = document.getElementById(activeContainerId);
-            const draggables = Array.from(container.querySelectorAll('.draggable'));
-            const index = draggables.indexOf(activeElement);
-            if (index > -1) {
-              savedPositions[activeContainerId][index].left = parseFloat(activeElement.style.left);
-              savedPositions[activeContainerId][index].top = parseFloat(activeElement.style.top);
-              savedPositions[activeContainerId][index].zIndex = parseInt(activeElement.style.zIndex);
-            }
-          }
-  
-          // Momentum effect
-          function applyMomentum() {
-            if (!isDragging && activeElement) {
-              const container = document.getElementById(activeContainerId);
-              const containerRect = container.getBoundingClientRect();
-              let newX = parseFloat(activeElement.style.left || 0) + velocityX;
-              let newY = parseFloat(activeElement.style.top || 0) + velocityY;
-  
-              velocityX *= friction;
-              velocityY *= friction;
-  
-              // Boundaries
-              newX = Math.max(0, Math.min(containerRect.width - activeElement.offsetWidth, newX));
-              newY = Math.max(0, Math.min(containerRect.height - activeElement.offsetHeight, newY));
-  
-              activeElement.style.left = `${newX}px`;
-              activeElement.style.top = `${newY}px`;
-  
-              // Update again
-              const draggables = Array.from(container.querySelectorAll('.draggable'));
-              const index = draggables.indexOf(activeElement);
-              if (index > -1) {
-                savedPositions[activeContainerId][index].left = newX;
-                savedPositions[activeContainerId][index].top = newY;
-              }
-  
-              if (Math.abs(velocityX) > 0.5 || Math.abs(velocityY) > 0.5) {
-                requestAnimationFrame(applyMomentum);
-              }
-            }
-          }
-          applyMomentum();
-        }
-      }
-  
-      document.addEventListener('mousedown', startDrag, false);
-      document.addEventListener('mousemove', onMove, false);
-      document.addEventListener('mouseup', endDrag, false);
-  
-      document.addEventListener('touchstart', startDrag, { passive: false });
-      document.addEventListener('touchmove', onMove, { passive: false });
-      document.addEventListener('touchend', endDrag, false);
-  
-      // ----------------------------------------------------------
-      // 4) LAZY-LOAD HIGH-RES IMAGES
-      // ----------------------------------------------------------
-      const highResImages = document.querySelectorAll('img.high-res');
-      const loadHighResImage = (img) => {
-        const highResSrc = img.src;
-        if (!highResSrc) return;
-        const tmp = new Image();
-        tmp.src = highResSrc;
-        tmp.onload = () => {
-          img.classList.add('loaded');
-          const lowResImg = img.previousElementSibling;
-          if (lowResImg && lowResImg.classList.contains('loading')) {
-            lowResImg.classList.remove('loading');
-          }
-        };
-      };
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              loadHighResImage(entry.target);
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { rootMargin: "50px", threshold: 0.1 });
-        highResImages.forEach(img => observer.observe(img));
-      } else {
-        highResImages.forEach(img => loadHighResImage(img));
-      }
-  
-// ─────────────────────────────────────────────
-// 5)  SIMPLE MULTI-PAGE NAV (now 3 pages)
-// ---------------------------------------------
-const pages      = ["no1", "no2", "no3"];  // wrappers we created
-let   pageIndex  = 0;                       // start on first page
-
-// cache all nav buttons in one go
-document.querySelectorAll(".toggle-button1")   // Next on page-1
-        .forEach(btn => btn.classList.add("toggle-next"));
-document.querySelectorAll(".toggle-button2")   // Back on page-2
-        .forEach(btn => btn.classList.add("toggle-back"));
-// page-3’s buttons are already toggle-next / toggle-back in the HTML
-
-function showPage(i) {
-  // clamp index
-  pageIndex = Math.max(0, Math.min(i, pages.length - 1));
-
-  // show/hide wrappers
-  pages.forEach((id, idx) => {
-    document.getElementById(id).style.display =
-      idx === pageIndex ? "block" : "none";
-  });
-
-  // set active container & (re)initialise draggables
-  activeContainerId = "container" + (pageIndex + 1);
-  setupDraggable(activeContainerId);
-
-  // after switching we recalc sticky offsets for whichever
-  // nav button is currently visible
-  document.querySelectorAll(".toggle-next, .toggle-back").forEach(btn => {
-    btn.dataset.originalOffset = btn.getBoundingClientRect().top + window.scrollY;
-  });
-  handleScroll();
-}
-
-// global click delegation for nav buttons
-document.addEventListener("click", e => {
-  if (e.target.closest(".toggle-next"))  showPage(pageIndex + 1);
-  if (e.target.closest(".toggle-back"))  showPage(pageIndex - 1);
-});
-
-// initialise (page-1 is already visible in the markup)
-showPage(0);
-
-
-  
-      // ----------------------------------------------------------
-      // 7) HOVER TEXT MOUSE-EFFECT
-      // ----------------------------------------------------------
-      document.querySelectorAll('.hover-text').forEach((hoverText) => {
-        hoverText.addEventListener('mousemove', (e) => {
-          const rect = hoverText.getBoundingClientRect();
-          const x = ((e.clientX - rect.left) / rect.width) * 100 + '%';
-          const y = ((e.clientY - rect.top) / rect.height) * 100 + '%';
-          hoverText.style.setProperty('--x', x);
-          hoverText.style.setProperty('--y', y);
-        });
-        hoverText.addEventListener('mouseenter', () => {
-          hoverText.classList.add('active');
-        });
-        hoverText.addEventListener('mouseleave', () => {
-          hoverText.classList.remove('active');
-        });
-      });
-  
-      // ----------------------------------------------------------
-      // 8) FADE-ME TEXT ON SCROLL
-      // ----------------------------------------------------------
-      window.addEventListener('scroll', function() {
-        const scrollY = window.scrollY || document.documentElement.scrollTop;
-        let newOpacity = 1 - (scrollY / 300);
-        if (newOpacity < 0.6) {
-          newOpacity = 0.6;
-        }
-        document.querySelectorAll('.fade-me').forEach(span => {
-          span.style.opacity = newOpacity;
-        });
-      });
-    });
-  </script>
-  
+  <script src="assets/js/home.js"></script>
 </body>
 </html>

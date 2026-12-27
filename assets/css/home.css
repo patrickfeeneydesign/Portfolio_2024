@@ -1,0 +1,264 @@
+/* Home.
+   Three equal columns (--col) carry a block of colour and a title. Each engraving starts exactly covering its block, then
+   slides off it to --px / --py / --r. The page has two views of the same markup: the cascade, and .grid on <html>.
+
+   Set on each .row:  --c project colour, --gap space below, --ink trims the blank sliver before the first letter,
+                      --tx where a title on the right starts, --sx where an engraving near the middle starts.
+   Sizes, when they differ from the defaults:  --fs cascade title, --mf the same on a phone, --gf grid title.
+   Set on each .bit:  --x --y --w place and size in the cascade, --gw size in the grid, --c colour, --r turn. All in vw. */
+
+.home { --col: 33.3333vw; --tall: calc(var(--col) * 2022 / 1400); overflow-x: clip; }
+.home .bar { position: fixed; inset: 0 0 auto; background: none; pointer-events: none; }
+.home .bar a { pointer-events: auto; background: var(--paper); padding: 5px 8px 4px; margin: 0 -8px; }
+
+/* ---------- greeting ---------- */
+.hello, .row { position: relative; height: var(--tall); isolation: isolate; }
+.hello { margin-bottom: 1vw; }
+.hello h1 { position: absolute; left: var(--g); top: calc(56px + 1.6vw); font-size: 11.2vw; line-height: .84; letter-spacing: -.055em; }
+.hello h1 span { display: block; white-space: nowrap; }
+.bio { position: absolute; left: var(--g); bottom: var(--g); width: 48vw; display: grid; gap: clamp(16px, 2vw, 34px); justify-items: start; }
+.intro { font: 300 2.6vw/1.13 var(--serif); letter-spacing: -.024em; text-wrap: pretty; }
+.intro a { font-style: italic; text-underline-offset: .12em; }
+.intro a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+
+/* an invitation to the game, straight after the greeting and much quieter than it */
+.dare { position: absolute; left: var(--g); top: calc(56px + 1.6vw + 18.8vw + 1.3vw); display: flex; align-items: center; gap: 12px; text-decoration: none; font: 360 clamp(20px, 2.08vw, 38px)/1 var(--serif); letter-spacing: -.018em; }
+.dare span { transform: translateY(.09em); }   /* the letters, not their line, sit level with the button */
+.dare b { display: block; border: 1.5px solid var(--ink); padding: 12px 21px 11px; font: 400 15px/1 var(--mono); letter-spacing: 0; transition: background .2s; }
+.dare:hover b, .dare:focus-visible b { background: var(--pink); }
+
+.views { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); font: 400 13px/1 var(--mono); }
+.views::before { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--ink); transition: transform .5s cubic-bezier(.5, 0, .15, 1); }
+.grid .views::before { transform: translateX(100%); }
+.views button { position: relative; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 11px 15px 10px; transition: color .3s .1s; }
+.views button[aria-pressed=true] { color: var(--paper); }
+.views button[aria-pressed=false]:hover { background: var(--pink); }
+.views svg { width: 13px; height: 13px; flex: none; }
+html:not(.js) .views { display: none; }
+
+/* ---------- engravings ---------- */
+.row { --t: var(--ink); --fs: 10.4; --mf: 17.4; --gf: 4.7; margin-bottom: calc(var(--gap) * 1vw); }
+.slot { position: absolute; top: 0; left: 0; width: var(--col); height: 100%; }
+.slot::before { content: ""; position: absolute; inset: 1px; background: var(--s); }
+.js .slot:not(.in)::before { visibility: hidden; }   /* the colour stays hidden until its print has loaded and begins to move */
+.flush .slot { left: 4.6vw; }   /* room to slide left without leaving the page */
+.r .slot, .hello .slot { left: calc(var(--col) * 2); }
+.print { position: relative; display: block; height: 100%; --lx: calc(var(--px) * var(--far, 1) * 1vw); --ly: calc(var(--py) * var(--far, 1) * 1vw); --lr: calc(var(--r) * 1deg); transform: translate(calc(var(--lx) + var(--dx, 0px)), calc(var(--ly) + var(--dy, 0px))) rotate(calc(var(--lr) + var(--turn, 0deg))); transition: transform 1.9s cubic-bezier(.5, 0, .15, 1) .45s; }
+.hello .print { transition-delay: 1s; }
+.slot.set > .print { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }   /* once it has arrived, tidying up is quick again */
+.js .slot:not(.in) .print { --lx: 0vw; --ly: 0vw; --lr: 0deg; }
+.print img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+/* ---------- titles, each with its byline tucked underneath until you reach for it ---------- */
+.title { position: absolute; inset: 0 0 0 var(--col); padding: 0 var(--g); font-size: calc(var(--fs) * 1vw); display: flex; flex-direction: column; pointer-events: none; }
+.title h2 { font-size: 1em; line-height: .84; letter-spacing: -.05em; }
+.row h2 a { pointer-events: auto; position: relative; isolation: isolate; outline: 0; text-decoration: none; display: block; width: fit-content; max-width: 100%; transition: color .2s .12s; }
+.row h2 span { position: relative; display: block; width: fit-content; white-space: nowrap; }
+.r .title { inset: 0 var(--col) 0 0; }
+.m.left .title { inset: 0 58.3333vw 0 0; padding-right: 0; }
+.start .title { --rise: 3.6vw; padding-top: calc(var(--g) + .062em + 2vw); transition: transform .6s cubic-bezier(.5, 0, .15, 1) .12s; }   /* sits a little low, so it has room to rise */
+.end .title { justify-content: flex-end; padding-bottom: calc(var(--g) - .187em); }   /* baseline lands on the margin */
+
+@media (min-width: 761px) {
+  .hello { height: max(calc(var(--tall) + 2vw), calc(38.5vw + 172px)); }   /* as tall as its words need; the portrait keeps its own size */
+  .hello .slot { height: var(--tall); }
+  .hello h1 { margin-left: -.031em; }
+  .row .title { margin-left: calc(var(--ink) * 1vw); }
+  /* titles on the right all stand the same distance from their engraving; titles on the left stand in by twice the page margin,
+     and sit lower, so rising never brings them near the print above */
+  .row[style*="--tx"] .title { left: calc(var(--tx) * 1vw); right: 0; padding-left: 0; padding-right: 0; }
+  .r .title, .m.left .title { padding-left: 4.4vw; }
+  .r.start .title, .m.left.start .title { padding-top: calc(var(--g) + .062em + 4.6vw); }
+  .row[style*="--sx"] .slot { left: calc(var(--sx) * 1vw); }
+}
+
+/* reach for a title and three things happen together: it is marked in its project's colour, it lifts, and its byline
+   comes up from underneath. Letting go waits a moment (.12s) before undoing it */
+.row h2 span::before { content: ""; position: absolute; z-index: -1; inset: -.05em -.06em -.02em -.05em; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.5, 0, .15, 1) .12s; }
+.row h2 span:first-child::before { top: -.11em; }
+.row h2 span:last-child::before { bottom: .09em; }   /* even colour above and below the letters */
+.tail h2 span:last-child::before { bottom: -.1em; }   /* with room for the tail of a g, p or y */
+.what { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.5, 0, .15, 1) .12s; }
+.what > span { overflow: hidden; font: 400 14px/1.5 var(--mono); }
+.what i { display: block; font-style: normal; transform: translateY(110%); opacity: 0; transition: transform .45s cubic-bezier(.5, 0, .15, 1) .12s, opacity .3s .12s; }
+.what i:first-child { margin-top: calc(var(--fs) * .17vw); }
+.row:has(h2 a:hover, h2 a:focus-visible, .print:hover) {
+  & h2 span::before { transform: none; transition-delay: 0s; }
+  & h2 a { color: var(--t); transition-delay: 0s; }
+  & .what { grid-template-rows: 1fr; transition-delay: 0s; }
+  & .what i { transform: none; opacity: 1; transition: transform .7s cubic-bezier(.2, .8, .2, 1) .16s, opacity .3s .16s; }
+  & .what i + i { transition-delay: .25s; }
+  &.start .title { transform: translateY(calc(var(--rise) * -1)); transition-delay: 0s; }
+}
+/* once reached, the title's catchment stretches down over where it was and over the byline,
+   so it can rise out from under the pointer without letting go */
+.row h2 a:hover::after { content: ""; position: absolute; inset: -14px -24px calc(var(--fs) * -.17vw - 64px); }
+@media (hover: none) { .what { grid-template-rows: 1fr; } .what i { transform: none; opacity: 1; } }   /* nothing to hover with: always there */
+
+/* ---------- cut-paper shapes ---------- */
+.bit { --shake: 6; position: absolute; left: calc(var(--x) * 1vw); top: calc(var(--y) * 1vw); width: calc(var(--w) * 1vw); color: var(--c); transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(calc(var(--r) + var(--turn, 0deg))); transition: transform .5s cubic-bezier(.2, .8, .2, 1); touch-action: none; z-index: 2; }
+.bit svg { width: 100%; pointer-events: none; }
+.extra { display: none; }   /* a second shape for the two projects that only have one in the cascade */
+/* small laptops and tablets: captions keep their size, so the shapes give way */
+@media (min-width: 761px) and (max-width: 1180px) { .bit { scale: .78; } }
+@media (min-width: 761px) and (max-width: 900px) { .bit { scale: .64; } }
+
+/* ---------- loose things: prints and shapes can be picked up ---------- */
+.print, .bit { cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.held { transition: none !important; cursor: grabbing !important; }
+.row:has(.moved), .hello:has(.moved) { z-index: 3; }
+.row:has(.held), .hello:has(.held) { z-index: 9; }
+@media (hover: hover) {
+  .print:hover > img, .bit:hover > svg { animation: wiggle .55s cubic-bezier(.3, .6, .4, 1); }
+  .held > * { animation: none !important; }
+}
+@media (hover: none) { .bit.in > svg { animation: wiggle .7s .3s cubic-bezier(.3, .6, .4, 1); } }
+@keyframes wiggle { 0%, 100% { rotate: 0deg; } 22% { rotate: calc(var(--shake, 1) * -1.3deg); } 48% { rotate: calc(var(--shake, 1) * 1deg); } 74% { rotate: calc(var(--shake, 1) * -.5deg); } }
+.tip { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; font: 400 11px/1 var(--mono); background: var(--ink); color: #f4f3ef; padding: 5px 7px 4px; white-space: nowrap; opacity: 0; transition: opacity .15s; }
+.tip.on { opacity: 1; }
+.tidy { position: fixed; right: var(--g); bottom: 16px; z-index: 40; background: var(--ink); color: var(--paper); font: 400 13px/1 var(--mono); padding: 12px 14px 11px; }
+.tidy:hover { background: var(--pink); color: var(--ink); }
+
+/* ---------- index ---------- */
+.index { position: relative; background: var(--paper); padding: 9vw 0 8vw; scroll-margin-top: -4vw; }
+.index h2 { padding: 0 var(--g) .22em; font-size: 10.4vw; line-height: .84; letter-spacing: -.05em; margin-left: -.03em; }
+.index li { border-top: 1px solid var(--ink); }
+.index li:last-child { border-bottom: 1px solid var(--ink); }
+.index a { display: grid; grid-template-columns: 2fr 1fr; align-items: baseline; padding: 12px 0 10px; text-decoration: none; font-size: 17px; line-height: 1.3; }
+.index a > span { padding: 0 var(--g); }
+.index .n { font: 300 clamp(26px, 2.72vw, 50px)/1.06 var(--serif); letter-spacing: -.026em; }
+.index a:hover, .index a:focus-visible { background: var(--c); outline: 0; }
+
+/* ---------- phones, cascade ---------- */
+@media (max-width: 760px) {
+  .home { --col: 78vw; --far: .55; }
+  .hello, .row { height: auto; display: flow-root; }
+  .hello { padding-top: 74px; padding-bottom: 19vw; margin: 0; }
+  .hello h1 { position: static; font-size: 17.4vw; padding: 0 var(--g); }
+  .bio { position: static; display: block; width: auto; }
+  .intro { font-size: 7.1vw; line-height: 1.12; padding: 7vw var(--g) 6.4vw; }
+  .dare { position: static; margin: 4.4vw var(--g) 0; font-size: 6.2vw; }
+  .dare b { font-size: 14px; padding-inline: 20px; }
+  .views { margin: 0 var(--g) 9vw; }
+  .views button { padding: 13px 16px 12px; }
+
+  .slot { position: relative; height: var(--tall); left: 0 !important; }
+  .flush .slot { left: 5vw !important; }
+  .m .slot { left: 11vw !important; }
+  .r .slot, .hello .slot { left: 22vw !important; }
+  .row { padding-bottom: 15vw; margin-bottom: 0; }
+  .row.row .title { transform: none; position: relative; inset: auto; display: block; padding: 8.6vw var(--g) 0; font-size: calc(var(--mf) * 1vw); }
+  .title h2 { line-height: .86; }
+  .what { grid-template-rows: 1fr; padding-top: 3.5vw; }
+  .what > span { font-size: 13px; }
+  .what i { transform: none; opacity: 1; margin: 0 !important; }
+
+  .bit { display: none; }
+  .bit:last-of-type { display: block; --w: 15; width: 15vw; left: 81.5vw; top: 5vw; }
+  .r .bit:last-of-type { left: 3.5vw; }
+  .m .bit:last-of-type { display: none; }
+  .hello .bit:last-of-type { left: 4vw; top: auto; bottom: 21vw; }
+
+  .index { padding-top: 6vw; }
+  .index h2 { font-size: 17.4vw; }
+  .index a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding-inline: var(--g); }
+  .index a > span { padding: 0; }
+  .index .n { flex: 0 0 100%; font-size: 7.4vw; }
+}
+
+/* ---------- grid view ----------
+   No pictures. Each project is its two paper shapes over its title, and the whole cell is the link. Reach for it and the
+   shapes each make their own small move, the title is marked and the byline comes up. Nothing here is loose */
+.grid .tip, .grid .rows .slot { display: none; }
+.grid .print { cursor: pointer; } .grid .bit { cursor: default; }
+.grid .rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; column-gap: 2.2vw; row-gap: calc(5.4vw + 40px); padding: 2.6vw var(--g) calc(3vw + 34px); }
+.grid .rows .row { height: auto; margin: 0; padding: 0; display: grid; grid-template-columns: auto auto 1fr; grid-template-rows: 10vw auto; column-gap: 1.3vw; align-items: end; }
+.grid .rows .bit { display: block; position: relative; left: 0; top: 0; bottom: auto; grid-row: 1; width: calc(var(--gw) * 1vw); scale: 1; pointer-events: none; transform: rotate(var(--r)); transition: transform .9s cubic-bezier(.2, .9, .25, 1) calc(var(--at, 0) * .08s), opacity .35s calc(var(--at, 0) * .08s); }
+.js.grid .rows .bit:not(.in) { opacity: 0; transform: translateY(2vw) rotate(calc(var(--r) - 70deg)) scale(.4); }
+.grid .rows .k-hourglass { margin: 0 0 .6vw 1vw; }
+.grid .rows .row .title { position: static; grid-row: 2; grid-column: 1 / -1; margin: 0 0 0 -.025em; padding: 2.5vw 0 0; display: block; font-size: calc(var(--gf) * 1vw); transform: none !important; }
+.grid .rows .title h2 { line-height: .87; }
+.grid .rows .row h2 a { position: static; }
+.grid .rows .row h2 a::after { content: ""; position: absolute; inset: 0 0 -46px; }
+.grid .rows .row h2 span { transition: transform .5s cubic-bezier(.5, 0, .15, 1); }
+.grid .rows .row:has(h2 a:hover, h2 a:focus-visible) h2 span { transform: translateY(-.5vw); }
+.grid .rows .row h2 span::before { inset: -.05em -.07em -.02em -.04em; }
+.grid .rows .row h2 span:first-child::before { top: -.09em; }
+.grid .rows .row h2 span:last-child::before { bottom: .08em; }
+.grid .rows .tail h2 span:last-child::before { bottom: -.1em; }
+.grid .rows .what { position: absolute; top: 100%; left: 0; right: 0; }
+.grid .rows .what > span { font-size: clamp(13px, 1.12vw, 19px); line-height: 1.4; }
+.grid .rows .what i { text-wrap: balance; }
+.grid .rows .what i:first-child { margin-top: 5px; }
+.grid .index { padding-top: 6vw; }
+.grid .rows .row:last-child { grid-column: 1 / -1; }   /* the last title is the longest, so it takes a line to itself */
+@media (min-width: 761px) {
+  .grid .rows .row:last-child h2 a { display: flex; }
+  .grid .rows .row:last-child h2 span:not(:last-child) { padding-right: .22em; }
+  .grid .rows .row:last-child h2 span::before { inset: -.09em -.02em -.1em -.04em !important; }
+  .grid .hello .slot { left: auto; right: 4.4vw; width: 27vw; height: 39vw; }   /* a smaller portrait, so the work starts sooner */
+  .grid .hello .print { --far: .81; }
+}
+
+/* every shape has a move of its own; the second of each pair answers a moment later */
+.grid .rows .bit svg, .grid .rows .bit svg * { transition: transform .75s cubic-bezier(.3, 1.35, .45, 1) var(--late, 0s); }
+.grid .rows .bit ~ .bit { --late: .06s; }
+.grid .rows .bit svg { overflow: visible; }
+.k-rings circle { transform-origin: 50px 50px; }
+.k-bars rect { transform-box: fill-box; transform-origin: 50% 100%; }
+.k-fan svg { transform-origin: 0 100%; }
+.k-pennant svg { transform-origin: 50% 0; }
+.grid .rows .row:has(h2 a:hover, h2 a:focus-visible) {
+  & .k-asterisk svg { transform: rotate(60deg); }
+  & :is(.k-star, .k-clover, .k-plus, .k-checker, .k-leaf, .k-pixel) svg { transform: rotate(90deg); }
+  & :is(.k-starh, .k-disch) svg { transform: rotate(-90deg); }
+  & :is(.k-hourglass, .k-dotfade) svg { transform: rotate(180deg); }
+  & .k-dash svg { transform: rotate(45deg) scale(.88); }
+  & .k-moon svg { transform: rotate(-20deg); }
+  & .k-blob svg { transform: rotate(50deg); }
+  & .k-blobh svg { transform: rotate(-50deg); }
+  & .k-stairs svg { transform: translate(5%, -7%); }
+  & .k-zig svg { transform: translateY(-9%); }
+  & .k-drop svg { transform: translateY(7%) scale(.94, 1.06); }
+  & .k-wave svg { transform: translateX(4%) scaleY(1.7); }
+  & .k-fan svg { transform: rotate(-12deg); }
+  & .k-eye svg { animation: blink .5s .05s cubic-bezier(.5, 0, .3, 1); }
+  & .k-scallop svg { transform: rotate(55deg); }
+  & .k-pennant svg { transform: rotate(20deg); }
+  & .k-rings circle:nth-of-type(1) { transform: scale(1.06); }
+  & .k-rings circle:nth-of-type(2) { transform: scale(.9); }
+  & .k-rings circle:nth-of-type(3) { transform: scale(1.14); }
+  & .k-rings circle:nth-of-type(4) { transform: scale(.76); }
+  & .k-rings circle:nth-of-type(5) { transform: scale(1.5); }
+  & .k-arches path:nth-of-type(1) { transform: translateY(-9%); }
+  & .k-arches path:nth-of-type(2) { transform: translateY(-6%); }
+  & .k-arches path:nth-of-type(3) { transform: translateY(-3%); }
+  & .k-bars rect:nth-of-type(3n) { transform: scaleY(.55); }
+  & .k-bars rect:nth-of-type(3n + 1) { transform: scaleY(.8); }
+  & .k-bars rect:nth-of-type(3n + 2) { transform: scaleY(1.08); }
+}
+@keyframes blink { 0%, 100% { transform: none; } 45%, 55% { transform: scaleY(.07); } }
+
+/* shapes and titles fly between the two views */
+.flying::view-transition-group(*) { animation-duration: .95s; animation-timing-function: cubic-bezier(.6, 0, .1, 1); }
+.flying::view-transition-old(*), .flying::view-transition-new(*) { animation-duration: .95s; }
+.flying .print, .flying .bit { transition: none !important; }
+.flying::view-transition-old(.name) { display: none; }   /* a title is only ever drawn once in flight */
+.flying::view-transition-new(.name) { animation: none; opacity: 1; }
+.flying .bar { view-transition-name: bar; }
+.flying .views::before { view-transition-name: knob; transition: none; }
+.flying .views button:first-of-type { view-transition-name: to-cascade; }
+.flying .views button:last-of-type { view-transition-name: to-grid; }
+
+@media (hover: none) { .grid .rows .what { position: static; } .grid .rows { row-gap: 5.4vw; } .grid .rows .what i + i { display: none; } }
+
+/* ---------- phones, grid ---------- */
+@media (max-width: 760px) {
+  .grid .rows { grid-template-columns: 1fr 1fr; column-gap: 5vw; row-gap: 11vw; padding: 4vw 16px 10vw; }
+  .grid .rows .row { grid-template-rows: 19.5vw auto; column-gap: 2.4vw; }
+  .grid .rows .bit { width: calc(var(--gw) * 1.95vw); }
+  .grid .rows .row .title { font-size: calc(var(--gf) * 1.86vw); padding-top: 5.4vw; }
+  .grid .rows .what { position: static; padding-top: 1.8vw; }
+  .grid .rows .what > span { font-size: 13px; }
+  .grid .rows .what i + i { display: none; }
+}

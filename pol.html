@@ -1,550 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Political Material</title>
-    <meta name="description" content="Patrick Feeney Designer">
-    <link rel="icon" href="img/black_circle.png" type="image/png">
-    <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
-    <link rel="stylesheet" href="https://use.typekit.net/kyu3tgb.css">
-    <style>
-
-html, body {
-    overflow-x: hidden;
-}
-@-moz-document url-prefix() {
-    /* Your specific styles for Firefox go here */
-    .band h1 {
-        line-height: 65pt;
-    }
-    .band h3 {
-        line-height: 35pt;
-
-    }
-}
-
-
-
-
-    /* MAIN HEADER */
-    header {
-    position: fixed;
-    text-align: left;
-     border-radius: 0 0 40px 40px;
-     background-color:   rgb(255, 88, 96);
-     right: -9vw;
-     top: -0.1vw;
-    margin: 0;
-    padding: 0;
-    z-index: 1000;
-}
-
-    /* MAIN HEADER */
-    header.firstpage {
-        position: fixed;
-        text-align: left;
-        margin: 0;
-        height: 3vw;
-        padding-left: 1vw;
-        padding-right: 10vw;
-        padding-top: 0.8vw;
-        padding-bottom: 0.8vw;
-        z-index: 4000;
-        align-content: center;
-    }
-
-
-header img {
-    height: 1vw;
-    width: auto;
-    filter: invert(100%);
-    padding: 0 0 0 1vw;
-    -moz-transition: all 0.3s; /* Mozilla specific transition */
-    transition: all 0.3s;
-}
-
-
-
-
-        body {
-            font-family: tt-commons-pro, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #eeeeee;
-            scrollbar-width: none; /* For Firefox */
-        }
-
-        #backButton {
-            position: fixed;
-            padding: 1vw 1.5vw;
-            top: 0;
-            left: 0;
-            font-size: 1.2vw;
-            font-weight: 700;
-            background-color: rgb(255, 88, 96);
-            color: rgb(20, 20, 20);
-            border: none;
-            cursor: pointer;
-            z-index: 1000; /* Ensures the button is above other elements */
-        }
-
-
-    .band {
-        width: 100vw;
-        height: 7vw;
-        background-color: rgb(18, 18, 18);
-        margin: 0;
-        padding: 8vh 15vh 15vh 25vh;
-    }
-
-    .band h3 {
-        font-weight: 200;
-        margin: 0;
-        padding: 0;
-        font-size: 3vh;
-        color: #eeeeee;
-    }
-
-    .band h1 {
-        font-weight: 500;
-        font-size: 6vh;
-        padding: 0;
-        margin: 0;
-        color: #eeeeee;
-    }
-    .band h2 {
-        font-weight: 400;
-        padding: 0.7vh 0 0 0;
-        margin: 0;
-        font-size: 3vh;
-        color: rgb(255, 88, 96);
-    }
-
-
-.band a {
-    margin: 0;
-    text-decoration: none;
-    color: #706700;
-}
-
-
-article {
-        background-color: #eeeeee;
-        padding:  8vw 45vw 8vw 8vw;
-    }
-
-    article p {
-        font-size: 1.1vw;
-        line-height: 1.9vw;
-    }
-
-article h2 {
-    font-weight: 600;
-}
-
-
-
-
-
-
-
-.splash {
-   
-   background-color: rgb(18, 18, 18);
-   padding: 7vw 8vw;
-   color: #eeeeee;
-}
-
-.splash h1 {
-   font-weight: 500;
-   font-size: 3vw;
-   line-height: 4.4vw;
-}
-
-.splash p {
-
-   font-weight: 300;
-   font-size: 1.7vw;
-   line-height: 0;
-   color: #ff5860;
-}
-
-
-
-
-
-
-.bodyimg {
-    display: flex; /* Use flexbox for centering */
-    justify-content: center; /* Center horizontally */
-    align-items: center; /* Center vertically */
-    width: 100vw; /* Full viewport width */
-    height: 100vh; /* Fixed height */
-    overflow: hidden; /* Prevent overflow */
-    position: relative; /* Ensure proper positioning */
-    margin: 0; /* Remove margin */
-    padding: 5vw 0 5vw 0;
-    background-color: rgb(0, 0, 0);
-}
-
-.bodyimg img {
-    height: 75%; /* Fixed height */
-    width: auto; /* Automatically scale width relative to height */
-    object-fit: contain; /* Maintain aspect ratio and prevent distortion */
-    transition: transform 3s ease; /* Smooth transition for transform property */
-}
-
-
-.bodyimg img.zoom-effect {
-    transform: scale(1.1); /* Scale up to 120% */
-}
-
-
-
-   /* Footer */
-   footer {
-        background-color: #1d1c1c;
-        height: 3.5vw;
-        width: 32vw;
-        position: fixed;
-        bottom: 0;
-       left: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 1000;
-        color: #e0e0e0;
-        border-radius: 0px 30px 0 0;
-        
-    }
-    
-    .social-icons {
-        display: flex;
-        gap: 20px;
-
-    }
-    
-    .social-icons a img {
-        height: 1.2vw;
-        width: auto;
-        padding-left: 1vw;
-        padding-right: 1vw;
-        /* filter: invert(100%); */
-    }
-
-    
-
-    .footer-text {
-        color: #e0e0e0; /* Text color for readability on dark background */
-        font-size: 0.7vw; /* Adjusted to fit the smaller footer height on desktop */
-        text-align: right; /* Text aligned to the left */
-        padding-left: 2vw;
-        font-weight: 300;
-    }
-    footer.black-background .footer-text {
-        color: #161717; /* Sets the text color to white when within a 'white-background' footer */
-    }
-
-
-
-    .band2 {
-            width: 100vw;
-            height: 3vw;
-            background-color: rgb(18, 18, 18);
-            margin: 0;
-            padding: 5vh 15vh 24vh 8vw;
-        }
-
-        .band2 h3 {
-            font-weight: 200;
-            margin: 0;
-            padding: 0;
-            font-size: 3vh;
-            color: #eeeeee;
-        }
-
-        .band2 h1 {
-            font-weight: 500;
-            font-size: 6vh;
-            padding: 0;
-            margin: 0;
-            color: #eeeeee;
-        }
-
-        .band2 h2 {
-            font-weight: 400;
-            padding: 1vh 1.6vh 1vh 2vh;
-            margin: 2vh 0 0 0;
-            width: fit-content;
-            border-radius: 40px;
-            font-size: 2vh;
-        }
-
-        .band2 h2:hover {
-            border: none !important;
-            color:rgb(26, 26, 26) !important;
-            background-color: rgb(235, 235, 235) !important;
-        }
-
-        .band2 a {
-            margin: 0;
-            text-decoration: none;
-            color: #706700;
-        }
-
-
-
-
-/* Mobile Styles */
-@media (max-width: 600px) {
-    html, body {
-        overflow-x: hidden;
-    }
-
-    body {
-        font-size: 4vw; /* scale text for mobile */
-        line-height: 1.4;
-    }
-
-    .bodyimg img {
-        width: 100vw;
-    }
-
-    .bodyimg {
-        height: 40vh;
-    }
-
-
-    header.firstpage {
-        height: auto;
-        padding: 2vw;
-        right: 0;
-        top: 0;
-        border-radius: 0;
-    }
-
-    header img {
-        height: 3vw; 
-        width: auto;
-    }
-
-    #backButton {
-        font-size: 4vw;
-        padding: 2vw;
-    }
-
-    .band {
-        padding: 10vw 15vw;
-        height: auto;
-    }
-    .band h1 {
-        font-size: 5vw;
-        line-height: 1.2;
-    }
-    .band h2, .band h3 {
-        font-size: 4vw;
-    }
-
-    article {
-        padding: 10vw;
-    }
-
-    article p {
-        font-size: 4vw;
-        line-height: 1.5;
-        font-weight: 300;
-    }
-
-    .splash {
-        padding: 10vw ;
-    }
-    .splash h1 {
-        font-size: 5vw;
-        line-height: 1.3;
-    }
-    .splash p {
-        font-size: 4vw;
-        line-height: 1.2;
-    }
-
-    /* Ensure images fill at least 35% of viewport width */
-    .draggable,
-    .draggable img {
-        width: 55vw !important;
-        height: auto !important;
-    }
-
-    .toggle-button1, .toggle-button2 {
-        font-size: 3vw;
-        padding: 2vw 9vw 2vw 4vw;
-    }
-
-    /* Footer adjustments */
-    footer {
-        width: 100%;
-        height: 5vh;
-        border-radius: 0;
-        padding: 3vw;
-        gap: 2vw;
-        position: relative;
-    }
-
-    .social-icons a img {
-        height: 3vw;
-    }
-
-    .footer-text {
-        font-size: 2vw;
-    }
-
-    .info-text {
-        font-size: 2.5vw;
-        padding: 2.3vw;
-        z-index: 1000;
-    }
-    .band2 {
-                padding: 10vw 5vw;
-                height: auto;
-            }
-            .band2 h1 {
-                font-size: 5vw;
-                line-height: 1.2;
-            }
-            .band2 h2, .band h3 {
-                font-size: 4vw;
-                width: fit-content;
-            }
-}
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Political Material | Patrick Feeney Design</title>
+  <meta name="description" content="A magazine about the nature of things, exploring the material world through cultural and political analysis.">
+  <meta property="og:title" content="Political Material | Patrick Feeney Design">
+  <meta property="og:description" content="A magazine about the nature of things, exploring the material world through cultural and political analysis.">
+  <meta property="og:image" content="https://patrickfeeneydesign.com/assets/img/pol/hero.webp">
+  <meta property="og:url" content="https://patrickfeeneydesign.com/pol.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/star.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
-    <button id="backButton" onclick="history.back();">&#x2B05;</button>
-
-
-    <header tabindex="0" aria-label="Home Button" class="firstpage">
-        <a href="index.html" style="display: inline-block; cursor: pointer;">
-            <img class="mobilehide" src="img/logo.png">
-        </a>
+<body style="--ground:#ff6b6b;--second:#1777cf;--paper:#fbf5f4">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="bar" aria-label="Main">
+    <a href="index.html">Patrick Feeney</a>
+    <ul><li><a href="index.html">Work</a></li><li><a href="index.html#index">Index</a></li><li><a href="about.html">About</a></li></ul>
+  </nav>
+  <main id="main">
+    <header class="poster">
+      <div class="meta"><p class="tag">Publication and sculpture</p><p>Personal project</p><p>Issue one, metal</p><p>Political Material</p></div>
+      <h1>Political Material <span class="chip w" aria-hidden="true"></span> is a magazine about the nature of things. Exploring the material world <span class="chip" aria-hidden="true"></span> through cultural and political <span class="chip n" aria-hidden="true"></span> analysis.</h1>
+      <div class="poster-art inset" style="--from:3"><img src="assets/img/pol/hero.webp" srcset="assets/img/pol/hero-s.webp 800w, assets/img/pol/hero.webp 1350w" sizes="75vw" width="1350" height="900" alt="A hand holding Political Material magazine against bright blue" style="--n:1350" data-zoom></div>
     </header>
-
-
-    <div class="band">
-        <h3>Publication Design & Cultural Analysis</h3>
-        <h1>Political Material</h1>
-        <h2>Personal Project</h2>
-
-    </div>
-
-
-    <figure class="bodyimg">
-        <img src="img/BLUE-jpeg-4.webp" alt="Gallery Image">
-    </figure>
-
-
-    <article class="splash">
-        <p>Outline</p>
-        <h1>Political Material is a magazine about the nature of things. Exploring
-            the material world through cultural & political analysis.
-        </h1>
-    </article>
-
-
-
-        <article>
-            <h2>Introduction</h2>
-            <p>
-                Inspired by the work of 
-                Harvard Design Magazine and MacGuffin, the publication follows the story of a specific material and its 
-                relationship to the political world. Issue one explores the world of metal, deep-diving into the ways that metal acts as a mediator 
-                between us and broader systemic issues.
-            </p>
-
-        </article>
-
-
-        <figure class="bodyimg">
-            <img src="img/Final-Wall-4.jpg" alt="Gallery Image">
-        </figure>
-
-
-            <article>
-                <p>
-                    From house keys and mobile phones, to bronze statues and oil rigs, the metal objects of the world spell disaster and hope in equal measure. 
-                    The accompanying sculptural work explores the topic of hostile architecture, re-contextualising traditionally clinical materials as tools of compassion, 
-                    allowing participants to interact with these hostile/hopeful hybrids.
-                </p>
-            </article>
-
-
-            <figure class="bodyimg">
-                <img src="img/Silver-Touch--4.jpg" alt="Gallery Image">
-            </figure>
-            
-            <article>
-                <h2>Silver Touch</h2>
-                <p>
-                    Silver Touch is a sculpture about interaction, built from alluminium sheets and fastened to a silver frame, the piece asks its 
-                    audience to stand on either side and touch each other. On one hand, the task is impossible, with milimeters of metal preventing
-                     any direct contact, instead the audience is forced to use the sculpture as a tool of interaction, pushing and pulling on the 
-                     surface as they attempt to push their hands together.
-                </p>
-            </article>
-
-            <figure class="bodyimg" style="height: 70vh;">
-                <img style="height: 60%; margin-right: 10vw;" src="img/gallery2/The-Hot-Seat-3.jpg" alt="Gallery Image">
-                <img style="height: 60%;" src="img/gallery2/BLUE2-jpeg-3.jpg" alt="Gallery Image">
-            </figure>
-
-            <div class="band2">
-                <h1>Explore The Design Process</h1>
-                <a href="polpro.html" ><h2 style="color:#ff5860;  border: 1px solid #ff5860;">Explore</h2></a>
-            </div>
-            <footer>
-                <div class="social-icons">
-                    <a href="https://www.instagram.com/patrickfeeneydesigner/" target="_blank" aria-label="Instagram" role="link">
-                        <img src="img/instagram-icon.png" alt="Link to Instagram page" tabindex="0">
-                    </a>
-                    <a href="mailto:patfeeney1098@gmail.com" target="_blank" aria-label="Email" role="link">
-                        <img src="img/email.png" alt="Email Me" tabindex="0">
-                    </a>
-                </div>
-                <div class="footer-text">
-                    &copy; Patrick Feeney Design 2024 | All rights reserved
-                </div>
-            </footer>
-
-
-
-<!--
-            <img src="img/37377337.png" alt="Gallery Image">
-            <img src="img/gaze large format.png" alt="Gallery Image">
-            <img src="img/GAZE_01.png" alt="Gallery Image">
-            <img src="img/GAZE-Poster-2021-81.png" alt="Gallery Image">
-            <img src="img/gazefilm.gif" alt="Gallery Image">
-            <img src="img/IMG_7865cover-4-4.jpg" alt="Gallery Image">
-             -->
-
-
-             <script>
-                document.addEventListener("scroll", function() {
-                    const images = document.querySelectorAll('.bodyimg img'); // Select all images within .bodyimg
-                    const windowHeight = window.innerHeight; // Get the viewport height
-                
-                    images.forEach(img => {
-                        const imgTop = img.getBoundingClientRect().top; // Get the top position of the image relative to the viewport
-                
-                        if (imgTop < windowHeight && imgTop > -img.height) {
-                            img.classList.add('zoom-effect'); // Add zoom effect if image is within the viewport
-                        } else {
-                            img.classList.remove('zoom-effect'); // Remove zoom effect if image is outside the viewport
-                        }
-                    });
-                });
-                </script>
-
-
-
-
+    <section class="lead">
+      <p class="label">Introduction</p>
+      <p class="serif">Inspired by the work of Harvard Design Magazine and MacGuffin, the publication follows the story of a specific material and its relationship to the political world. Issue one explores the world of metal, deep-diving into the ways that metal acts as a mediator between us and broader systemic issues.</p>
+    </section>
+    <section class="duo pad">
+      <figure><img src="assets/img/pol/s1.webp" srcset="assets/img/pol/s1-s.webp 800w, assets/img/pol/s1-m.webp 1600w, assets/img/pol/s1.webp 2428w" sizes="50vw" width="2428" height="1734" alt="Magazine spread titled Hidden Fracking" style="--n:2428" loading="lazy" data-zoom></figure>
+      <figure><img src="assets/img/pol/s2.webp" srcset="assets/img/pol/s2-s.webp 800w, assets/img/pol/s2-m.webp 1600w, assets/img/pol/s2.webp 2428w" sizes="50vw" width="2428" height="1734" alt="Magazine spread titled The Twisted Beauty of Hostile Architecture" style="--n:2428" loading="lazy" data-zoom></figure>
+    </section>
+    <section class="split flip" style="--bg:#8fc2ff;--fg:#1a1a19">
+      <figure><img src="assets/img/pol/wall.webp" srcset="assets/img/pol/wall-s.webp 800w, assets/img/pol/wall.webp 1800w" sizes="50vw" width="1800" height="1800" alt="Tall wall of beaten aluminium in a silver frame" style="--n:1800" loading="lazy" data-zoom></figure>
+      <div class="body"><p class="mono">Sculpture</p><div><h2>Disaster and hope</h2>
+        <p>From house keys and mobile phones, to bronze statues and oil rigs, the metal objects of the world spell disaster and hope in equal measure.</p>
+        <p>The accompanying sculptural work explores the topic of hostile architecture, re-contextualising traditionally clinical materials as tools of compassion, allowing participants to interact with these hostile/hopeful hybrids.</p>
+      </div></div>
+    </section>
+    <figure class="full pad" style="--bg:var(--ground)"><img src="assets/img/pol/touch.webp" srcset="assets/img/pol/touch-s.webp 800w, assets/img/pol/touch.webp 1350w" sizes="100vw" width="1350" height="900" alt="A person in a blue shirt pressing their hands to the metal wall" style="--n:1350" loading="lazy" data-zoom></figure>
+    <section class="copy">
+      <h2>Silver Touch</h2>
+      <div class="body">
+        <p>Silver Touch is a sculpture about interaction. Built from aluminium sheets and fastened to a silver frame, the piece asks its audience to stand on either side and touch each other.</p>
+        <p>On one hand, the task is impossible, with millimetres of metal preventing any direct contact. Instead the audience is forced to use the sculpture as a tool of interaction, pushing and pulling on the surface as they attempt to push their hands together.</p>
+      </div>
+    </section>
+    <section class="duo">
+      <figure><img src="assets/img/pol/chair.webp" srcset="assets/img/pol/chair-s.webp 800w, assets/img/pol/chair.webp 1500w" sizes="50vw" width="1500" height="1000" alt="Silver wooden-style chair on white, The Hot Seat" style="--n:1500" loading="lazy" data-zoom><figcaption>The Hot Seat</figcaption></figure>
+      <figure><img src="assets/img/pol/open.webp" srcset="assets/img/pol/open-s.webp 800w, assets/img/pol/open.webp 1500w" sizes="50vw" width="1500" height="1000" alt="Two hands opening the magazine against blue" style="--n:1500" loading="lazy" data-zoom></figure>
+    </section>
+    <section class="bench" id="process">
+      <header><h2>Process</h2><p class="mono">Pick things up. Click to enlarge.</p></header>
+      <section class="step">
+        <div class="scrap slip" style="--r:-1.2deg"><h3>Pulling focus</h3><p>I researched a variety of materials before deciding on metal as a focal point.</p></div>
+        <figure class="scrap pic" style="--r:0.9deg"><img src="assets/img/pol/p1.webp" srcset="assets/img/pol/p1-s.webp 800w, assets/img/pol/p1-m.webp 1600w, assets/img/pol/p1.webp 2208w" sizes="50vw" width="2208" height="1558" alt="Research board of magazines and references" style="--n:2208" loading="lazy"></figure>
+      </section>
+      <section class="step">
+        <div class="scrap slip" style="--r:2.2deg"><h3>Staying broad</h3><p>I wanted to keep my research broad, allowing me to make connections between seemingly disparate concepts.</p></div>
+        <figure class="scrap pic" style="--r:0.8deg"><img src="assets/img/pol/p2.webp" srcset="assets/img/pol/p2-s.webp 800w, assets/img/pol/p2-m.webp 1600w, assets/img/pol/p2.webp 2210w" sizes="50vw" width="2210" height="1562" alt="Condensed type listing research themes" style="--n:2210" loading="lazy"></figure>
+      </section>
+      <section class="step two">
+        <div class="scrap slip" style="--r:1.3deg"><h3>Outcomes</h3><p>I wrote a selection of articles during my research, from fracking to hostile architecture. These formed the basis of the final publication.</p></div>
+        <figure class="scrap pic" style="--r:1.4deg"><img src="assets/img/pol/p3.webp" srcset="assets/img/pol/p3-s.webp 800w, assets/img/pol/p3-m.webp 1600w, assets/img/pol/p3.webp 2800w" sizes="50vw" width="2800" height="1863" alt="Magazine held open at a green quote page" style="--n:2800" loading="lazy"></figure>
+        <figure class="scrap pic" style="--r:-1.9deg"><img src="assets/img/pol/p4.webp" srcset="assets/img/pol/p4-s.webp 800w, assets/img/pol/p4-m.webp 1600w, assets/img/pol/p4.webp 2800w" sizes="50vw" width="2800" height="1863" alt="Magazine held open at a blue and white spread" style="--n:2800" loading="lazy"></figure>
+      </section>
+      <section class="step two">
+        <div class="scrap slip" style="--r:0.4deg"><h3>Fabrication</h3><p>The sculptural outputs were fabricated by hand, and photographed in a makeshift studio.</p></div>
+        <figure class="scrap pic" style="--r:-1.0deg"><img src="assets/img/pol/p5.webp" srcset="assets/img/pol/p5-s.webp 800w, assets/img/pol/p5-m.webp 1600w, assets/img/pol/p5.webp 2692w" sizes="50vw" width="2692" height="1782" alt="Working on the metal wall" style="--n:2692" loading="lazy"></figure>
+        <figure class="scrap pic" style="--r:0.9deg"><img src="assets/img/pol/p6.webp" srcset="assets/img/pol/p6-s.webp 800w, assets/img/pol/p6-m.webp 1600w, assets/img/pol/p6.webp 2354w" sizes="50vw" width="2354" height="1564" alt="The silver chair on a studio backdrop" style="--n:2354" loading="lazy"></figure>
+      </section>
+      <section class="step">
+        <div class="scrap slip" style="--r:-0.7deg"><h3>Lighting</h3><p>Ensuring the lighting, framing and position of the objects was especially challenging. As the surface of the sculptures were highly reflective.</p></div>
+        <figure class="scrap pic" style="--r:0.1deg"><img src="assets/img/pol/p7.webp" srcset="assets/img/pol/p7-s.webp 800w, assets/img/pol/p7-m.webp 1600w, assets/img/pol/p7.webp 2494w" sizes="50vw" width="2494" height="1662" alt="The metal wall lit in a dark studio" style="--n:2494" loading="lazy"></figure>
+      </section>
+    </section>
+    <a class="next" href="tech.html" style="--nx:#ffb65e">
+      <span class="mono">Next project</span>
+      <span class="big"><span>Tech</span> <span>Adoption</span></span>
+      <img src="assets/img/etchings/tech-s.webp" srcset="assets/img/etchings/tech-s.webp 700w, assets/img/etchings/tech.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" loading="lazy">
+    </a>
+  </main>
+  <footer class="foot">
+    <p>© Patrick Feeney Design 2026</p>
+    <ul>
+      <li><a href="mailto:patfeeney1098@gmail.com">patfeeney1098@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/patrickfeeneydesigner/">Instagram</a></li>
+      <li><a href="Patrick_Feeney_Resume.pdf">Résumé (PDF)</a></li>
+    </ul>
+  </footer>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+/* A Cast of Characters, the card deck (cardgame.html): one big card to turn over, and the hand to choose from */
+.play { background: var(--ground); }
+.deck { display: grid; grid-template-columns: minmax(280px, 37vw) 1fr; min-height: calc(100vh - 56px); }
+.stage { background: var(--ground); padding: 14px var(--g) 26px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 18px; position: sticky; top: 56px; height: calc(100vh - 56px); }
+.big { align-self: center; height: min(72vh, 42vw); aspect-ratio: 320 / 450; perspective: 1600px; }
+.turn { display: block; position: relative; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, .9, .3, 1); }
+.turned .turn { transform: rotateY(180deg); }
+.turn img { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.turn .back { transform: rotateY(180deg); }
+.hand { background: var(--ink); display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.8vw, 30px); padding: var(--g); align-content: start; }
+.hand button { display: block; width: 100%; transition: transform .25s cubic-bezier(.2, 1.2, .4, 1); }
+.hand li:nth-child(3n+1) button { transform: rotate(-1.6deg); } .hand li:nth-child(3n) button { transform: rotate(1.3deg); }
+.hand button:hover { transform: translateY(-8px) rotate(0); }
+.hand img { width: 100%; }
+.hand button[aria-current=true] { opacity: .28; }
+
+@media (max-width: 760px) {
+  .deck { grid-template-columns: 1fr; }
+  .stage { height: auto; z-index: 5; position: relative; top: 0; }
+  .big { height: 104vw; }
+  .hand { grid-template-columns: repeat(3, 1fr); }
+}

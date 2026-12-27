@@ -1,0 +1,34 @@
+# Patrick Feeney Design
+
+The portfolio at [patrickfeeneydesign.com](https://patrickfeeneydesign.com). Plain HTML, CSS and JavaScript, served by GitHub Pages. There is nothing to install or build: edit a file, upload it, done.
+
+## Pages
+
+| File | What it is |
+| --- | --- |
+| `index.html` | Home, as a cascade or a grid |
+| `about.html` | About and experience |
+| `gaze24` `spec` `trust` `meta` `card` `path` `52` `gaze23` `pol` `tech` `goodluck` `un` `flag` `newtennant` `for` `aidiversity` `care` | One page per project |
+| `cardgame.html` | The Cast of Characters card deck |
+| `game.html` `game2.html` `game3.html` | Playing the ’Port, one page per level |
+| `unfinished.html` `profile.html` | Unfinished Business, a separate web app |
+| `404.html` | Page not found, which also forwards old links |
+| `CNAME` | Connects the domain. Keep it |
+
+## Assets
+
+| Folder | What is in it |
+| --- | --- |
+| `assets/css` | `site.css` for every page, then `home.css`, `game.css` and `cards.css` for the pages they are named after |
+| `assets/js` | `site.js` for project pages, then `home.js`, `game.js` and `cards.js` |
+| `assets/img/<page>` | Pictures, in a folder named after the page that uses them. `-s` and `-m` are smaller copies for smaller screens, `-still` is the first frame of an animation |
+| `assets/img/etchings` | The striped engravings |
+| `assets/cards` | The character cards |
+| `assets/fonts` | Supply Mono. The other typefaces come from Adobe Fonts and Google Fonts |
+
+## Adding a project
+
+1. Copy a project page, then change its words, pictures and the colours set on `<body>`.
+2. Put its pictures in `assets/img/<page>`.
+3. On `index.html`, copy an `<article class="row">` and its line in the index list.
+4. Point the previous project's “Next project” link at it.

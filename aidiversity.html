@@ -1,449 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patrick Feeney Design</title>
-    <meta name="description" content="Join the GAZE INTERNATIONAL LGBTQIA FILM FESTIVAL for a celebration of queer cinema.">
-    <link rel="icon" href="img/black_circle.png" type="image/png">
-    <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
-    <link rel="stylesheet" href="https://use.typekit.net/kyu3tgb.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-XXXXX-Y"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'UA-XXXXX-Y');
-    </script>
-    <style>
-        @media screen and (max-width: 768px) {
-
-
-            header {
-    position: fixed;
-    text-align: left;
-    border-radius: 0 0 40px 40px;
-    background-color: rgb(180, 114, 255);
-    right: -9vw;
-    top: -0.1vw;
-    margin: 0;
-    padding: 0;
-    z-index: 1000;
-}
-
-header.firstpage {
-    position: fixed;
-    text-align: left;
-    margin: 0;
-    height: 3vw;
-    padding-left: 1vw;
-    padding-right: 10vw;
-    padding-top: 0.8vw;
-    padding-bottom: 0.8vw;
-    z-index: 4000;
-    align-content: center;
-}
-
-header img {
-    height: 1vw;
-    width: auto;
-    filter: invert(100%);
-    padding: 0 0 0 1vw;
-    transition: all 0.3s;
-}
-
-            body {
-            font-family: tt-commons-pro, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #161717;
-            scrollbar-width: none; /* For Firefox */
-        }
-        #backButton {
-            position: fixed;
-            padding: 2vw 3vw 2vw 3vw;
-            top: 0;
-            left: 0;
-            font-size: 4vw;
-            font-weight: 600;
-            background-color: rgb(238, 238, 238);
-            color: rgb(23, 23, 23);
-            border: none;
-            cursor: pointer;
-            z-index: 1000; /* Ensures the button is above other elements */
-        }
-
-        article {
-            min-width: 35vw; /* Adjust the width as needed */
-            padding: 9vw 10vw 9vw 10vw;
-            color: white;
-        }
-
-        article h1 {
-            font-size: 8vw;
-            font-weight: 500;
-            line-height: 8vw;
-            margin: 0 0 2vw 0;
-        }
-
-        article h2 {
-            font-size: 5vw;
-            line-height: 2.2vw;
-            font-weight: 300;
-        }
-
-        article p {
-            margin: 2vw 0 0 0;
-            font-weight: 300;
-            font-size: 4vw;
-            line-height: 6vw;
-        }
-
-    .img {
-    height: 30vh;
-    width: 100%;
-    left: 0;
-    overflow: hidden;
-    position: relative; /* Ensures the child element can be positioned relative to this container */
-}
-
-.img img {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    min-width: 100%; /* Ensures the image scales properly */
-    min-height: 100%; /* Ensures the image doesn't exceed the container */
-}
-.body {
-    width: 100%;
-    height:fit-content;
-    background-color: #e8e8e8;
-}
-
-.body p {
-    padding: 0 10vw 9vw 10vw;
-    font-weight: 300;
-    margin: 0;
-    font-size: 4vw;
-    line-height: 6vw;
-    color: #161717;
-}
-
-.body h1 {
-    padding: 9vw 10vw 3vw 10vw;
-    font-size: 5vw;
-            font-weight: 500;
-            line-height: 5vw;
-            margin: 0 0 2vw 0;
-}
-
-.body img {
-    height: relative;
-    width: 65vw;
-margin-left: 9vw;
-border: 1px solid black;
-border-radius: 10px;
-
-}
-
-
-figcaption {
-    margin-top: 1vw;      /* Add space between the image and the caption */
-    font-weight: 300;
-    font-size: 3vw;       /* Adjust font size to match your design */
-    color: #161717;         /* Caption color */
-    text-align: center;     /* Center-align the text */
-}
-}
-
-@media screen and (min-width: 768px) {
-
-        body {
-            font-family: tt-commons-pro, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #161717;
-            scrollbar-width: none; /* For Firefox */
-        }
-        #backButton {
-            position: fixed;
-            padding: 1vw 1.5vw;
-            top: 2vw;
-            left: 0;
-            font-size: 1.2vw;
-            font-weight: 600;
-            background-color: rgb(238, 238, 238);
-            color: rgb(23, 23, 23);
-            border: none;
-            cursor: pointer;
-            z-index: 1000; /* Ensures the button is above other elements */
-        }
-
-        article {
-            min-width: 35vw; /* Adjust the width as needed */
-            padding: 3.3vw 5vw 2vw 14vw;
-            color: white;
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 45%;
-            text-align: right;
-        }
-
-        article h1 {
-            font-size: 5vw;
-            font-weight: 500;
-            line-height: 5vw;
-            margin: 0 0 2vw 0;
-            padding-top: 2vw;
-        }
-
-        article h2 {
-            font-size: 2vw;
-            line-height: 2.2vw;
-            font-weight: 400;
-        }
-
-        article p {
-            margin: 2vw 0 0 0;
-            font-weight: 300;
-            font-size: 1.2vw;
-            line-height: 2.3vw;
-        }
-
-    .img {
-    height: 100vh;
-    width: 45%;
-    left: 0;
-    overflow: hidden;
-    position: relative; /* Ensures the child element can be positioned relative to this container */
-}
-
-.img img {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    min-width: 100%; /* Ensures the image scales properly */
-    min-height: 100%; /* Ensures the image doesn't exceed the container */
-}
-.body {
-    width: 100%;
-    height:fit-content;
-    background-color: #e8e8e8;
-}
-
-.body p {
-    padding: 0 27vw 7vw 27vw;
-    font-weight: 300;
-    margin: 0;
-    font-size: 1.3vw;
-    line-height: 2.4vw;
-    color: #161717;
-}
-
-.body h1 {
-    padding: 7vw 27vw 0 27vw;
-    font-size: 2vw;
-            font-weight: 500;
-            line-height: 5vw;
-            margin: 0 0 2vw 0;
-}
-
-.body img {
-    height: relative;
-    width: 55vw;
-margin-left: 20vw;
-border: 1px solid black;
-border-radius: 10px;
-
-}
-.body a{
-    color:#ff4d00; 
-}
-
-
-figcaption {
-    margin-top: 1vw;      /* Add space between the image and the caption */
-    font-weight: 300;
-    font-size: 1.2vw;       /* Adjust font size to match your design */
-    color: #161717;         /* Caption color */
-    text-align: center;     /* Center-align the text */
-}
-}
-
-   /* Footer */
-   footer {
-        background-color: #1d1c1c;
-        height: 3.5vw;
-        width: 32vw;
-        position: fixed;
-        bottom: 0;
-       left: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 1000;
-        color: #e0e0e0;
-        border-radius: 0px 30px 0 0;
-        
-    }
-    
-    .social-icons {
-        display: flex;
-        gap: 20px;
-
-    }
-    
-    .social-icons a img {
-        height: 1.2vw;
-        width: auto;
-        padding-left: 1vw;
-        padding-right: 1vw;
-        /* filter: invert(100%); */
-    }
-
-    
-
-    .footer-text {
-        color: #e0e0e0; /* Text color for readability on dark background */
-        font-size: 0.7vw; /* Adjusted to fit the smaller footer height on desktop */
-        text-align: right; /* Text aligned to the left */
-        padding-left: 2vw;
-        font-weight: 300;
-    }
-    footer.black-background .footer-text {
-        color: #161717; /* Sets the text color to white when within a 'white-background' footer */
-    }
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Advertising and the Simulation of Diversity | Patrick Feeney Design</title>
+  <meta name="description" content="An opinion piece on AI diversity in advertising, by Patrick Feeney.">
+  <meta property="og:title" content="AI Advertising and the Simulation of Diversity | Patrick Feeney Design">
+  <meta property="og:description" content="An opinion piece on AI diversity in advertising, by Patrick Feeney.">
+  <meta property="og:image" content="https://patrickfeeneydesign.com/assets/img/aidiversity/key.webp">
+  <meta property="og:url" content="https://patrickfeeneydesign.com/aidiversity.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/star.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
-    <button id="backButton" onclick="history.back();">&#x2B05;</button>
-
-
-    <div class="img">
-        <img src="img/ai.jpg">
-    </div>
-            <article>
-                <h1>AI Advertising and the Simulation of Diversity</h1>
-                <h2>Opinion | Patrick Feeney</h2>
-                <br>
-                <p>
-                    Generative Artificial Intelligence (Gen AI) is everywhere. What was once a quaint experimental technology 
-                    has seemingly become the elephant in every room. Gen AI is well on its way to becoming a reliable and affordable 
-                    alternative to traditional creative work. Whether we like it or not, AI advertising could become the norm 
-                    in years to come. Before we get there, it's time to discuss 'AI diversity' and the responsibilities that come
-                     with a technology promising limitless choice. After all, when anyone can generate diversity, why 
-                     should they bother with the real thing?
-        </p>
+<body style="--ground:#cdb5ff;--second:#bdeba0;--on-second:#1a1a19;--paper:#fbf9ff">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="bar" aria-label="Main">
+    <a href="index.html">Patrick Feeney</a>
+    <ul><li><a href="index.html">Work</a></li><li><a href="index.html#index">Index</a></li><li><a href="about.html">About</a></li></ul>
+  </nav>
+  <main id="main">
+    <header class="poster">
+      <div class="meta"><p class="tag">Opinion</p><p>Patrick Feeney</p><p>AI and ethics</p><p>2024</p></div>
+      <h1>AI Advertising <span class="chip w" aria-hidden="true"></span> and the <span class="chip" aria-hidden="true"></span> Simulation of <span class="chip w" aria-hidden="true"></span> Diversity</h1>
+      <div class="poster-art inset" style="--from:3"><img src="assets/img/aidiversity/key.webp" srcset="assets/img/aidiversity/key-s.webp 800w, assets/img/aidiversity/key.webp 1280w" sizes="75vw" width="1280" height="854" alt="A keyboard with grass growing through its keys, in blue light" style="--n:1280" data-zoom></div>
+    </header>
+    <article class="essay">
+      <p>Generative Artificial Intelligence (Gen AI) is everywhere. What was once a quaint experimental technology has seemingly become the elephant in every room. Gen AI is well on its way to becoming a reliable and affordable alternative to traditional creative work. Whether we like it or not, AI advertising could become the norm in years to come. Before we get there, it’s time to discuss ‘AI diversity’ and the responsibilities that come with a technology promising limitless choice. After all, when anyone can generate diversity, why should they bother with the real thing?</p>
+      <h2>Creativity conundrum</h2>
+      <p>The negative impacts of poor representation are clear, it can lead to stereotypes and bigotry, causing serious harm to marginalised groups. But it can sometimes feel like the benefits of positive representation are misunderstood. Is representation meant to give us a warm, fuzzy feeling, or should it reflect the genuine liberation and empowerment of oppressed groups?</p>
+      <p>The creative industry isn’t well positioned to address these questions, 50% of UK workers in creative fields come from high socio-economic backgrounds (<a href="https://socialmobility.independent-commission.uk/blogs/tackling-the-classcrisis-in-the-creative-industries-how-creative-industries-employers-can-promote-socio-economic-diversity-and-inclusion/#:~:text=Of%20those%20working%20in%20these7%25%20of%20the%20wider%20workforce)">Social Mobility Commission</a>) and in the US, creative occupations are 24% less racially and ethnically diverse than other fields (<a href="https://cvsuite.org/2017/10/06/diversity-in-the-arts/">CVSuite™</a>). While this dynamic is shifting, many marginalised groups are still struggling to get their foot in the door. So, what happens if Gen AI becomes the norm in advertising? AI can certainly simulate diversity, but it does nothing to address why more diversity is needed in the first place. So, when a marketing campaign uses AI depictions of diverse groups without actually involving or compensating them, do they have a responsibility to those communities? What does responsibility even look like?</p>
+      <figure class="wide"><img src="assets/img/aidiversity/thumb.webp" srcset="assets/img/aidiversity/thumb-s.webp 800w, assets/img/aidiversity/thumb.webp 1601w" sizes="100vw" width="1601" height="1280" alt="Close photograph of a thumb against violet" style="--n:1601" loading="lazy" data-zoom><figcaption>Death To Stock, 2024</figcaption></figure>
+      <h2>Is the diversity in the room with us?</h2>
+      <p>This year, Coca-Cola’s Christmas ad was a little different, although at first glance it might be difficult to pinpoint why. It features a familiar cast of happy customers, joyful tunes, and squeaky clean American optimism, set against a snow-topped backdrop. But the actors in this advert were never paid, in fact they never existed in the first place. This year Coca-Cola went all-in on Gen AI, collaborating with AI studios Secret Level, Silverside AI and The Wild Card to generate an advertisement, as opposed to filming it (<a href="https://www.campaignlive.co.uk/article/turkey-week-coca-colas-ai-christmas-spots-ghost-christmas-past/1897649#:~:text=Coca%2DCola%20worked%20with%20AI,technology%20still%20feels%20somewhat%20dystopian.">Campaign</a>). The public reaction has been mixed at best, verging somewhere between humour and existential dread (<a href="https://www.forbes.com/sites/danidiplacido/2024/11/16/coca-colas-ai-generated-ad-controversy-explained/">Forbes</a>). Many found the footage to be strange and confusing, tipping towards the uncanny valley in parts. And while there’s a debate to be had about the fidelity of the ad, I’m more concerned about the characters it depicts.</p>
+      <p>Coca-Cola’s ad features a diverse cast of characters — young and old — many of the shots depicting people of colour. At face value, this is a great choice. Showcasing the world as it is, allowing people to feel connected and understood, to feel they are part of a whole. These are tangible benefits of inclusive advertising and they shouldn’t be ignored. But when you can’t ask your actors for consent, when you can’t pay them for using their likeness, where do you draw the line between appreciation and appropriation? To use an example closer to home — if a campaign generates queerness without actually including queer stakeholders, the trade-off becomes difficult to rationalise. The least fortunate members of the queer community don’t need rainbow billboards, they need housing, support and freedom from violence. Without even the tenuous draw of knowing a queer person got paid – somewhere, at some point, the exercise begins to feel like cultural extraction, or even theft.</p>
+      <p>When corporations employ certain demographics for advertising, it’s not just a transaction between individual actors and marketing teams. When you employ a marginalised actor you’re also paying for a type of social currency, the right to association. Marginalised individuals are often reduced to representations of the whole, reluctantly positioned as spokespeople for their communities. While this dynamic is wholly unfair, these types of biases exist at a subconscious level – to a greater or lesser degree we are all influenced by them. So audiences could be forgiven when interpreting Coca-Cola’s advert as a communal endorsement, as a license to buy their products. But in the absence of real actors, have they paid fairly for this endorsement? This transaction isn’t just about currency, organisations might earn the right to align themselves with marginalised groups in a variety of ways. A homeless charity has earned the right to represent homelessness in a responsible manner, because these representations seek to benefit the same people they depict. From community investment to diversity behind the scenes, organisations using AI imagery need to find ways to settle the imbalance this technology has created — but communities should decide what that looks like, and when to push back.</p>
+      <figure class="side"><img src="assets/img/aidiversity/coke.webp" srcset="assets/img/aidiversity/coke-s.webp 800w, assets/img/aidiversity/coke.webp 1400w" sizes="100vw" width="1400" height="786" alt="AI generated man in a red scarf holding a Coca-Cola bottle" style="--n:1400" loading="lazy" data-zoom><figcaption>Coca-Cola, 2024</figcaption></figure>
+      <h2>So, what now?</h2>
+      <p>As AI-generated content becomes increasingly prevalent, we need to set clear ethical standards on use. If audiences perceive AI outputs as real (consciously or subconsciously) then the use of these images should adhere to the same moral standards as actual imagery, including fair representation and consent. AI should be viewed as a public resource that carries key responsibilities, not as a magic wand that can circumvent communities and cut down on costs.</p>
+      <p>Championing diversity at all stages of the AI life-cycle, not just in outputs, can mitigate some of these concerns. Diversity among AI engineers and computer scientists has been shown to increase the likelihood that AI bias is identified and addressed (<a href="https://link.springer.com/article/10.1007/s43681-023-00362-w#:~:text=Research%20suggests%20that%20diverse%20teams,data%20or%20algorithms%20%5B5%5D.">AI and Ethics</a>), and building up diverse voices in the creative industries will help to ensure AI outputs are authored by the same communities they depict.</p>
+      <p>Creating rules on the fair use of AI imagery is also vital to reduce harm and ensure self-regulation doesn’t lead to inconsistent standards across the industry. This should include content credentials, disclaimers, copyright flagging, fair representation and community consent. If a creative team lacks the relevant cultural understanding to depict a community with integrity, they should involve community stakeholders and advocates, hire real-life actors and models, or simply pass the project to someone else. These rules shouldn’t be best practice, they should be standard practice.</p>
+      <figure class="near"><img src="assets/img/aidiversity/modem.webp" srcset="assets/img/aidiversity/modem-s.webp 800w, assets/img/aidiversity/modem.webp 1280w" sizes="100vw" width="1280" height="854" alt="A black and blue plastic hand resting on a grey surface" style="--n:1280" loading="lazy" data-zoom><figcaption>Death To Stock, 2024</figcaption></figure>
+      <h2>An unclear future</h2>
+      <p>We can’t turn back the clock on AI, and we can’t reasonably expect organisations to hold off on the deployment of these technologies. However, understanding the dangers of AI generated diversity and setting clear guidelines can help us to utilise these tools in a way that gives agency to marginalised people instead of exploiting them.</p>
+      <p>All that being said, it still begs the question — good representation or bad representation — can we truly find liberation at the bottom of a banner ad?</p>
     </article>
-    <div class="body">
-        <h1>Creativity Condondrum</h1>
-        <p>The negative impacts of poor representation are clear, it can lead to stereotypes and bigotry, causing serious harm to marginalised groups. 
-            But it can sometimes feel like the benefits of positive representation are misunderstood. Is representation meant to give us a warm, fuzzy 
-            feeling, or should it reflect the genuine liberation and empowerment of oppressed groups?
-            The creative industry isn't well positioned to address these questions, 50% of UK workers in creative fields come from high socio-economic 
-            backgrounds (<a href="https://socialmobility.independent-commission.uk/blogs/tackling-the-classcrisis-in-the-creative-industries-how-creative-industries-employers-can-promote-socio-economic-diversity-and-inclusion/#:~:text=Of%20those%20working%20in%20these7%25%20of%20the%20wider%20workforce)">Social Mobility Commission</a>) and in the US, creative occupations are 24% less racially and ethnically diverse than other 
-            fields (<a href="https://cvsuite.org/2017/10/06/diversity-in-the-arts/">CVSuite™</a>). While this dynamic is shifting, many marginalised groups are still struggling to get their foot in the door. So, 
-            what happens if Gen AI becomes the norm in advertising? AI can certainly simulate diversity, but it does nothing to address why more diversity 
-            is needed in the first place. So, when a marketing campaign uses AI depictions of diverse groups without actually involving or compensating 
-            them, do they have a responsibility to those communities? What does responsibility even look like?</p>
-            <figure>
-                <img src="img/thumb.jpg" alt="Description of image">
-                <figcaption>Death To Stock | 2024</figcaption>
-            </figure>
-            <h1>Is The Diversity In The Room With Us?</h1>
-            <p>
-                This year, Coca-Cola’s Christmas ad was a little different, although at first glance it might be difficult to pinpoint why. 
-                It features a familiar cast of happy customers, joyful tunes, and squeaky clean American omptimism, set against a snow-topped 
-                backdrop. But the actors in this advert were never paid, in fact they never existed in the first place. This year Coca-Cola went 
-                all-in on Gen AI, collaborating with AI studios Secret Level, Silverside AI and The Wild Card to generate an advertisement, as 
-                opposed to filming it (<a href="https://www.campaignlive.co.uk/article/turkey-week-coca-colas-ai-christmas-spots-ghost-christmas-past/1897649#:~:text=Coca%2DCola%20worked%20with%20AI,technology%20still%20feels%20somewhat%20dystopian.">Campaign</a>). The public reaction has been mixed at best, verging somewhere between humour and existential
-                 dread (<a href="https://www.forbes.com/sites/danidiplacido/2024/11/16/coca-colas-ai-generated-ad-controversy-explained/">Forbes</a>). Many found the footage to be strange and confusing, tipping towards the uncanny valley in parts. And while 
-                 there’s a debate to be had about the fidelity of the ad, I’m more concerned about the characters it depicts.
-                 <br><br>
-                Coca-Cola’s ad features a diverse cast of characters — young and old — many of the shots depicting people of colour. At 
-                face value, this is a great choice. Showcasing the world as it is, allowing people to feel connected and understood, to 
-                feel they are part of a whole. These are tangible benefits of inclusive advertising and they shouldn’t be ignored. But 
-                when you can’t ask your actors for consent, when you can’t pay them for using their likeness, where do you draw the line
-                 between appreciation and appropriation? To use an example closer to home — if a campaign generates queerness without 
-                 actually including queer stakeholders, the trade off becomes difficult to rationalise. The least fortunate members of 
-                 the queer community don’t need rainbow billboards, they need housing, support and freedom from violence. Without even 
-                 the tenuous draw of knowing a queer person got paid – somewhere, at some point, the exercise begins to feel like cultural 
-                 extraction, or even theft.
-                 <br><br>
-                When corporations employ certain demographics for advertising, it’s not just a transaction between individual actors and 
-                marketing teams. When you employ a marginalised actor you’re also paying for a type of social currency, the right to
-                 association. Marginalised individuals are often reduced to representations of the whole, reluctantly positioned as 
-                 spokespeople for their communities. While this dynamic is wholly unfair, these types of biases exist at a subconscious
-                  level – to a greater or lesser degree we are all influenced by them. So audiences could be forgiven when interpreting 
-                  Coca-Cola’s advert as a communal endorsement, as a license to buy their products. But in the absence of real actors, 
-                  have they paid fairly for this endorsement? This transaction isn’t just about currency, organisations might earn the 
-                  right to align themselves with marginalised groups in a variety of ways. A homeless charity has earned the right to 
-                  represent homelessness in a responsible manner, because these representations seek to benefit the same people they 
-                  depict. From community investment to diversity behind the scenes, organisations using AI imagery need to find ways 
-                  to settle the imbalance this technology has created — but communties should decide what that looks like, and when 
-                  to push back.
-            </p>
-            <figure>
-                <img src="img/1*JLO_6DDFbcQBciev56Fq3g.webp">
-                <figcaption> Coca Cola | 2024</figcaption>
-            </figure>
-            <h1>
-                So, What Now?
-            </h1>
-            <p>
-                As AI-generated content becomes increasingly prevalent, we need to set clear ethical standards on use. If audiences 
-                perceive AI outputs as real (consciously or subconsciously) then the use of these images should adhere to the same 
-                moral standards as actual imagery, including fair representation and consent. AI should be viewed as a public resource 
-                that carries key responsibilities, not as a magic wand that can circumvent communities and cut down on costs.
-                <br><br>
-                Championing diversity at all stages of the AI life-cycle, not just in outputs, can mitigate some of these concerns. 
-                Diversity among AI engineers & computer scientists has been shown to increase the likelihood that AI bias is identified 
-                and addressed (<a href="https://link.springer.com/article/10.1007/s43681-023-00362-w#:~:text=Research%20suggests%20that%20diverse%20teams,data%20or%20algorithms%20%5B5%5D.">AI and Ethics</a>), and building up diverse voices in the creative industries will help to ensure AI 
-                outputs are authored by the same communities they depict.
-                <br><br>
-                Creating rules on the fair use of AI imagery is also vital to reduce harm and ensure self-regulation doesn’t lead to
-                 inconsistent standards across the industry. This should include content credentials, disclaimers, copyright flagging,
-                  fair representation and community consent. If a creative team lacks the relevant cultural understanding to depict a 
-                  community with integrity, they should involve community stakeholders and advocates, hire real-life actors and models,
-                   or simply pass the project to someone else. These rules shouldn’t be best practice, they should be standard practice.
-            </p>
-            <figure>
-                <img src="img/modem.jpg">
-                <figcaption>Death To Stock | 2024</figcaption>
-            </figure>
-
-            <h1>
-                An Unclear Future
-            </h1>
-            <p>
-            We can’t turn back the clock on AI, and we can’t reasonably expect organisations to hold off on the deployment of these technologies.
-             However, understanding the dangers of AI generated diversity and setting clear guidelines can help us to utilise these tools in a way
-              that gives agency to marginalised people instead of exploiting them.
-<br><br>
-            All that being said, it still begs the question — good representation or bad representation — can we truly find liberation at the bottom of a banner ad?
-            </p>
-            <br><br><br><br>
-
-    </div>
-
-
-    <footer>
-        <div class="social-icons">
-            <a href="https://www.instagram.com/patrickfeeneydesigner/" target="_blank" aria-label="Instagram" role="link">
-                <img src="img/instagram-icon.png" alt="Link to Instagram page" tabindex="0">
-            </a>
-            <a href="mailto:patfeeney1098@gmail.com" target="_blank" aria-label="Email" role="link">
-                <img src="img/email.png" alt="Email Me" tabindex="0">
-            </a>
-        </div>
-        <div class="footer-text">
-            &copy; Patrick Feeney Design 2024 | All rights reserved
-        </div>
-    </footer>
-
-
+    <a class="next" href="gaze24.html" style="--nx:#6ac4f5">
+      <span class="mono">Next project</span>
+      <span class="big"><span>GAZE Film</span> <span>Fest 2024</span></span>
+      <img src="assets/img/etchings/gaze24-s.webp" srcset="assets/img/etchings/gaze24-s.webp 700w, assets/img/etchings/gaze24.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" loading="lazy">
+    </a>
+  </main>
+  <footer class="foot">
+    <p>© Patrick Feeney Design 2026</p>
+    <ul>
+      <li><a href="mailto:patfeeney1098@gmail.com">patfeeney1098@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/patrickfeeneydesigner/">Instagram</a></li>
+      <li><a href="Patrick_Feeney_Resume.pdf">Résumé (PDF)</a></li>
+    </ul>
+  </footer>
+  <script src="assets/js/site.js"></script>
 </body>
+</html>

@@ -1,523 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cast of Characters</title>
-    <meta name="description" content="Patrick Feeney Designer">
-    <link rel="icon" href="img/black_circle.png" type="image/png">
-    <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
-    <link rel="stylesheet" href="https://use.typekit.net/kyu3tgb.css">
-    <style>
-
-html, body {
-    overflow-x: hidden;
-}
-@-moz-document url-prefix() {
-    /* Your specific styles for Firefox go here */
-    .band h1 {
-        line-height: 65pt;
-    }
-    .band h3 {
-        line-height: 35pt;
-
-    }
-}
-
-
-
-    /* MAIN HEADER */
-    header {
-    position: fixed;
-    text-align: left;
-     border-radius: 0 0 40px 40px;
-     background-color:  #fd86ff;
-     right: -9vw;
-     top: -0.1vw;
-    margin: 0;
-    padding: 0;
-    z-index: 1000;
-}
-
-    /* MAIN HEADER */
-    header.firstpage {
-        position: fixed;
-        text-align: left;
-        margin: 0;
-        height: 3vw;
-        padding-left: 1vw;
-        padding-right: 10vw;
-        padding-top: 0.8vw;
-        padding-bottom: 0.8vw;
-        z-index: 4000;
-        align-content: center;
-    }
-
-
-header img {
-    height: 1vw;
-    width: auto;
-    filter: invert(100%);
-    padding: 0 0 0 1vw;
-    -moz-transition: all 0.3s; /* Mozilla specific transition */
-    transition: all 0.3s;
-}
-
-
-
-
-        body {
-            font-family: tt-commons-pro, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #eeeeee;
-            scrollbar-width: none; /* For Firefox */
-        }
-
-        #backButton {
-            position: fixed;
-            padding: 1vw 1.5vw;
-            top: 0;
-            left: 0;
-            font-size: 1.2vw;
-            font-weight: 700;
-            background-color: #fd86ff;
-            color: rgb(20, 20, 20);
-            border: none;
-            cursor: pointer;
-            z-index: 1000; /* Ensures the button is above other elements */
-        }
-
-
-    .band {
-        width: 100vw;
-        height: 7vw;
-        background-color: rgb(18, 18, 18);
-        margin: 0;
-        padding: 8vh 15vh 15vh 25vh;
-    }
-
-    .band h3 {
-        font-weight: 200;
-        margin: 0;
-        padding: 0;
-        font-size: 3vh;
-        color: #eeeeee;
-    }
-
-    .band h1 {
-        font-weight: 500;
-        font-size: 6vh;
-        padding: 0;
-        margin: 0;
-        color: #eeeeee;
-    }
-    .band h2 {
-        font-weight: 400;
-        padding: 0.7vh 0 0 0;
-        margin: 0;
-        font-size: 3vh;
-        color: #fd86ff;
-    }
-#blue h2 {
-    color: #fd86ff;
-
-}
-
-
-.band a {
-    margin: 0;
-    text-decoration: none;
-    color: #706700;
-}
-
-
-article {
-        background-color: #eeeeee;
-        padding:  8vw 45vw 8vw 8vw;
-    }
-
-    article p {
-        font-size: 1.1vw;
-        line-height: 1.9vw;
-    }
-
-article h2 {
-    font-weight: 600;
-}
-
-
-
-
-
-.splash {
-   
-    background-color: rgb(18, 18, 18);
-    padding: 7vw 8vw;
-    color: #eeeeee;
-}
-
-.splash h1 {
-    font-weight: 500;
-    font-size: 3vw;
-    line-height: 4.4vw;
-}
-
-.splash p {
-
-    font-weight: 300;
-    font-size: 1.7vw;
-    line-height: 0;
-    color: #fd86ff;
-}
-
-
-
-
-.bodyimg {
-    display: flex; /* Use flexbox for centering */
-    justify-content: center; /* Center horizontally */
-    align-items: center; /* Center vertically */
-    width: 100vw; /* Full viewport width */
-    height: 100vh; /* Fixed height */
-    overflow: hidden; /* Prevent overflow */
-    position: relative; /* Ensure proper positioning */
-    margin: 0; /* Remove margin */
-    padding: 5vw 0 5vw 0;
-    background-color: rgb(0, 0, 0);
-}
-
-.bodyimg img {
-    height: 70%; /* Fixed height */
-    width: auto; /* Automatically scale width relative to height */
-    object-fit: contain; /* Maintain aspect ratio and prevent distortion */
-    transition: transform 3s ease; /* Smooth transition for transform property */
-}
-
-.bodyimg img.zoom-effect {
-    transform: scale(1.1); /* Scale up to 120% */
-}
-
-
-
-
-
-
-   /* Footer */
-   footer {
-        background-color: #1d1c1c;
-        height: 3.5vw;
-        width: 32vw;
-        position: fixed;
-        bottom: 0;
-       left: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 1000;
-        color: #e0e0e0;
-        border-radius: 0px 30px 0 0;
-        
-    }
-    
-    .social-icons {
-        display: flex;
-        gap: 20px;
-
-    }
-    
-    .social-icons a img {
-        height: 1.2vw;
-        width: auto;
-        padding-left: 1vw;
-        padding-right: 1vw;
-        /* filter: invert(100%); */
-    }
-
-    
-
-    .footer-text {
-        color: #e0e0e0; /* Text color for readability on dark background */
-        font-size: 0.7vw; /* Adjusted to fit the smaller footer height on desktop */
-        text-align: right; /* Text aligned to the left */
-        padding-left: 2vw;
-        font-weight: 300;
-    }
-    footer.black-background .footer-text {
-        color: #161717; /* Sets the text color to white when within a 'white-background' footer */
-    }
-
-
-
-
-    .band2 {
-            width: 100vw;
-            height: 3vw;
-            background-color: rgb(18, 18, 18);
-            margin: 0;
-            padding: 5vh 15vh 24vh 8vw;
-        }
-
-        .band2 h3 {
-            font-weight: 200;
-            margin: 0;
-            padding: 0;
-            font-size: 3vh;
-            color: #eeeeee;
-        }
-
-        .band2 h1 {
-            font-weight: 500;
-            font-size: 6vh;
-            padding: 0;
-            margin: 0;
-            color: #eeeeee;
-        }
-
-        .band2 h2 {
-            font-weight: 400;
-            padding: 1vh 1.6vh 1vh 2vh;
-            margin: 2vh 0 0 0;
-            width: fit-content;
-            border-radius: 40px;
-            font-size: 2vh;
-        }
-
-        .band2 h2:hover {
-            border: none !important;
-            color:rgb(26, 26, 26) !important;
-            background-color: rgb(235, 235, 235) !important;
-        }
-
-        .band2 a {
-            margin: 0;
-            text-decoration: none;
-            color: #706700;
-        }
-
-
-
-
-
-
-/* Mobile Styles */
-@media (max-width: 600px) {
-    html, body {
-        overflow-x: hidden;
-    }
-
-    body {
-        font-size: 4vw; /* scale text for mobile */
-        line-height: 1.4;
-    }
-
-    .bodyimg img {
-        width: 100vw;
-    }
-
-    .bodyimg {
-        height: 40vh;
-    }
-
-
-    header.firstpage {
-        height: auto;
-        padding: 2vw;
-        right: 0;
-        top: 0;
-        border-radius: 0;
-    }
-
-    header img {
-        height: 3vw; 
-        width: auto;
-    }
-
-    #backButton {
-        font-size: 4vw;
-        padding: 2vw;
-    }
-
-    .band {
-        padding: 10vw 15vw;
-        height: auto;
-    }
-    .band h1 {
-        font-size: 5vw;
-        line-height: 1.2;
-    }
-    .band h2, .band h3 {
-        font-size: 4vw;
-    }
-
-    article {
-        padding: 10vw;
-    }
-
-    article p {
-        font-size: 4vw;
-        line-height: 1.5;
-        font-weight: 300;
-    }
-
-    .splash {
-        padding: 10vw ;
-    }
-    .splash h1 {
-        font-size: 5vw;
-        line-height: 1.3;
-    }
-    .splash p {
-        font-size: 4vw;
-        line-height: 1.2;
-    }
-
-    /* Ensure images fill at least 35% of viewport width */
-    .draggable,
-    .draggable img {
-        width: 55vw !important;
-        height: auto !important;
-    }
-
-    .toggle-button1, .toggle-button2 {
-        font-size: 3vw;
-        padding: 2vw 9vw 2vw 4vw;
-    }
-
-    /* Footer adjustments */
-    footer {
-        width: 100%;
-        height: 5vh;
-        border-radius: 0;
-        padding: 3vw;
-        gap: 2vw;
-        position: relative;
-    }
-
-    .social-icons a img {
-        height: 3vw;
-    }
-
-    .footer-text {
-        font-size: 2vw;
-    }
-
-    .info-text {
-        font-size: 2.5vw;
-        padding: 2.3vw;
-        z-index: 1000;
-    }
-
-
-    .band2 {
-                padding: 10vw 5vw;
-                height: auto;
-            }
-            .band2 h1 {
-                font-size: 5vw;
-                line-height: 1.2;
-            }
-            .band2 h2, .band h3 {
-                font-size: 4vw;
-                width: fit-content;
-            }
-}
-
-
-
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cast of Characters | Patrick Feeney Design</title>
+  <meta name="description" content="A card game for collaborators, highlighting the personas involved in technology development.">
+  <meta property="og:title" content="Cast of Characters | Patrick Feeney Design">
+  <meta property="og:description" content="A card game for collaborators, highlighting the personas involved in technology development.">
+  <meta property="og:image" content="https://patrickfeeneydesign.com/assets/img/card/fan.webp">
+  <meta property="og:url" content="https://patrickfeeneydesign.com/card.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/star.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
-    <button id="backButton" onclick="history.back();">&#x2B05;</button>
-
-    <header tabindex="0" aria-label="Home Button" class="firstpage">
-        <a href="index.html" style="display: inline-block; cursor: pointer;">
-            <img class="mobilehide" src="img/logo.png">
-        </a>
+<body style="--ground:#ff9bff;--second:#1a1c1c;--paper:#fef3fe">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="bar" aria-label="Main">
+    <a href="index.html">Patrick Feeney</a>
+    <ul><li><a href="index.html">Work</a></li><li><a href="index.html#index">Index</a></li><li><a href="about.html">About</a></li></ul>
+  </nav>
+  <main id="main">
+    <header class="poster">
+      <div class="meta"><p class="tag">Interaction design</p><p>Accenture + The Alan Turing Institute</p><p>Card game</p><p>Cast of Characters</p></div>
+      <h1>Cast of Characters <span class="chip" aria-hidden="true"></span> is a card game for collaborators, highlighting the different personas <span class="chip w" aria-hidden="true"></span> involved in the world of technology development.</h1>
+      <div class="poster-art"><img src="assets/img/card/toolkit.webp" data-still="assets/img/card/toolkit-still.webp" width="1573" height="1021" alt="Animation of the Cast of Characters card deck on pink" style="--n:1573" data-zoom></div>
     </header>
-
-
-    <div class="band">
-        <h3>Interaction Design</h3>
-        <h1>Cast of Characters | The Game</h1>
-        <h2>Accenture + The Alan Turing Institute</h2>
-
+    <section class="lead">
+      <p class="label">Introduction</p>
+      <p class="serif">Differing perspectives can be one of the greatest barriers to ethical and seamless integration of AI tools. During a collaboration with the Alan Turing Institute we developed this interactive card game for a responsible AI module.</p>
+    </section>
+    <section class="cast" id="cast">
+      <div class="table"><button type="button" class="flip" aria-label="Turn the card over"><span><img class="front" src="assets/cards/06-front.svg" alt="Generative Geni, character card" width="320" height="450"><img class="back" src="assets/cards/06-back.svg" alt="About Generative Geni" width="320" height="450"></span></button><p class="mono">Click the card to turn it over</p></div>
+      <div class="names">
+        <p class="mono">Ten personas. Pick one.</p>
+        <ul><li><button type="button" data-i="01" aria-pressed=false>Carla the Cop</button></li><li><button type="button" data-i="02" aria-pressed=false>Dev the Dreamer</button></li><li><button type="button" data-i="03" aria-pressed=false>Distracted Dontell</button></li><li><button type="button" data-i="04" aria-pressed=false>Eavesdropping Eve</button></li><li><button type="button" data-i="05" aria-pressed=false>Femi the Faker</button></li><li><button type="button" data-i="06" aria-pressed=true>Generative Geni</button></li><li><button type="button" data-i="07" aria-pressed=false>Gregg the Greedy</button></li><li><button type="button" data-i="08" aria-pressed=false>Kamala the Kid</button></li><li><button type="button" data-i="09" aria-pressed=false>Luddite Lin</button></li><li><button type="button" data-i="10" aria-pressed=false>Nemesis Nadya</button></li></ul>
+        <p><a class="go" href="cardgame.html">Play the game</a></p>
+      </div>
+    </section>
+    <section class="copy">
+      <h2>Drawing the cast</h2>
+      <div class="body">
+        <p>I helped to develop the concept and personas for this game, as part of a wider team. I was fully responsible for the illustration and visual language, using GenAI as a co-pilot to help iterate from my initial sketches.</p>
+        <p>I collaborated with a developer to make the final output.</p>
+      </div>
+    </section>
+    <div class="faces">
+      <figure style="--bg:#ff9bff;--x:0.5;--y:0.475;--z:0.62"><img src="assets/cards/08-front.svg" alt="Kamala the Kid, eyes closed" width="320" height="450" loading="lazy"></figure>
+      <figure style="--bg:#a9d8f5;--x:0.485;--y:0.47;--z:0.62"><img src="assets/cards/10-front.svg" alt="Nemesis Nadya, one eyebrow raised" width="320" height="450" loading="lazy"></figure>
+      <figure style="--bg:#fef3fe;--x:0.5;--y:0.485;--z:0.62"><img src="assets/cards/05-front.svg" alt="Femi the Faker, hand to face" width="320" height="450" loading="lazy"></figure>
     </div>
-
-
-    <figure class="bodyimg">
-        <img src="img/Toolkits_02.gif" alt="Gallery Image">
-    </figure>
-
-
-
-    <article class="splash">
-        <p>Outline</p>
-        <h1>Cast of Characters is a card game for collaborators, highlighting the different personas involved in the world of technology development.</h1>
-    </article>
-
-
-        <article>
-            <h2>Introduction</h2>
-            <p>
-                Differing perspectives can be one of the greatest barriers to ethical & seamless integration of AI tools. During
-a collaboration with the Alan Turing Institute we developed this interactive card game for a responsible AI
-module. The game aimed to help innovators understand how different personalities can influence the creation
-of emerging technologies. I helped to develop the concept and personas for this game, as part of a wider team. I was fully responsible for the illustration and visual language, using GenAI as a co-pilot to help iterate from my initial sketches. I collaborated with a developer to make the final output.
-            </p>
-        </article>
-
-        <div class="band2">
-            <h1>Play The Game!</h1>
-            <a href="cardgame.html" ><h2 style="color:#fd86ff;  border: 1px solid #fd86ff;">Explore</h2></a>
-        </div>
-
-            <footer>
-                <div class="social-icons">
-                    <a href="https://www.instagram.com/patrickfeeneydesigner/" target="_blank" aria-label="Instagram" role="link">
-                        <img src="img/instagram-icon.png" alt="Link to Instagram page" tabindex="0">
-                    </a>
-                    <a href="mailto:patfeeney1098@gmail.com" target="_blank" aria-label="Email" role="link">
-                        <img src="img/email.png" alt="Email Me" tabindex="0">
-                    </a>
-                </div>
-                <div class="footer-text">
-                    &copy; Patrick Feeney Design 2024 | All rights reserved
-                </div>
-            </footer>
-
-
-            
-<!--
-            <img src="img/37377337.png" alt="Gallery Image">
-            <img src="img/gaze large format.png" alt="Gallery Image">
-            <img src="img/GAZE_01.png" alt="Gallery Image">
-            <img src="img/GAZE-Poster-2021-81.png" alt="Gallery Image">
-            <img src="img/gazefilm.gif" alt="Gallery Image">
-            <img src="img/IMG_7865cover-4-4.jpg" alt="Gallery Image">
-             -->
-
-
-
-
-             <script>
-                document.addEventListener("scroll", function() {
-                    const images = document.querySelectorAll('.bodyimg img'); // Select all images within .bodyimg
-                    const windowHeight = window.innerHeight; // Get the viewport height
-                
-                    images.forEach(img => {
-                        const imgTop = img.getBoundingClientRect().top; // Get the top position of the image relative to the viewport
-                
-                        if (imgTop < windowHeight && imgTop > -img.height) {
-                            img.classList.add('zoom-effect'); // Add zoom effect if image is within the viewport
-                        } else {
-                            img.classList.remove('zoom-effect'); // Remove zoom effect if image is outside the viewport
-                        }
-                    });
-                });
-                </script>
-
-
+    <section class="split flip" style="--bg:#a9d8f5;--fg:#1a1a19">
+      <figure class="pair"><img src="assets/cards/00-front.svg" alt="Title card, A Cast of Characters" width="320" height="450" loading="lazy"><img src="assets/cards/00-back.svg" alt="Back of the title card, how to navigate the deck" width="320" height="450" loading="lazy"></figure>
+      <div class="body"><p class="mono">© 2024 Accenture</p><div><h2>Why a game</h2>
+        <p>The game aimed to help innovators understand how different personalities can influence the creation of emerging technologies.</p>
+      </div></div>
+    </section>
+    <figure class="full"><img src="assets/img/card/grid.webp" srcset="assets/img/card/grid-s.webp 800w, assets/img/card/grid.webp 1728w" sizes="100vw" width="1728" height="897" alt="All ten character cards laid out in two rows" style="--n:1728" loading="lazy" data-zoom></figure>
+    <a class="next" href="path.html" style="--nx:#9affe7">
+      <span class="mono">Next project</span>
+      <span class="big"><span>Pathfinder</span></span>
+      <img src="assets/img/etchings/path-s.webp" srcset="assets/img/etchings/path-s.webp 700w, assets/img/etchings/path.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" loading="lazy">
+    </a>
+  </main>
+  <footer class="foot">
+    <p>© Patrick Feeney Design 2026</p>
+    <ul>
+      <li><a href="mailto:patfeeney1098@gmail.com">patfeeney1098@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/patrickfeeneydesigner/">Instagram</a></li>
+      <li><a href="Patrick_Feeney_Resume.pdf">Résumé (PDF)</a></li>
+    </ul>
+  </footer>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>
