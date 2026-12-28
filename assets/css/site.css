@@ -299,39 +299,52 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
 @media (max-width: 900px) { .cv h2, .cv .when, .cv .body { grid-column: 1 / -1; margin-bottom: 12px; } }
 
 /* ---------- process bench ---------- */
-.bench { background: var(--ink); color: #f4f3ef; padding: clamp(50px, 6vw, 110px) var(--g) clamp(70px, 9vw, 160px); position: relative; overflow: clip; }
-.bench > header { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
-#process { scroll-margin-top: -16px; }
+/* closed until asked for: the whole black band is the button (site.js makes it slide) */
+.bench { background: var(--ink); color: #f4f3ef; position: relative; overflow: clip; scroll-margin-top: -8px; }
+.bench summary { display: flex; align-items: center; gap: 12px 30px; padding: clamp(34px, 3.6vw, 66px) var(--g); list-style: none; cursor: pointer; outline: 0; }
+.bench summary::-webkit-details-marker { display: none; }
+.bench .hint { margin-left: auto; }
+.bench .toggle { flex: none; display: flex; justify-content: center; width: 190px; border: 1.5px solid currentColor; padding: 13px 0 12px; font: 400 15px/1 var(--mono); transition: background .2s, color .2s, border-color .2s; }
+.bench summary:focus-visible .toggle { background: var(--ground); color: var(--on); border-color: var(--ground); }
+@media (hover: hover) { .bench summary:hover .toggle { background: var(--ground); color: var(--on); border-color: var(--ground); } }
+.arrow { display: inline-block; width: .3em; margin-left: .3em; vertical-align: -.02em; fill: none; stroke: currentColor; stroke-width: 1.5px; overflow: visible; transition: transform .6s cubic-bezier(.3, .8, .2, 1); }
+.arrow path { vector-effect: non-scaling-stroke; }
+.bench.on .arrow { transform: rotate(180deg); }   /* down to open, up to close */
+.bench.on .more, .bench:not(.on) :is(.less, .hint), .bench .touch { display: none; }
+.bench:not(.on) .toggle { margin-left: auto; }
+@media (hover: none), (max-width: 760px) { .bench .touch { display: inline; } .bench .point { display: none; } }
+.steps { padding: clamp(6px, .8vw, 16px) var(--g) clamp(50px, 5vw, 90px); display: grid; gap: clamp(34px, 3.4vw, 60px); }
+/* as it opens, the first notes and pictures are laid down one after another */
+.bench.dealing .row:first-child .scrap { animation: deal .75s cubic-bezier(.2, .8, .2, 1) both; }
+.bench.dealing .step:nth-child(2) .scrap { animation-delay: .1s; }
+.bench.dealing .step:nth-child(3) .scrap { animation-delay: .2s; }
+@keyframes deal { from { translate: 0 90px; opacity: 0; } }
 .bench h2 { font-size: clamp(42px, 6.7vw, 124px); }
-.step { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); align-items: start; margin-top: clamp(50px, 5.4vw, 100px); }
+/* every step is a note pinned over its own pictures. Steps share a row in proportion to their pictures (--a adds up the shapes, --ar is one of them), so a row's pictures come out about as tall as each other */
+.row { display: flex; flex-wrap: wrap; gap: clamp(30px, 3vw, 54px) clamp(20px, 2.6vw, 46px); }
+.step { flex: var(--a) 1 0; min-width: max(17vw, 225px); }
+.pics { display: flex; gap: clamp(8px, .9vw, 16px); align-items: flex-start; }
+.pics .scrap { flex: calc(var(--ar) * 10) 1 0; max-width: calc(var(--ar) * 22vw); }   /* so never more than 22vw tall */
+.pics .scrap:nth-child(even) { margin-top: 1.5vw; }
 .scrap { position: relative; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--r, 0deg)); }
 .scrap.held { cursor: grabbing; }
 .scrap img { width: 100%; pointer-events: none; }
-.scrap.stock { background: var(--paper); padding: 2vw; }
-.slip { background: var(--ground); color: var(--on); padding: 0 18px 20px; z-index: 5; grid-column: 1 / 5; grid-row: 1; }
-.slip::before { content: ""; display: block; height: 20px; margin: 0 -18px 16px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 6px); }
-.slip h3 { font: 300 clamp(27px, 2.4vw, 40px)/1.02 var(--serif); letter-spacing: -.025em; margin-bottom: .5em; }
-.slip p { font-size: 18px; line-height: 1.42; }
-/* notes and pictures share the grid without covering one another */
-.step .pic { grid-row: 1; }
-.step .pic:nth-of-type(1) { grid-column: 5 / 13; }
-.step.two .pic:nth-of-type(1) { grid-column: 5 / 9; }
-.step.two .pic:nth-of-type(2) { grid-column: 9 / 13; margin-top: 5vw; }
-.step.narrow .pic:nth-of-type(1) { grid-column: 5 / 9; }
-.step.narrow.two .pic:nth-of-type(2) { grid-column: 9 / 13; margin-top: 5vw; }
-.step:nth-of-type(even) .slip { grid-column: 9 / 13; }
-.step:nth-of-type(even) .pic:nth-of-type(1) { grid-column: 1 / 9; }
-.step.two:nth-of-type(even) .pic:nth-of-type(1) { grid-column: 1 / 5; }
-.step.two:nth-of-type(even) .pic:nth-of-type(2) { grid-column: 5 / 9; }
-.step.narrow:nth-of-type(even):not(.two) .pic:nth-of-type(1) { grid-column: 5 / 9; }
-.step.four .rest { grid-column: 1 / 9; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--g); margin-top: calc(var(--g) * 1.6); }
+.scrap.stock { background: var(--paper); padding: 1vw; }
+.slip { background: var(--ground); color: var(--on); padding: 14px 16px 16px; z-index: 5; width: min(100%, clamp(225px, 21vw, 400px)); margin-bottom: -10px; }
+.slip h3 { font: 300 clamp(23px, 1.9vw, 34px)/1.02 var(--serif); letter-spacing: -.025em; margin-bottom: .4em; }
+.slip p { font-size: clamp(15px, 1.15vw, 20px); line-height: 1.38; }
+@media (min-width: 1101px) {   /* where there is room to spare, the note stands beside its pictures instead */
+  .side .step { flex-basis: 18vw; display: flex; align-items: flex-start; }
+  .side .slip { flex: none; width: 18vw; margin: 1.2vw -.8vw 0 0; }
+  .side .pics { flex: 1; }
+}
 
 /* ---------- next project + footer ---------- */
-.next { position: relative; display: block; height: calc(33.3333vw * 2022 / 1400); background: var(--nx); color: var(--nxon, var(--ink)); text-decoration: none; overflow: hidden; }
-.next .mono { position: absolute; left: var(--g); top: calc(var(--g) - 4px); }
+.next { position: relative; display: block; height: 28vw; background: var(--nx); color: var(--nxon, var(--ink)); text-decoration: none; overflow: hidden; }
+.next .mono { position: absolute; left: var(--g); top: calc(var(--g) - 4px); font-size: clamp(15px, 1.15vw, 20px); }
 .next .big { position: absolute; left: var(--g); bottom: var(--g); font: 300 calc(var(--fs, 10.4) * 1vw)/.84 var(--serif); letter-spacing: -.05em; }
 .next .big span { display: block; white-space: nowrap; }
-.next img { position: absolute; right: 0; top: 0; width: 33.3333vw; height: 100%; }
+.next img { position: absolute; right: 0; top: 0; width: 33.3333vw; height: 100%; object-fit: cover; object-position: 50% var(--at, 20%); }   /* --at: how far down the picture its subject is */
 .next:hover .big, .next:focus-visible .big { font-style: italic; }
 .foot { background: var(--ink); color: #f4f3ef; padding: 24px var(--g); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 36px; font-size: 17px; }
 .foot ul { display: flex; flex-wrap: wrap; gap: 8px 30px; }
@@ -409,16 +422,16 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
   .next { height: auto; padding: 18px var(--g) 0; }
   .next .mono, .next .big, .next img { position: static; }
   .next .big { display: block; font-size: calc(var(--mf, 17.4) * 1vw); line-height: .86; padding: 9vw 0 7vw; }
-  .next img { width: 78vw; height: auto; margin-left: calc(22vw - var(--g)); }
-  .bench > header { display: block; }
-  .bench > header p { margin-top: 14px; }
-  .step, .step.two { display: block; margin-top: 58px; }
-  .step .slip { margin: 0 8% 0 0 !important; }
-  .step .pic { margin: 14px 0 0 6% !important; }
-  .step .pic ~ .pic { margin: 14px 12% 0 0 !important; }
-  .step.narrow .pic { width: 74%; margin-left: 22% !important; }
-  .step.narrow .pic ~ .pic { margin-left: 4% !important; }
-  .step.four .rest { margin-top: 14px; }
+  .next img { width: 78vw; height: 64vw; margin-left: calc(22vw - var(--g)); }
+  .bench summary { flex-wrap: wrap; justify-content: space-between; }
+  .bench .toggle { width: 178px; padding: 14px 0 13px; font-size: 14px; }
+  .bench .hint { order: 3; width: 100%; }
+  .step { flex-basis: 100%; }
+  .slip { width: 86%; }
+  .step:nth-child(even) .slip { margin-left: 14%; }
+  .pics .scrap { flex-basis: 34%; max-width: none; }   /* four pictures make two rows of two */
+  .pics { flex-wrap: wrap; }
+  .pics .scrap:only-child { flex: none; width: min(88%, 62vw * var(--ar)); margin-left: 6%; }
   .split figure.pair { padding-block: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
