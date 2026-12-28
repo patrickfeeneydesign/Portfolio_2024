@@ -1,4 +1,5 @@
 /* Patrick Feeney Design: shared styles.
+   This file is loaded by every page, the games and the home page included, so a short everyday name (play, row, turn...) must always be written inside its own block, as in ".bench .row".
    Each page sets its own block colours on <body>: --ground (page colour), --second (accent) and --paper (behind long text).
    --on and --on-second are the text colours on the first two, and only need setting when they differ from the defaults below. */
 
@@ -189,7 +190,7 @@ body:has(.fold[data-side="1"]) .poster .tag { color: var(--turned); }
 .fold img.up { visibility: visible; }
 .fold.live img { visibility: hidden; }
 .fold .tag { display: inline-block; margin-top: 18px; padding: 6px 10px 5px 8px; color: var(--now); }
-.turn { display: inline-block; width: 1.15em; height: 1.15em; margin-right: .55em; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.8; }
+:is(.fold, .tip) .turn { display: inline-block; width: 1.15em; height: 1.15em; margin-right: .55em; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .fold .turn { transition: transform 1.6s .2s cubic-bezier(.6, 0, .3, 1); }   /* goes round once as the paper does */
 .fold[data-side="1"] .turn { transform: rotate(360deg); }
 .fold .touch { display: none; }
@@ -206,9 +207,9 @@ body:has(.fold[data-side="1"]) .poster .tag { color: var(--turned); }
 .fold canvas { position: absolute; left: 0; top: -20%; width: 100%; height: 134%; pointer-events: none; }
 
 /* Trust Fall, playable (trustfall.js) */
-.play { --button: 190px; --tall: clamp(610px, 100svh - 100px, 980px); position: relative; overflow: hidden; display: grid; grid-template-columns: calc(var(--tall) * .64) minmax(0, max-content); column-gap: clamp(28px, 4.4vw, 84px); justify-content: center; align-items: start; padding: clamp(55px, 5.5vw, 100px) var(--g); background: var(--ground); }
-.play[hidden] { display: none; }
-.play canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.trustfall { --button: 190px; --tall: clamp(610px, 100svh - 100px, 980px); position: relative; overflow: hidden; display: grid; grid-template-columns: calc(var(--tall) * .64) minmax(0, max-content); column-gap: clamp(28px, 4.4vw, 84px); justify-content: center; align-items: start; padding: clamp(55px, 5.5vw, 100px) var(--g); background: var(--ground); }
+.trustfall[hidden] { display: none; }
+.trustfall canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .spot { height: var(--tall); }
 .pillars { position: relative; margin-top: var(--head, 40px); }   /* the title starts level with the object's top rim, which the script measures */
 .pillars h2 { font-size: clamp(30px, 3.4vw, 66px); line-height: 1; margin: -.014em 0 clamp(24px, 2.4vw, 44px); }
@@ -236,12 +237,12 @@ body:has(.fold[data-side="1"]) .poster .tag { color: var(--turned); }
 .without { display: grid; grid-template-rows: 0fr; opacity: 0; font-style: italic; transition: grid-template-rows .3s, opacity .15s; }
 .without p { overflow: hidden; font-style: inherit; }
 .gone .without { grid-template-rows: 1fr; margin-top: .25em; opacity: 1; transition: grid-template-rows .45s .3s cubic-bezier(.3, .8, .2, 1), margin .45s .3s, opacity .45s .5s; }
-.tally { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--ink); padding-top: clamp(18px, 1.6vw, 28px); }
+.pillars .tally { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--ink); padding-top: clamp(18px, 1.6vw, 28px); }
 .again { width: var(--button); }   /* directly under the four pillars, so it is the next thing to hand */
 @media (hover: hover) { .pillars .again:enabled:hover { background: var(--ground); color: var(--ink); } }
 .pillars .trust { display: flex; align-items: baseline; gap: 12px; font: inherit; letter-spacing: normal; text-indent: 0; padding: 0; }
 .trust b { font: 300 clamp(38px, 3.2vw, 62px)/1 var(--serif); letter-spacing: -.04em; font-variant-numeric: lining-nums; }
-@media (max-width: 1320px) { .play { --button: 172px; } .pillars li p { font-size: clamp(16px, 1.6vw, 21px); text-wrap: balance; } }
+@media (max-width: 1320px) { .trustfall { --button: 172px; } .pillars li p { font-size: clamp(16px, 1.6vw, 21px); text-wrap: balance; } }
 @media (max-width: 1180px) { .pillars li { min-height: 104px; } }   /* here a statement and its opposite can take two lines each */
 
 /* the cast: pick a name, see the card */
@@ -321,7 +322,7 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
 @keyframes deal { from { translate: 0 90px; opacity: 0; } }
 .bench h2 { font-size: clamp(42px, 6.7vw, 124px); }
 /* every step is a note pinned over its own pictures. Steps share a row in proportion to their pictures (--a adds up the shapes, --ar is one of them), so a row's pictures come out about as tall as each other */
-.row { display: flex; flex-wrap: wrap; gap: clamp(30px, 3vw, 54px) clamp(20px, 2.6vw, 46px); }
+.bench .row { display: flex; flex-wrap: wrap; gap: clamp(30px, 3vw, 54px) clamp(20px, 2.6vw, 46px); }
 .step { flex: var(--a) 1 0; min-width: max(17vw, 225px); }
 .pics { display: flex; gap: clamp(8px, .9vw, 16px); align-items: flex-start; }
 .pics .scrap { flex: calc(var(--ar) * 10) 1 0; max-width: calc(var(--ar) * 22vw); }   /* so never more than 22vw tall */
@@ -395,7 +396,7 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
   .full.pad { padding-inline: 16px; }
   .fold { --w: 100%; }
   /* on phones: the game, then the title, the four buttons in two rows and the score, all on one screen */
-  .play { --tall: min(124vw, 50svh); display: block; padding: clamp(96px, 26vw, 140px) var(--g) clamp(84px, 22vw, 120px); }
+  .trustfall { --tall: min(124vw, 50svh); display: block; padding: clamp(96px, 26vw, 140px) var(--g) clamp(84px, 22vw, 120px); }
   .spot { margin: 0 calc(var(--g) * -1); }
   .pillars { margin: 0; }
   .pillars h2 { font-size: clamp(27px, 7.6vw, 44px); margin: 30px 0 18px; text-wrap: balance; }
@@ -403,7 +404,7 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
   .pillars li { display: block; min-height: 0; border: 0; }
   .pillars li > div { display: none; }
   .pillars button { width: 100%; padding: 16px 0 15px; font-size: 14px; }
-  .tally { margin-top: 18px; padding-top: 14px; }
+  .pillars .tally { margin-top: 18px; padding-top: 14px; }
   .pillars .again { width: calc(50% - 4px); }
   .essay > *, .essay h2, .essay figure.side, .essay figure.near { grid-column: 1 / -1; }
 }
