@@ -176,7 +176,7 @@ html:not(.js) .views { display: none; }
   .hello .bit:last-of-type { display: none; }
 
   .snap { width: calc(var(--w) * 1.8vw); left: auto; right: 3vw; top: calc(var(--tall) - var(--w) * 1.8vw / var(--ar) - 5vw); }
-  .r .snap { right: auto; left: 3vw; }
+  .r .snap, .clear-right .snap { right: auto; left: 3vw; }   /* .clear-right: the subject of the engraving stands on the right, so the picture keeps left */
 
   .index { padding-top: 6vw; }
   .index h2 { font-size: 17.4vw; }
@@ -210,9 +210,9 @@ html:not(.js) .views { display: none; }
 .grid .rows .what i { text-wrap: balance; }
 .grid .rows .what i:first-child { margin-top: 5px; }
 .grid .index { padding-top: 6vw; }
-.grid .rows .row:last-child { grid-column: 1 / -1; }   /* the last title is the longest, so it takes a line to itself */
 @media (min-width: 761px) {
-  .grid .rows .row:last-child h2 a { display: flex; }
+  .grid .rows .row:last-child { grid-column: span 3; }   /* the last title is the longest, so it takes the rest of its line */
+  .grid .rows .row:last-child h2 a { display: flex; flex-wrap: wrap; }
   .grid .rows .row:last-child h2 span:not(:last-child) { padding-right: .22em; }
   .grid .rows .row:last-child h2 span::before { inset: -.09em -.02em -.1em -.04em !important; }
   .grid .hello .slot { left: auto; right: 4.4vw; width: 27vw; height: 39vw; }   /* a smaller portrait, so the work starts sooner */
@@ -283,6 +283,7 @@ html:not(.js) .views { display: none; }
   .grid .rows .row { padding-top: calc(13.4 * var(--k)); }
   .grid .rows .snap { position: absolute; z-index: -1; left: auto; right: 0; top: calc(17.6 * var(--k)); width: calc(min(sqrt(var(--ar)) * 17.4, 22, var(--ar) * 16.6) * var(--k)); opacity: 1; transform: translateY(-100%) rotate(var(--r)); transition: none; }
   .grid .rows .snap img { scale: 1; }
+  .grid .rows .clear-right .snap { top: calc(13.6 * var(--k)); }   /* faces and cards fill this picture, so it stands higher behind its shapes */
   .grid .rows .row:last-child .snap { left: 0; right: auto; }
   .grid .rows .what { position: static; }
   .grid .rows .what i + i { display: none; }
@@ -294,6 +295,9 @@ html:not(.js) .views { display: none; }
   .grid .rows .row { grid-template-rows: 19.5vw auto; column-gap: 2.4vw; }
   .grid .rows .bit { width: calc(var(--gw) * 1.95vw); }
   .grid .rows .row .title { font-size: calc(var(--gf) * 1.86vw); padding-top: 5.4vw; }
+  .grid .rows .row:last-child { --gf: 4.15; }
+  .grid .rows .row:last-child h2 span { white-space: normal; }
+  .grid .rows .row:last-child .snap { left: auto; right: 0; }
   .grid .rows .what { padding-top: 1.8vw; }
   .grid .rows .what > span { font-size: 13px; }
 }

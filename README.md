@@ -23,6 +23,8 @@ The portfolio at [patrickfeeneydesign.com](https://patrickfeeneydesign.com). Pla
 | `assets/js` | `site.js` for project pages, then `home.js`, `game.js` and `cards.js` |
 | `assets/img/<page>` | Pictures, in a folder named after the page that uses them. `-s` and `-m` are smaller copies for smaller screens, `-still` is the first frame of an animation |
 | `assets/img/etchings` | The striped engravings |
+| `assets/video` | Films, played on the page by `site.js`. Keep each one well under 100 MB, the most GitHub accepts |
+| `assets/img/share` | What shows when a page is shared: a 1200 × 630 screengrab of its top, one per page (`assets/img/share.jpg` is the home page) |
 | `assets/img/heroes` | The small tilted pictures on the home page, one per project |
 | `assets/cards` | The character cards |
 | `assets/fonts` | Supply Mono. The other typefaces come from Adobe Fonts and Google Fonts |
@@ -37,3 +39,5 @@ Browsers hold on to files for a while, so each page asks for them with a version
 2. Put its pictures in `assets/img/<page>`.
 3. On `index.html`, copy an `<article class="row">` and its line in the index list.
 4. Point the previous project's “Next project” link at it.
+5. Add its share picture to `assets/img/share`.
+6. On the grid, the last project fills whatever is left of its line. If the number of projects changes, check that line (`.row:last-child` in `home.css`).

@@ -3,20 +3,14 @@
   // Animated covers swap to a still frame when the visitor prefers less motion.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('img[data-still]').forEach(i => { i.src = i.dataset.still; });
 
-  // Films: the cover is a link. Pressing it brings the player in here, except when the page has been opened straight
-  // from a folder: YouTube refuses to play inside those, so the link simply opens the film there instead.
-  document.querySelectorAll('[data-film]').forEach(a => {
-    const cover = a.querySelector('img'), spare = () => { if (cover.dataset.back) { cover.src = cover.dataset.back; delete cover.dataset.back; } };
-    cover.addEventListener('error', spare); if (cover.complete && !cover.naturalWidth) spare();
-    a.addEventListener('click', e => {
-      if (!location.protocol.startsWith('http') || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      const f = document.createElement('iframe'), box = document.createElement('div');
-      f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.title = a.dataset.title;
-      f.src = `https://www.youtube.com/embed/${a.dataset.film}?autoplay=1&rel=0&playsinline=1`;
-      box.className = 'film'; box.append(f); a.replaceWith(box); f.focus();
-    });
-  });
+  // Films: the cover is a link to the film. Pressing it plays the film here, in its place.
+  document.querySelectorAll('[data-film]').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const v = document.createElement('video'), box = document.createElement('div');
+    v.src = a.href; v.poster = a.querySelector('img').currentSrc; v.controls = v.autoplay = v.playsInline = true; v.setAttribute('aria-label', a.dataset.film);
+    box.className = a.className; box.append(v); a.replaceWith(box); v.focus();
+  }));
 
   // Picture viewer
   const view = document.createElement('dialog');
