@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=aa6126ca">
+  <link rel="stylesheet" href="assets/css/site.css?v=ecd062fb">
 </head>
 <body style="--ground:#c79bff;--second:#1a1c1c;--paper:#f8f2fd">
   <a class="skip" href="#main">Skip to content</a>
@@ -45,6 +45,32 @@
         <p>As players progress, they face rapid-fire questions about organisational policy, design, and public perception. For each pain point or unclear answer, players must remove three sticks, watching their trust fall in the process.</p>
         <p>At the game’s conclusion, you get a review of your processes to help fortify success or address issues. Because, in real life, you rarely get a second go.</p>
       </div></div>
+    </section>
+    <section class="play" data-trustfall hidden>
+      <canvas role="img" aria-label="A 3D model of Trust Fall: black marbles held up in a tall magenta wire cage by four kinds of labelled stick"></canvas>
+      <div class="spot"></div>
+      <div class="pillars">
+        <h2>Select a pillar to watch trust fall</h2>
+        <ul>
+          <li>
+            <button type="button">Ethics</button>
+            <div><p class="with"><span>“We think through unintended consequences.”</span></p><div class="without" aria-hidden="true"><p>“We’ll deal with the consequences if they happen.”</p></div></div>
+          </li>
+          <li>
+            <button type="button">Transparency</button>
+            <div><p class="with"><span>“We make it easy for users to get hold of their data.”</span></p><div class="without" aria-hidden="true"><p>“We make it hard for users to get hold of their data.”</p></div></div>
+          </li>
+          <li>
+            <button type="button">Data Protection</button>
+            <div><p class="with"><span>“We only store what we need.”</span></p><div class="without" aria-hidden="true"><p>“We store everything, in case we need it.”</p></div></div>
+          </li>
+          <li>
+            <button type="button">Inclusivity</button>
+            <div><p class="with"><span>“We test with real users.”</span></p><div class="without" aria-hidden="true"><p>“We design for the ‘typical’ user.”</p></div></div>
+          </li>
+        </ul>
+        <div class="tally"><button class="again" type="button" disabled>Reset</button><p class="trust" aria-live="polite"><span class="mono">Trust</span> <b>100%</b></p></div>
+      </div>
     </section>
     <figure class="full"><img src="assets/img/trust/play.webp" srcset="assets/img/trust/play-s.webp 800w, assets/img/trust/play-m.webp 1600w, assets/img/trust/play.webp 2800w" sizes="100vw" width="2800" height="1426" alt="A player reaches up to remove sticks from the full-size game" style="--n:2800" loading="lazy" data-zoom><figcaption>The full-size game in play. © 2024 Accenture The Dock</figcaption></figure>
     <section class="copy">
@@ -100,5 +126,6 @@
     </ul>
   </footer>
   <script src="assets/js/site.js?v=f8271368"></script>
+  <script src="assets/js/trustfall.js?v=ba41756a"></script>
 </body>
 </html>

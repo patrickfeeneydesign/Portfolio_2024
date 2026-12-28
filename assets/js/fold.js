@@ -38,7 +38,7 @@
   if (still) return;
 
   /* ---------- shared by both ways of drawing ---------- */
-  let W, H, peel = 0, peelTo = 0, t = 0, hover = false, seen = false, raf = 0, last = 0, draw = () => {}, fit = () => {};
+  let W, H, peel = 0, t = 0, hover = false, seen = false, raf = 0, last = 0, draw = () => {}, fit = () => {};
   const clamp = v => Math.min(1, Math.max(0, v));
   const ease = v => v < .5 ? 4 * v * v * v : 1 - (-2 * v + 2) ** 3 / 2;
   const soft = v => v * v * (3 - 2 * v);
@@ -50,7 +50,7 @@
       t += dt / LONG;
       if (t >= 1) { t = 0; busy = false; side = 1 - side; peel = 0; label(); showTip(); }
     }
-    peelTo = busy ? 0 : seen ? hover ? .62 : .46 : 0;
+    const peelTo = busy ? 0 : seen ? hover ? .62 : .46 : 0;
     peel += (peelTo - peel) * (1 - Math.exp(-dt / (busy ? 160 : 210)));
     if (Math.abs(peelTo - peel) < .001) peel = peelTo;
     draw();
@@ -62,7 +62,7 @@
   const mesh = pics => {
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
-    const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true });
+    const gl = canvas.getContext('webgl2');
     if (!gl) return false;
 
     const VS = `#version 300 es
@@ -96,8 +96,7 @@
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
     gl.useProgram(prog);
-    const U = n => gl.getUniformLocation(prog, n);
-    const u = Object.fromEntries(['size', 'mid', 'eye', 'lift', 'top', 'under', 'hand', 'shadow'].map(n => [n, U(n)]));
+    const u = Object.fromEntries(['size', 'mid', 'eye', 'lift', 'top', 'under', 'hand', 'shadow'].map(n => [n, gl.getUniformLocation(prog, n)]));
 
     // the mesh: columns run out from the crease, rows run from top to bottom
     const COLS = 44, ROWS = 40, N = (COLS + 1) * (ROWS + 1);
@@ -105,7 +104,7 @@
     for (let r = 0, k = 0; r <= ROWS; r++) for (let c = 0; c <= COLS; c++) { T[k++] = c / COLS; T[k++] = r / ROWS; }
     for (let r = 0, k = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const a = r * (COLS + 1) + c, b = a + COLS + 1; I.set([a, b, a + 1, a + 1, b, b + 1], k); k += 6; }
     const buffer = (name, size) => { const b = gl.createBuffer(), at = gl.getAttribLocation(prog, name); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, size, gl.FLOAT, false, 0, 0); return b; };
-    const bp = buffer('pos', 3), bn = buffer('nor', 3), bt = buffer('st', 2);
+    const bp = buffer('pos', 3), bn = buffer('nor', 3); buffer('st', 2);
     gl.bufferData(gl.ARRAY_BUFFER, T, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);
     gl.enable(gl.DEPTH_TEST);
@@ -143,11 +142,10 @@
 
     const paint = () => {
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform1i(u.top, side); gl.uniform1i(u.under, 1 - side);
       const over = ease(clamp(t / HALF)), out = ease(clamp((t - 1 + HALF) / HALF));
-      const slide = (over - out) * W / 4;                      // while it is folded in half, it stays in the middle
-      gl.uniform2f(u.mid, midX + slide, midY);
+      gl.uniform2f(u.mid, midX + (over - out) * W / 4, midY);  // while it is folded in half, it stays in the middle
       const half = (start, delay, curl, hand, lift, cast) => {
         shape(start, delay, curl);
         gl.uniform1f(u.hand, hand); gl.uniform1f(u.lift, lift); gl.uniform3fv(u.shadow, cast);
@@ -214,7 +212,7 @@
         angle += more;
         s.style.transform = `rotateY(${-(i ? more : angle)}rad)`;
         const face = Math.cos(angle) >= 0, nx = -Math.sin(angle) * (face ? 1 : -1), light = Math.abs(Math.cos(angle)) - nx * .42;
-        (face ? a : b).style.filter = `brightness(${Math.min(1.02, Math.max(.7, 1 + (light - 1) * .34)).toFixed(3)})`;
+        (face ? a : b).style.filter = `brightness(${Math.min(1.02, Math.max(.7, 1 + (light - 1) * .34))})`;
       });
     };
     draw = () => {
@@ -237,7 +235,7 @@
     if (!mesh(pics)) strips(pics);
     fit();
     box.classList.add('live');
-    new ResizeObserver(() => fit()).observe(box);
+    new ResizeObserver(() => fit()).observe(box);   // `fit` can change, so it is looked up each time
     turn = () => { busy = true; t = 0; box.dataset.side = 1 - side; showTip(); wake(); };
     press.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; wake(); } });
     press.addEventListener('pointerleave', () => { hover = false; wake(); });
