@@ -33,6 +33,8 @@
   };
   document.querySelectorAll('[data-zoom]').forEach(img => { button(img, img); img.addEventListener('click', () => open(img)); });
 
+  document.addEventListener('enlarge', e => open(e.target));   // asked for by fold.js
+
   // The cast: a name brings up its card, and the card turns over
   const cast = document.getElementById('cast');
   if (cast) {

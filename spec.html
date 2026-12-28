@@ -19,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=a0c737f0">
+  <link rel="stylesheet" href="assets/css/site.css?v=aa6126ca">
 </head>
-<body style="--ground:#ff8c82;--second:#1a1c1c;--paper:#fdf4f3">
+<body style="--ground:#ff8c82;--second:#1a1c1c;--paper:#fdf4f3;--turned:#d9bdf0">
   <a class="skip" href="#main">Skip to content</a>
   <nav class="bar" aria-label="Main">
     <a href="index.html">Patrick Feeney</a>
@@ -31,8 +31,17 @@
     <header class="poster">
       <div class="meta"><p class="tag">Speculative design</p><p>Accenture, Human Sciences Studio</p><p>Reversible newspaper</p><p>The Daily Metaverse</p></div>
       <h1>The Daily Metaverse <span class="chip w" aria-hidden="true"></span> is a piece of speculative ephemera, unravelling two potential <span class="chip n" aria-hidden="true"></span> future states <span class="chip" aria-hidden="true"></span> driven by immersive technologies.</h1>
-      <div class="poster-art"><img src="assets/img/spec/dys.webp" srcset="assets/img/spec/dys-s.webp 800w, assets/img/spec/dys.webp 1810w" sizes="100vw" width="1810" height="1232" alt="Red dystopian spread of The Daily Metaverse" style="--n:1810" data-zoom></div>
     </header>
+    <section class="fold" data-fold data-side="0" style="--a:var(--ground);--b:var(--turned)">
+      <button class="sheet" type="button">
+        <span class="paper">
+          <img class="up" src="assets/img/spec/dys.webp" srcset="assets/img/spec/dys-s.webp 800w, assets/img/spec/dys.webp 1810w" sizes="(max-width: 900px) 94vw, 82vw" width="1810" height="1232" alt="Red dystopian spread of The Daily Metaverse" data-side="Dystopia">
+          <img src="assets/img/spec/uto.webp" srcset="assets/img/spec/uto-s.webp 800w, assets/img/spec/uto.webp 1811w" sizes="(max-width: 900px) 94vw, 82vw" width="1811" height="1230" alt="Purple utopian spread of The Daily Metaverse" data-side="Utopia">
+        </span>
+        <span class="tag mono"><svg class="turn" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.3 9.9A5.7 5.7 0 1 1 12.8 5M13.4 1.4V5.4H9.4"/></svg><span class="point">Fold it over</span><span class="touch">Tap to flip</span></span>
+      </button>
+      <p class="enlarge mono"><button type="button">Enlarge</button></p>
+    </section>
     <section class="lead">
       <p class="label">Introduction</p>
       <p class="serif">This collaborative publication highlights a selection of articles on the theme of utopian and dystopian futures. Deep diving into the future implications of the metaverse, the piece is a speculative newspaper describing the best and worst case scenarios for the future of work.</p>
@@ -51,7 +60,6 @@
         <p class="words">The purple cover emulates a broadsheet, with opposing serif fonts and a more subdued colour palette.</p>
       </article>
     </section>
-    <figure class="full pad" style="--bg:#d9bdf0"><img src="assets/img/spec/uto.webp" srcset="assets/img/spec/uto-s.webp 800w, assets/img/spec/uto.webp 1811w" sizes="100vw" width="1811" height="1230" alt="Purple utopian spread of The Daily Metaverse" style="--n:1811" loading="lazy" data-zoom></figure>
     <section class="bench" id="process">
       <header><h2>Process</h2><p class="mono">Pick things up. Click to enlarge.</p></header>
       <section class="step two">
@@ -92,6 +100,7 @@
       <li><a href="Patrick_Feeney_Resume.pdf">Résumé (PDF)</a></li>
     </ul>
   </footer>
-  <script src="assets/js/site.js?v=9a5e6d2e"></script>
+  <script src="assets/js/site.js?v=f8271368"></script>
+  <script src="assets/js/fold.js?v=9ef90a9d"></script>
 </body>
 </html>

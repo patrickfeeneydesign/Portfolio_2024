@@ -43,6 +43,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bar a:hover, .bar a[aria-current] { text-decoration: underline; }
 .bar ul { display: flex; gap: clamp(16px, 2.4vw, 36px); }
 
+/* a small label that follows the pointer (home.js, fold.js) */
+.tip { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; font: 400 11px/1 var(--mono); background: var(--ink); color: #f4f3ef; padding: 5px 7px 4px; white-space: nowrap; opacity: 0; transition: opacity .15s; }
+.tip.on { opacity: 1; }
+
 /* ---------- type ---------- */
 .mono { font: 400 13px/1.45 var(--mono); }
 .tag { background: var(--ink); color: var(--ground); padding: 3px 7px 2px; }
@@ -170,6 +174,40 @@ figcaption { font: 400 13px/1.45 var(--mono); }
 .sides img { width: 100%; }
 .sides h2 { font-size: clamp(38px, 5.2vw, 100px); margin: clamp(22px, 2.6vw, 48px) 0 .34em -.04em; }
 .sides .words { max-width: 27em; text-wrap: pretty; }
+
+/* the newspaper that folds over (fold.js). The drawing runs a little past the block, so the page can swing out of it */
+.fold { position: relative; z-index: 1; background: var(--a); padding: clamp(36px, 6vw, 110px) var(--g) clamp(28px, 4vw, 70px); transition: background-color 1s .45s; }
+.fold[data-side="1"] { background: var(--b); }
+.poster + .fold { margin-top: -1px; padding-top: clamp(8px, 1.4vw, 24px); }
+/* as part of the cover, it takes the rest of the cover with it when it changes colour */
+body:has(.poster + .fold) :is(.bar, .poster) { transition: background-color 1s .45s; }
+body:has(.poster + .fold) .poster .tag { transition: color 1s .45s; }
+body:has(.poster + .fold[data-side="1"]) :is(.bar, .poster) { background: var(--turned); }
+body:has(.poster + .fold[data-side="1"]) .poster .tag { color: var(--turned); }
+.fold .sheet, .fold .enlarge { --w: min(100%, (100svh - 124px) * 1.4724, 2170px); }
+.fold .sheet { display: block; width: var(--w); margin: 0 auto; text-align: left; }
+.fold .paper { display: grid; }
+.fold img { grid-area: 1 / 1; width: 100%; height: auto; aspect-ratio: 1811 / 1230; visibility: hidden; }
+.fold img.up { visibility: visible; }
+.fold.live img { visibility: hidden; }
+.fold .tag { display: inline-block; margin-top: 18px; color: var(--a); transition: color 1s .45s; }
+.fold[data-side="1"] .tag { color: var(--b); }
+.turn { display: inline-block; width: 1.15em; height: 1.15em; margin-right: .55em; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.fold .turn { transition: transform 1.6s .2s cubic-bezier(.6, 0, .3, 1); }   /* goes round once as the paper does */
+.fold[data-side="1"] .turn { transform: rotate(360deg); }
+.fold .tag { padding: 6px 10px 5px 8px; }
+.fold .touch { display: none; }
+@media (hover: none), (max-width: 760px) { .fold .touch { display: inline; } .fold .point { display: none; } }
+.fold .enlarge { display: block; width: var(--w); margin: -25px auto 0; text-align: right; pointer-events: none; }
+.fold .enlarge button { pointer-events: auto; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.strips3d { grid-area: 1 / 1; position: relative; pointer-events: none; }   /* the same newspaper where WebGL is not allowed */
+.strips3d :is(span, i) { position: absolute; top: 0; height: 100%; transform-style: preserve-3d; }
+.strips3d span { inset: 0; }
+.strips3d i { left: 100%; width: var(--ds); transform-origin: 0 50%; }
+.strips3d span > i { left: 50%; }
+.strips3d b { position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--ds) + .6px); background-size: var(--size); background-repeat: no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.strips3d .back { left: auto; right: -.6px; transform: rotateY(180deg); }
+.fold canvas { position: absolute; left: 0; top: -20%; width: 100%; height: 134%; pointer-events: none; }
 
 /* the cast: pick a name, see the card */
 .cast { display: grid; grid-template-columns: 1fr 1fr; background: var(--ground); }
@@ -307,6 +345,7 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
   .split.flip figure { order: 0; }
   .split .body { gap: 26px; }
   .full.pad { padding-inline: 16px; }
+  .fold .sheet, .fold .enlarge { --w: 100%; }
   .essay > *, .essay h2, .essay figure.side, .essay figure.near { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {

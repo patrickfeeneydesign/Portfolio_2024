@@ -20,7 +20,7 @@ The portfolio at [patrickfeeneydesign.com](https://patrickfeeneydesign.com). Pla
 | Folder | What is in it |
 | --- | --- |
 | `assets/css` | `site.css` for every page, then `home.css`, `game.css` and `cards.css` for the pages they are named after |
-| `assets/js` | `site.js` for project pages, then `home.js`, `game.js` and `cards.js` |
+| `assets/js` | `site.js` for project pages, then `home.js`, `game.js`, `cards.js` and `fold.js` (the newspaper that folds over in `spec.html`) |
 | `assets/img/<page>` | Pictures, in a folder named after the page that uses them. `-s` and `-m` are smaller copies for smaller screens, `-still` is the first frame of an animation |
 | `assets/img/etchings` | The striped engravings |
 | `assets/video` | Films, played on the page by `site.js`. Keep each one well under 100 MB, the most GitHub accepts |
