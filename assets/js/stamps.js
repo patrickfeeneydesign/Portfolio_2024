@@ -9,8 +9,9 @@
   const make = (tag, name) => { const el = document.createElement(tag); el.className = name; el.setAttribute('aria-hidden', 'true'); document.body.append(el); return el; };
   const layer = make('div', 'stuck'), held = make('div', 'held'), tip = make('div', 'tip'), kit = new Image(); tip.textContent = 'Click to stick';
   const [front, flap] = [0, 0].map(() => held.appendChild(document.createElement('i')));   // the sticker, and the part folded over with its white underside showing
-  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1, any = n => Math.floor(Math.random() * n);
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
   const REACH = [.408, .395, .439, .398, .404, .31];   // how far each design stretches from its middle to its lower right, where it folds
+  const POT = [...Array(18).keys()].flatMap(n => Array(n > 11 ? 1 : n > 6 && n < 11 ? 4 : 2).fill(n));   // what is drawn from: pink (7 to 10) twice as often as blue and red, green (12 to 17) half as often
   let now = null, lift = 0, mouse = null, spot = null, sway = 0, landing = null, frame = 0, glide = 0, last = 0, pause = 0;
   const rolled = () => REACH[now.n % 6] * 18 + .5;   // how far it is folded when rolled up out of sight; 1 leaves just the corner, 0 is flat
 
@@ -57,8 +58,8 @@
   const leave = () => { cancelAnimationFrame(glide); glide = 0; tip.classList.remove('on'); move(rolled(), 300 * quick, null, q => q * q * (3 - 2 * q)); };
   const next = () => {
     clearTimeout(pause); pause = 0;
-    let n; do n = any(18); while (n % 6 === now?.n % 6);   // never one design twice running
-    now = { n, wide: Math.round(.235 * Math.min(900, Math.max(460, innerHeight - 130))), tilt: (Math.random() - .5) * .7 }; lift = rolled();
+    let n; do n = POT[Math.floor(Math.random() * POT.length)]; while (n % 6 === now?.n % 6);   // never one design twice running
+    now = { n, wide: Math.round((.14 + .095 * Math.random()) * Math.min(900, Math.max(460, innerHeight - 130))), tilt: (Math.random() - .5) * .7 }; lift = rolled();
     show(front, now); show(flap, now); float(); held.hidden = false;
     if (mouse) arrive();
   };
