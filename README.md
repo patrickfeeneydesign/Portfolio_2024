@@ -38,6 +38,6 @@ Browsers hold on to files for a while, so each page asks for them with a version
 1. Copy a project page, then change its words, pictures and the colours set on `<body>`.
 2. Put its pictures in `assets/img/<page>`.
 3. On `index.html`, copy an `<article class="row">` and its line in the index list.
-4. Point the previous project's “Next project” link at it. In that link, `--at` says how far down the etching its subject is, because the block crops it.
+4. Point the previous project's “Next project” link at it. Its Previous and Next buttons (`.hop`, under the menu) and those of the projects on either side need to match. In that link, `--at` says how far down the etching its subject is, because the block crops it.
 5. Add its share picture to `assets/img/share`.
 6. On the grid, the last project fills whatever is left of its line. If the number of projects changes, check that line (`.row:last-child` in `home.css`).

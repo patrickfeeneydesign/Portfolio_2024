@@ -13,6 +13,29 @@
     box.className = a.className; box.append(v); a.replaceWith(box); v.focus();
   }));
 
+  // Previous and Next: their words take the colour of the block passing behind them, each side for itself.
+  // Over the cover, and over blocks too dark to read against the black button, they keep the page's own colour.
+  const hops = [...document.querySelectorAll('.hop a')];
+  if (hops.length) {
+    const light = c => { const [r, g, b] = c.match(/[\d.]+/g).map(v => (v / 255) ** 2.2); return .2126 * r + .7152 * g + .0722 * b; };
+    const colour = a => {
+      const b = a.getBoundingClientRect();
+      for (const el of document.elementsFromPoint(b.left + b.width / 2, b.top + b.height / 2)) {
+        if (a.contains(el)) continue;
+        if (el.matches('.poster, .fold')) return '';
+        const c = getComputedStyle(el).backgroundColor;
+        if (!/^rgb\(/.test(c)) continue;       // see-through, so look further back
+        return light(c) > .13 ? c : '';
+      }
+      return '';
+    };
+    let due = 0;
+    const read = () => { due = 0; const now = hops.map(colour); hops.forEach((a, i) => { if (a.style.getPropertyValue('--behind') !== now[i]) a.style.setProperty('--behind', now[i]); }); };
+    const soon = () => { due ||= requestAnimationFrame(read); };
+    addEventListener('scroll', soon, { passive: true });
+    new ResizeObserver(soon).observe(document.body);   // the page also moves when Process opens or the window changes
+  }
+
   // Picture viewer
   const view = document.createElement('dialog');
   view.className = 'viewer';
