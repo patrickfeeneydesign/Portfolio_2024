@@ -22,7 +22,7 @@
       const b = a.getBoundingClientRect();
       for (const el of document.elementsFromPoint(b.left + b.width / 2, b.top + b.height / 2)) {
         if (a.contains(el)) continue;
-        if (el.matches('.poster, .fold')) return '';
+        if (el.matches('.poster, .fold:not(.book)')) return '';
         const c = getComputedStyle(el).backgroundColor;
         if (!/^rgb\(/.test(c)) continue;       // see-through, so look further back
         return light(c) > .13 ? c : '';
@@ -42,13 +42,15 @@
   view.innerHTML = '<img alt="">';
   view.addEventListener('click', () => view.close());
   document.body.append(view);
-  const open = img => {
+  const open = (img, mate) => {               // mate: the facing page, when a spread is asked for
+    view.classList.toggle('pair', !!mate); view.querySelector('.mate')?.remove();
+    if (mate) { const two = new Image(); two.src = mate.src; two.alt = mate.alt; two.className = 'mate'; view.append(two); }
     const big = view.firstElementChild;
     big.src = img.src;
     big.alt = img.alt;
     // shown as large as the window allows, but never past 120% of the original
     const n = +img.getAttribute('width'), h = +img.getAttribute('height');
-    big.style.cssText = `max-width: calc(${n * 1.2}px + 120px); max-height: calc(${h * 1.2}px + 120px); position: absolute; inset: 0; margin: auto`;
+    big.style.cssText = mate ? '' : `max-width: calc(${n * 1.2}px + 120px); max-height: calc(${h * 1.2}px + 120px); position: absolute; inset: 0; margin: auto`;
     view.showModal();
   };
   const button = (el, img) => {   // anything that opens a picture can also be reached and pressed from the keyboard
@@ -57,7 +59,7 @@
   };
   document.querySelectorAll('[data-zoom]').forEach(img => { button(img, img); img.addEventListener('click', () => open(img)); });
 
-  document.addEventListener('enlarge', e => open(e.target));   // asked for by fold.js
+  document.addEventListener('enlarge', e => open(e.target, e.detail));   // asked for by fold.js
 
   // The cast: a name brings up its card, and the card turns over
   const cast = document.getElementById('cast');

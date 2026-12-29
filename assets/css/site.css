@@ -188,13 +188,14 @@ figcaption { font: 400 13px/1.45 var(--mono); }
 .fold { --now: var(--a); --w: min(100%, (100svh - 124px) * 1.4724, 2170px); position: relative; z-index: 1; margin-top: -1px; padding: clamp(8px, 1.4vw, 24px) var(--g) clamp(28px, 4vw, 70px); background: var(--now); transition: background-color 1s .45s; }
 .fold[data-side="1"] { --now: var(--b); }
 /* as part of the cover, it takes the rest of the cover with it when it changes colour */
-body:has(.fold) :is(.bar, .poster) { transition: background-color 1s .45s; }
-body:has(.fold) .tag { transition: color 1s .45s; }
-body:has(.fold[data-side="1"]) :is(.bar, .poster) { background: var(--turned); }
-body:has(.fold[data-side="1"]) .poster .tag { color: var(--turned); }
-body:has(.fold[data-side="1"]) .hop { --own: var(--turned); }
+body:has(.fold:not(.book)) :is(.bar, .poster) { transition: background-color 1s .45s; }
+body:has(.fold:not(.book)) .tag { transition: color 1s .45s; }
+body:has(.fold:not(.book)[data-side="1"]) :is(.bar, .poster) { background: var(--turned); }
+body:has(.fold:not(.book)[data-side="1"]) .poster .tag { color: var(--turned); }
+body:has(.fold:not(.book)[data-side="1"]) .hop { --own: var(--turned); }
 .fold .sheet { display: block; width: var(--w); margin: 0 auto; text-align: left; }
 .fold .paper { display: grid; }
+.fold button { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }   /* no grey flash over the whole paper when it is tapped */
 .fold img { grid-area: 1 / 1; width: 100%; height: auto; aspect-ratio: 1811 / 1230; visibility: hidden; }
 .fold img.up { visibility: visible; }
 .fold.live img { visibility: hidden; }
@@ -202,13 +203,21 @@ body:has(.fold[data-side="1"]) .hop { --own: var(--turned); }
 :is(.fold, .tip) .turn { display: inline-block; width: 1.15em; height: 1.15em; margin-right: .55em; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .fold .turn { transition: transform 1.6s .2s cubic-bezier(.6, 0, .3, 1); }   /* goes round once as the paper does */
 .fold[data-side="1"] .turn { transform: rotate(360deg); }
+.fold[data-side="2"] .turn { transform: rotate(720deg); }
 .fold .touch { display: none; }
 @media (hover: none), (max-width: 760px) { .fold .touch { display: inline; } .fold .point { display: none; } }
 .fold .enlarge { width: var(--w); margin: -25px auto 0; text-align: right; pointer-events: none; }
 .fold .enlarge button { pointer-events: auto; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.strips3d { grid-area: 1 / 1; position: relative; pointer-events: none; }   /* the same newspaper where WebGL is not allowed */
+/* four separate pages: a cover, the middle spread and a back page. --zoom draws the closed paper larger, where the screen is narrow */
+.fold.book { --zoom: 1; --w: min(100%, (100svh - 170px) * 1.3152, 1900px); margin-top: 0; padding-block: clamp(36px, 4.6vw, 84px) clamp(30px, 3.4vw, 60px); transition: none; }
+.book .paper { grid-template-columns: 1fr 1fr; align-items: center; aspect-ratio: calc(1.3152 / var(--zoom)); }
+.book:not([data-side="1"], .moving) .paper { clip-path: inset(0 calc(50% - 25% * var(--zoom))); }   /* closed, only the page itself answers to the pointer */
+.fold.book img { grid-area: 1 / 1 / 2 / 3; justify-self: center; width: calc(50% * var(--zoom)); max-width: none; aspect-ratio: 1500 / 2281; }
+.fold.book img:nth-child(2) { grid-area: 1 / 1 / 2 / 2; width: 100%; }
+.fold.book img:nth-child(3) { grid-area: 1 / 2 / 2 / 3; width: 100%; }
+.strips3d { grid-area: 1 / 1 / 2 / -1; align-self: stretch; position: relative; pointer-events: none; }   /* the same newspaper where WebGL is not allowed */
 .strips3d :is(span, i) { position: absolute; top: 0; height: 100%; transform-style: preserve-3d; }
-.strips3d span { inset: 0; }
+.strips3d span { left: 0; right: 0; top: calc(50% - var(--tall) / 2); height: var(--tall); }
 .strips3d i { left: 100%; width: var(--ds); transform-origin: 0 50%; }
 .strips3d span > i { left: 50%; }
 .strips3d b { position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--ds) + .6px); background-size: var(--size); background-repeat: no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -364,6 +373,9 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
 /* ---------- picture viewer ---------- */
 .viewer { border: 0; padding: 0; margin: auto; max-width: none; max-height: none; width: 100vw; height: 100dvh; background: var(--ground); cursor: zoom-out; }
 .viewer img { width: 100%; height: 100%; max-width: none; object-fit: contain; padding: clamp(12px, 4vw, 60px); }
+.viewer.pair[open] { display: flex; align-items: center; justify-content: center; padding: clamp(12px, 3vw, 40px); }   /* two facing pages */
+.viewer.pair img { width: auto; height: auto; max-width: 50%; max-height: 100%; padding: 0; }
+@media (max-aspect-ratio: 1 / 1) { .viewer.pair[open] { flex-direction: column; justify-content: flex-start; overflow: auto; } .viewer.pair img { max-width: 100%; max-height: none; } }
 .viewer::backdrop { background: var(--ground); }
 [data-zoom] { cursor: zoom-in; }
 
@@ -403,7 +415,8 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
   .split.flip figure { order: 0; }
   .split .body { gap: 26px; }
   .full.pad { padding-inline: 16px; }
-  .fold { --w: 100%; }
+  .fold, .fold.book { --w: 100%; }
+  .fold.book { --zoom: 1.6; }
   /* on phones: the game, then the title, the four buttons in two rows and the score, all on one screen */
   .trustfall { --tall: min(124vw, 50svh); display: block; padding: clamp(96px, 26vw, 140px) var(--g) clamp(84px, 22vw, 120px); }
   .spot { margin: 0 calc(var(--g) * -1); }
