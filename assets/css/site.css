@@ -263,18 +263,20 @@ body:has(.fold:not(.book)[data-side="1"]) .hop { --own: var(--turned); }
 @media (max-width: 1320px) { .trustfall { --button: 172px; } .pillars li p { font-size: clamp(16px, 1.6vw, 21px); text-wrap: balance; } }
 @media (max-width: 1180px) { .pillars li { min-height: 104px; } }   /* here a statement and its opposite can take two lines each */
 
-/* the patchwork to cover in stickers (stamps.js), for a mouse and a wide screen */
-.stamps { position: relative; height: clamp(460px, 100svh - 130px, 900px); overflow: hidden; background: var(--ink); }
-.stamps .wall { position: absolute; inset: 0; cursor: none; }
-.stamps canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
-.stamps canvas:first-child { width: 100%; height: 100%; }
-.stamps canvas + canvas { opacity: 0; transition: opacity .14s; }
-.stamps canvas + .on { opacity: 1; }
-.stamps .tip { position: absolute; }
-.stamps .reset { position: absolute; left: var(--g); top: 54px; background: var(--ink); color: #f4f3ef; padding: 12px 22px 13px; font-size: 15px; line-height: 1.3; transition: background .06s, color .06s; }   /* clear of Previous, which rests just above it */
-.stamps .reset:is(:hover, :focus-visible) { background: #f4f3ef; color: var(--ink); outline: 0; }
-.stamps[hidden] { display: none; }
-@media (max-width: 900px) { .stamps { display: none; } }
+/* stickers anywhere on the page (stamps.js). They pass under the menu and Previous and Next */
+[data-stamps] { position: relative; }
+.stuck { position: absolute; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+:is(.stuck, .held) i { position: absolute; aspect-ratio: 540 / 456; translate: -50% -50%; }
+.held { position: fixed; left: 0; top: 0; z-index: 41; pointer-events: none; }
+.held i + i { filter: brightness(0) invert(1); }   /* the plain white underside */
+[data-stamps] .tip.on { transition-delay: .3s; }
+.sticking, .sticking * { cursor: none !important; }
+/* Reset holds to the bottom of the window, then comes to rest across the top edge of Next project, clear of the words above */
+.peel { position: sticky; bottom: 0; z-index: 45; display: flex; justify-content: center; align-items: flex-end; height: 0; --low: calc(var(--g) + 32px); margin: var(--low) 0 calc(var(--low) * -1); }
+.peel div { padding: 90px 90px var(--g); }   /* room round it where there is no sticker in the hand, and nothing behind can be pressed by mistake */
+.peel[hidden] { display: none; }
+.reset { background: var(--ink); color: #f4f3ef; padding: 15px 28px 16px; font-size: 15px; line-height: 1.3; transition: background .06s, color .06s; }
+.reset:is(:hover, :focus-visible) { background: #f4f3ef; color: var(--ink); outline: 0; }
 
 /* the cast: pick a name, see the card */
 .cast { display: grid; grid-template-columns: 1fr 1fr; background: var(--ground); }
