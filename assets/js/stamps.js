@@ -11,7 +11,7 @@
   const [front, flap] = [0, 0].map(() => held.appendChild(document.createElement('i')));   // the sticker, and the part folded over with its white underside showing
   const quick = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
   const REACH = [.408, .395, .439, .398, .404, .31];   // how far each design stretches from its middle to its lower right, where it folds
-  const POT = [...Array(18).keys()].flatMap(n => Array(n > 11 ? 1 : n > 6 && n < 11 ? 4 : 2).fill(n));   // what is drawn from: pink (7 to 10) twice as often as blue and red, green (12 to 17) half as often
+  const POT = [...Array(18).keys()].flatMap(n => Array(n > 11 ? 1 : n > 6 && n < 11 ? 3 : 2).fill(n));   // what is drawn from: pink (7 to 10) half as often again as blue and red, green (12 to 17) half as often
   let now = null, lift = 0, mouse = null, spot = null, sway = 0, landing = null, frame = 0, glide = 0, last = 0, pause = 0;
   const rolled = () => REACH[now.n % 6] * 18 + .5;   // how far it is folded when rolled up out of sight; 1 leaves just the corner, 0 is flat
 
