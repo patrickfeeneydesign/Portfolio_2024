@@ -10,7 +10,8 @@
 
 .home { --col: 33.3333vw; --tall: calc(var(--col) * 2022 / 1400); overflow-x: clip; }
 .home .bar { position: fixed; inset: 0 0 auto; background: none; pointer-events: none; }
-.home .bar a { pointer-events: auto; background: var(--paper); padding: 5px 8px 4px; margin: 0 -8px; }
+.home .bar a { pointer-events: auto; }
+.home .bar a:not(:hover, :focus-visible) { background: var(--paper); }
 
 /* ---------- greeting ---------- */
 .hello, .row { position: relative; height: var(--tall); isolation: isolate; }
@@ -188,6 +189,8 @@ html:not(.js) .views { display: none; }
    their own small move, the title is marked, the byline comes up and its picture trails the pointer. Nothing here is loose */
 .grid .tip, .grid .rows .slot { display: none; }
 .grid .print { cursor: pointer; } .grid .bit { cursor: default; }
+.rows { scroll-margin-top: -26px; }   /* Work, in the menu, lands here: shapes just under the menu, the switch out of sight */
+@media (max-width: 1300px) { .rows { scroll-margin-top: -34px; } }
 .grid .rows { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; column-gap: 2.2vw; row-gap: calc(5.4vw + 40px); padding: 2.6vw var(--g) calc(3vw + 34px); }
 .grid .rows .row { height: auto; margin: 0; padding: 0; display: grid; grid-template-columns: auto auto 1fr; grid-template-rows: 10vw auto; column-gap: 1.3vw; align-items: end; }
 .grid .rows .bit { display: block; position: relative; left: 0; top: 0; bottom: auto; grid-row: 1; width: calc(var(--gw) * 1vw); scale: 1; pointer-events: none; transform: rotate(var(--r)); transition: transform .9s cubic-bezier(.2, .9, .25, 1) calc(var(--at, 0) * .08s), opacity .35s calc(var(--at, 0) * .08s); }
@@ -289,6 +292,7 @@ html:not(.js) .views { display: none; }
 
 /* ---------- phones, grid ---------- */
 @media (max-width: 760px) {
+  .rows { scroll-margin-top: -16px; }
   .grid .rows { --k: 1.94vw; grid-template-columns: 1fr 1fr; column-gap: 5vw; row-gap: 12vw; padding: 5vw 16px 10vw; }
   .grid .rows .row { grid-template-rows: 19.5vw auto; column-gap: 2.4vw; }
   .grid .rows .bit { width: calc(var(--gw) * 1.95vw); }

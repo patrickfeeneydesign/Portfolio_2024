@@ -20,7 +20,7 @@ The portfolio at [patrickfeeneydesign.com](https://patrickfeeneydesign.com). Pla
 | Folder | What is in it |
 | --- | --- |
 | `assets/css` | `site.css` for every page, then `home.css`, `game.css` and `cards.css` for the pages they are named after |
-| `assets/js` | `site.js` for project pages, then `home.js`, `game.js`, `cards.js`, `stamps.js` (the stickers you can put anywhere on `meta.html`), `fold.js` (the newspapers you can handle in `spec.html` and `newtennant.html`) and `trustfall.js` (the playable 3D game in `trust.html`) |
+| `assets/js` | `cv.js` for every page with a résumé link (it opens `Patrick_Feeney_Resume.pdf` on computers and `Patrick_Feeney_Resume_Portrait.pdf` on phones), `site.js` for project pages, then `home.js`, `game.js`, `cards.js`, `stamps.js` (the stickers you can put anywhere on `meta.html`), `fold.js` (the newspapers you can handle in `spec.html` and `newtennant.html`) and `trustfall.js` (the playable 3D game in `trust.html`) |
 | `assets/img/<page>` | Pictures, in a folder named after the page that uses them. `-s` and `-m` are smaller copies for smaller screens, `-still` is the first frame of an animation |
 | `assets/img/etchings` | The striped engravings |
 | `assets/video` | Films, played on the page by `site.js`. Keep each one well under 100 MB, the most GitHub accepts |

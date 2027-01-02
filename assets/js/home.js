@@ -133,12 +133,14 @@
   views.forEach(b => b.addEventListener('click', async () => {
     const view = b.dataset.view, grid = view === 'grid';
     if (busy || grid === inGrid()) return;
-    try { localStorage.setItem('view', view); } catch {}
+    try { localStorage.setItem('view', view); if (location.hash) history.replaceState(null, '', location.pathname); } catch {}
     if (still || !document.startViewTransition) { lay(grid); watch(); return; }
     busy = true; root.classList.add('flying'); name(true);
     try { await document.startViewTransition(() => lay(grid)).finished; } catch {}
     name(false); root.classList.remove('flying'); busy = false; watch();
   }));
+  // Work, in the menu: straight to the projects, always as the grid. It is not remembered as the visitor's choice
+  one('.bar a[href$="#grid"]').addEventListener('click', () => { if (!busy && !inGrid()) { lay(true); watch(); } });
   settle(); addEventListener('resize', settle);
   // arriving straight into the grid, a row that is already peeking in at the bottom shows its shapes at once
   if (!still && inGrid()) setTimeout(() => bits.forEach(b => { if (b.parentElement.getBoundingClientRect().top < innerHeight - 24) { seen.unobserve(b); b.classList.add('in'); } }), 200);

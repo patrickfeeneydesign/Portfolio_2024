@@ -40,8 +40,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- navigation ---------- */
 .bar { position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 20px; height: 56px; margin-bottom: -1px; padding: 0 var(--g); background: var(--ground); color: var(--on); font-size: 17px; font-weight: 500; }
-.bar a { text-decoration: none; padding: 12px 0; }
-.bar a:hover, .bar a[aria-current] { text-decoration: underline; }
+.bar a { position: relative; display: flex; align-items: center; gap: 7px; padding: 5px 8px 4px; margin: 0 -8px; text-decoration: none; transition: background .06s, color .06s; }
+.bar a::after { content: ""; position: absolute; inset: -9px 0; }   /* easier to hit than the box looks */
+.bar a:focus-visible { background: var(--ink); color: #f4f3ef; outline: 0; }
+@media (hover: hover) { .bar a:hover { background: var(--ink); color: #f4f3ef; } }
+.bar svg { width: 12px; height: 12px; flex: none; }
 .bar ul { display: flex; gap: clamp(16px, 2.4vw, 36px); }
 /* the projects before and after this one. At the top of a page they are the two ends of its row of information; then the row scrolls away and they stay under the menu */
 .hop { --tall: 26px; position: sticky; top: 69px; z-index: 45; display: flex; justify-content: space-between; height: var(--tall); margin: 14px 0 calc(var(--tall) * -1 - 14px); padding: 0 var(--g); pointer-events: none; }
@@ -271,8 +274,8 @@ body:has(.fold:not(.book)[data-side="1"]) .hop { --own: var(--turned); }
 .held i + i { filter: brightness(0) invert(1); }   /* the plain white underside */
 [data-stamps] .tip.on { transition-delay: .3s; }
 .sticking, .sticking * { cursor: none !important; }
-/* Reset holds to the bottom of the window, then comes to rest across the top edge of Next project, clear of the words above */
-.peel { position: sticky; bottom: 0; z-index: 45; display: flex; justify-content: center; align-items: flex-end; height: 0; --low: calc(var(--g) + 32px); margin: var(--low) 0 calc(var(--low) * -1); }
+/* Reset holds to the bottom of the window, then comes to rest as a tab on top of the black Next project band, clear of the words above */
+.peel { position: sticky; bottom: 0; z-index: 45; display: flex; justify-content: center; align-items: flex-end; height: 0; --low: calc(var(--g) + 18px); margin: var(--low) 0 calc(var(--low) * -1); }
 .peel div { padding: 90px 90px var(--g); }   /* room round it where there is no sticker in the hand, and nothing behind can be pressed by mistake */
 .peel[hidden] { display: none; }
 .reset { background: var(--ink); color: #f4f3ef; padding: 15px 28px 16px; font-size: 15px; line-height: 1.3; transition: background .06s, color .06s; }
@@ -333,27 +336,12 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
 @media (max-width: 900px) { .cv h2, .cv .when, .cv .body { grid-column: 1 / -1; margin-bottom: 12px; } }
 
 /* ---------- process bench ---------- */
-/* closed until asked for: the whole black band is the button (site.js makes it slide) */
-.bench { background: var(--ink); color: #f4f3ef; position: relative; overflow: clip; scroll-margin-top: -8px; }
-.bench summary { display: flex; align-items: center; gap: 12px 30px; padding: clamp(34px, 3.6vw, 66px) var(--g); list-style: none; cursor: pointer; outline: 0; }
-.bench summary::-webkit-details-marker { display: none; }
-.bench .hint { margin-left: auto; }
-.bench .toggle { flex: none; display: flex; justify-content: center; width: 190px; border: 1.5px solid currentColor; padding: 13px 0 12px; font: 400 15px/1 var(--mono); transition: background .2s, color .2s, border-color .2s; }
-.bench summary:focus-visible .toggle { background: var(--ground); color: var(--on); border-color: var(--ground); }
-@media (hover: hover) { .bench summary:hover .toggle { background: var(--ground); color: var(--on); border-color: var(--ground); } }
-.arrow { display: inline-block; width: .3em; margin-left: .3em; vertical-align: -.02em; fill: none; stroke: currentColor; stroke-width: 1.5px; overflow: visible; transition: transform .6s cubic-bezier(.3, .8, .2, 1); }
-.arrow path { vector-effect: non-scaling-stroke; }
-.bench.on .arrow { transform: rotate(180deg); }   /* down to open, up to close */
-.bench.on .more, .bench:not(.on) :is(.less, .hint), .bench .touch { display: none; }
-.bench:not(.on) .toggle { margin-left: auto; }
+.bench { background: #f4f3ef; color: var(--ink); position: relative; overflow: clip; scroll-margin-top: 48px; }
+.bench header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 30px; padding: clamp(34px, 3.6vw, 66px) var(--g) 0; }
+.bench .touch { display: none; }
 @media (hover: none), (max-width: 760px) { .bench .touch { display: inline; } .bench .point { display: none; } }
-.steps { padding: clamp(6px, .8vw, 16px) var(--g) clamp(50px, 5vw, 90px); display: grid; gap: clamp(34px, 3.4vw, 60px); }
-/* as it opens, the first notes and pictures are laid down one after another */
-.bench.dealing .row:first-child .scrap { animation: deal .75s cubic-bezier(.2, .8, .2, 1) both; }
-.bench.dealing .step:nth-child(2) .scrap { animation-delay: .1s; }
-.bench.dealing .step:nth-child(3) .scrap { animation-delay: .2s; }
-@keyframes deal { from { translate: 0 90px; opacity: 0; } }
-.bench h2 { font-size: clamp(42px, 6.7vw, 124px); }
+.steps { padding: clamp(28px, 2.8vw, 52px) var(--g) clamp(50px, 5vw, 90px); display: grid; gap: clamp(34px, 3.4vw, 60px); }
+.bench h2 { font-size: clamp(32px, 3.9vw, 72px); }
 /* every step is a note pinned over its own pictures. Steps share a row in proportion to their pictures (--a adds up the shapes, --ar is one of them), so a row's pictures come out about as tall as each other */
 .bench .row { display: flex; flex-wrap: wrap; gap: clamp(30px, 3vw, 54px) clamp(20px, 2.6vw, 46px); }
 .step { flex: var(--a) 1 0; min-width: max(17vw, 225px); }
@@ -364,8 +352,7 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
 .scrap.held { cursor: grabbing; }
 .scrap img { width: 100%; pointer-events: none; }
 .scrap.stock { background: var(--paper); padding: 1vw; }
-.slip { background: var(--ground); color: var(--on); padding: 14px 16px 16px; z-index: 5; width: min(100%, clamp(225px, 21vw, 400px)); margin-bottom: -10px; }
-.slip h3 { font: 300 clamp(23px, 1.9vw, 34px)/1.02 var(--serif); letter-spacing: -.025em; margin-bottom: .4em; }
+.slip { background: var(--ink); color: #f4f3ef; padding: 14px 16px 16px; z-index: 5; width: min(100%, clamp(225px, 21vw, 400px)); margin-bottom: -10px; }
 .slip p { font-size: clamp(15px, 1.15vw, 20px); line-height: 1.38; }
 @media (min-width: 1101px) {   /* where there is room to spare, the note stands beside its pictures instead */
   .side .step { flex-basis: 18vw; display: flex; align-items: flex-start; }
@@ -374,24 +361,33 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
 }
 
 /* ---------- next project + footer ---------- */
-.next { position: relative; display: block; height: 28vw; background: var(--nx); color: var(--nxon, var(--ink)); text-decoration: none; overflow: hidden; }
-.next .mono { position: absolute; left: var(--g); top: calc(var(--g) - 4px); font-size: clamp(15px, 1.15vw, 20px); }
-.next .big { position: absolute; left: var(--g); bottom: var(--g); font: 300 calc(var(--fs, 10.4) * 1vw)/.84 var(--serif); letter-spacing: -.05em; }
-.next .big span { display: block; white-space: nowrap; }
-.next img { position: absolute; right: 0; top: 0; width: 33.3333vw; height: 100%; object-fit: cover; object-position: 50% var(--at, 20%); }   /* --at: how far down the picture its subject is */
-.next:hover .big, .next:focus-visible .big { font-style: italic; }
+.next { --word: clamp(42px, 6.7vw, 124px); display: flex; align-items: stretch; height: calc(var(--word) + 2 * clamp(34px, 3.6vw, 66px)); background: var(--ink); color: #f4f3ef; text-decoration: none; border-bottom: 1px solid #f4f3ef55; }
+.next .words { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.35vw; padding: 0 var(--g); }
+.next .mono { font-size: clamp(15px, 1.15vw, 20px); }
+.next .big { font: 300 var(--word)/.84 var(--serif); letter-spacing: -.05em; white-space: nowrap; }
+.next .long { font-size: calc(var(--word) * .52); line-height: .96; }
+.next .long span:first-child { display: block; }
+.next img { width: 24vw; height: 100%; background: var(--nx); object-fit: cover; object-position: 50% var(--at, 20%); }   /* --at: how far down the picture its subject is */
+.next .arrow { flex: none; align-self: center; width: calc(var(--word) * .375); margin: 0 var(--g); fill: none; stroke: currentColor; stroke-width: 1.5px; overflow: visible; transition: transform .25s; }
+.next .arrow path { vector-effect: non-scaling-stroke; }
+.wall + .next { border-top: 1px solid #f4f3ef55; }   /* that page ends in black too */
+.next:is(:hover, :focus-visible) .big { font-style: italic; }
+.next:is(:hover, :focus-visible) .arrow { transform: translateX(6px); }
 .foot { background: var(--ink); color: #f4f3ef; padding: 24px var(--g); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 36px; font-size: 17px; }
 .foot ul { display: flex; flex-wrap: wrap; gap: 8px 30px; }
 .foot a { text-decoration: none; display: inline-block; padding: 6px 0; }
 .foot a:hover { text-decoration: underline; }
 
 /* ---------- picture viewer ---------- */
-.viewer { border: 0; padding: 0; margin: auto; max-width: none; max-height: none; width: 100vw; height: 100dvh; background: var(--ground); cursor: zoom-out; }
+.viewer { border: 0; padding: 0; margin: auto; max-width: none; max-height: none; width: 100vw; height: 100dvh; background: var(--ground); cursor: zoom-out; outline: 0; }
 .viewer img { width: 100%; height: 100%; max-width: none; object-fit: contain; padding: clamp(12px, 4vw, 60px); }
 .viewer.pair[open] { display: flex; align-items: center; justify-content: center; padding: clamp(12px, 3vw, 40px); }   /* two facing pages */
 .viewer.pair img { width: auto; height: auto; max-width: 50%; max-height: 100%; padding: 0; }
 @media (max-aspect-ratio: 1 / 1) { .viewer.pair[open] { flex-direction: column; justify-content: flex-start; overflow: auto; } .viewer.pair img { max-width: 100%; max-height: none; } }
 .viewer::backdrop { background: var(--ground); }
+.viewer button { position: fixed; right: calc(var(--g) - 12px); top: calc(var(--g) - 12px); width: 48px; height: 48px; display: grid; place-items: center; background: var(--ground); color: var(--on); }   /* pressing anywhere else closes it too */
+.viewer svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5px; transition: transform .25s; }
+@media (hover: hover) { .viewer button:hover svg { transform: rotate(90deg); } }
 [data-zoom] { cursor: zoom-in; }
 
 /* ---------- article (opinion) ---------- */
@@ -457,13 +453,13 @@ a:is(:hover, :focus-visible) > .peek { visibility: visible; opacity: 1; transfor
   .faces { grid-template-columns: 1fr 1fr; }
   .faces figure:first-child { grid-column: 1 / -1; aspect-ratio: 1; }
   .poster-art.inset { padding: 0; }
-  .next { height: auto; padding: 18px var(--g) 0; }
-  .next .mono, .next .big, .next img { position: static; }
-  .next .big { display: block; font-size: calc(var(--mf, 17.4) * 1vw); line-height: .86; padding: 9vw 0 7vw; }
-  .next img { width: 78vw; height: 64vw; margin-left: calc(22vw - var(--g)); }
-  .bench summary { flex-wrap: wrap; justify-content: space-between; }
-  .bench .toggle { width: 178px; padding: 14px 0 13px; font-size: 14px; }
-  .bench .hint { order: 3; width: 100%; }
+  .next { height: auto; min-height: 148px; }
+  .next .words { gap: 12px; padding-block: 24px; }
+  .next .big { font-size: 9.6vw; line-height: .9; }
+  .next .long { font-size: 6vw; line-height: 1; }
+  .next .big span { display: block; }
+  .next img { width: 27vw; height: auto; }
+  .next .arrow { width: 24px; margin: 0 var(--g); }
   .step { flex-basis: 100%; }
   .slip { width: 86%; }
   .step:nth-child(even) .slip { margin-left: 14%; }

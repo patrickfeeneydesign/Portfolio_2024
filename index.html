@@ -19,34 +19,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/opq3sul.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=3fb84cac">
-  <link rel="stylesheet" href="assets/css/home.css?v=862c1e46">
-  <script>/* phones open on the grid, everything else on the cascade, until the visitor picks one */
+  <link rel="stylesheet" href="assets/css/site.css?v=6a0efd06">
+  <link rel="stylesheet" href="assets/css/home.css?v=dcf515ba">
+  <script>/* phones open on the grid, everything else on the cascade, until the visitor picks one. Work in the menu (#grid) always opens the grid */
     { let view; try { view = localStorage.getItem("view") } catch {}
       view ||= matchMedia("(max-width: 760px), (hover: none) and (max-height: 500px)").matches ? "grid" : "cascade";
-      document.documentElement.className = view === "grid" ? "js grid" : "js"; }</script>
+      document.documentElement.className = view === "grid" || location.hash === "#grid" ? "js grid" : "js"; }</script>
 </head>
 <body class="home" style="--ground:#f4f3ef;--paper:#f4f3ef">
   <a class="skip" href="#index">Skip to project index</a>
   <nav class="bar" aria-label="Main">
-    <a href="index.html">Patrick Feeney</a>
-    <ul><li><a href="index.html">Work</a></li><li><a href="index.html#index">Index</a></li><li><a href="about.html">About</a></li></ul>
+    <a href="index.html"><svg viewBox="0 0 13 13" aria-hidden="true"><path fill="currentColor" d="M6.5 .4L13 6V13H8.2V8.6H4.8V13H0V6z"/></svg>Home</a>
+    <ul>
+      <li><a href="index.html#grid"><svg viewBox="0 0 13 13" aria-hidden="true"><path fill="currentColor" d="M0 0h5.8v5.8H0zM7.2 0H13v5.8H7.2zM0 7.2h5.8V13H0zM7.2 7.2H13V13H7.2z"/></svg>Work</a></li>
+      <li><a href="game.html"><svg viewBox="0 0 13 13" aria-hidden="true"><path fill="currentColor" d="M1.4 0L12.6 6.5L1.4 13z"/></svg>Play</a></li>
+      <li><a href="about.html"><svg viewBox="0 0 13 13" aria-hidden="true"><path fill="currentColor" d="M6.5 0a3.1 3.1 0 1 1 0 6.2a3.1 3.1 0 0 1 0-6.2zM0 13a6.5 5.7 0 0 1 13 0z"/></svg>About</a></li>
+    </ul>
   </nav>
   <main id="work">
     <header class="hello">
       <h1><span>Hi there,</span> <span>I’m Patrick</span></h1>
       <a class="dare" href="game.html"><span>Play the port?</span> <b>Begin</b></a>
       <div class="bio">
-        <p class="intro">An integrated <a href="about.html" aria-label="designer: see About Patrick" style="--c:#ffb8ff"><span class="peek" aria-hidden="true" style="--ar:1.414;--r:-4deg"><img src="assets/img/heroes/cv.webp" width="1080" height="764" alt=""><b>About Patrick</b></span>designer</a> working across <a href="gaze23.html" aria-label="branding: see GAZE Film Fest 2023" style="--c:#f5ea3a"><span class="peek" aria-hidden="true" style="--ar:1.500;--r:-4deg"><img src="assets/img/heroes/gaze23.webp" width="1080" height="720" alt=""><b>GAZE Film Fest 2023</b></span>branding</a> and technology <a href="trust.html" aria-label="ethics: see Trust Fall" style="--c:#c79bff"><span class="peek" aria-hidden="true" style="--ar:1.492;--r:-3deg"><img src="assets/img/heroes/trust.webp" width="1080" height="724" alt=""><b>Trust Fall</b></span>ethics,</a> where I specialise in <a href="tech.html" aria-label="science: see Tech Adoption" style="--c:#ffb65e"><span class="peek" aria-hidden="true" style="--ar:1.782;--r:-4deg"><img src="assets/img/heroes/tech.webp" width="1080" height="606" alt=""><b>Tech Adoption</b></span>science</a> communication and <a href="un.html" aria-label="interaction: see Unfinished Business" style="--c:#afeb2f"><span class="peek" aria-hidden="true" style="--ar:1.736;--r:-3deg"><img src="assets/img/heroes/un.webp" width="1080" height="622" alt=""><b>Unfinished Business</b></span>interaction</a> design.</p>
+        <p class="intro">An integrated <a href="about.html" aria-label="designer: see About" style="--c:#ffb8ff"><span class="peek" aria-hidden="true" style="--ar:1.414;--r:-4deg"><img src="assets/img/heroes/cv.webp" width="1080" height="764" alt=""><b>About</b></span>designer</a> working across <a href="gaze23.html" aria-label="branding: see GAZE Film Fest 2023" style="--c:#f5ea3a"><span class="peek" aria-hidden="true" style="--ar:1.500;--r:-4deg"><img src="assets/img/heroes/gaze23.webp" width="1080" height="720" alt=""><b>GAZE Film Fest 2023</b></span>branding</a> and technology <a href="trust.html" aria-label="ethics: see Trust Fall" style="--c:#c79bff"><span class="peek" aria-hidden="true" style="--ar:1.492;--r:-3deg"><img src="assets/img/heroes/trust.webp" width="1080" height="724" alt=""><b>Trust Fall</b></span>ethics,</a> where I specialise in <a href="tech.html" aria-label="science: see Tech Adoption" style="--c:#ffb65e"><span class="peek" aria-hidden="true" style="--ar:1.782;--r:-4deg"><img src="assets/img/heroes/tech.webp" width="1080" height="606" alt=""><b>Tech Adoption</b></span>science</a> communication and <a href="un.html" aria-label="interaction: see Unfinished Business" style="--c:#afeb2f"><span class="peek" aria-hidden="true" style="--ar:1.736;--r:-3deg"><img src="assets/img/heroes/un.webp" width="1080" height="622" alt=""><b>Unfinished Business</b></span>interaction</a> design.</p>
         <div class="views" role="group" aria-label="How to see the work">
           <button type="button" data-view="cascade" aria-pressed="true"><svg viewBox="0 0 13 13" aria-hidden="true"><path fill="currentColor" d="M0 0h6v4H0zM7 4.5h6v4H7zM0 9h6v4H0z"/></svg>Cascade</button>
           <button type="button" data-view="grid" aria-pressed="false"><svg viewBox="0 0 13 13" aria-hidden="true"><path fill="currentColor" d="M0 0h5.8v5.8H0zM7.2 0H13v5.8H7.2zM0 7.2h5.8V13H0zM7.2 7.2H13V13H7.2z"/></svg>Grid</button>
         </div>
       </div>
-      <div class="slot" style="--s:#ffb8ff;--px:-4;--py:6.4;--r:-1.4"><a class="print" href="about.html" aria-label="About Patrick" draggable="false"><picture><source media="(max-width: 760px)" srcset="assets/img/etchings/patrick-tiny.webp"><img src="assets/img/etchings/patrick-s.webp" srcset="assets/img/etchings/patrick-s.webp 700w, assets/img/etchings/patrick.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false"></picture></a></div>
+      <div class="slot" style="--s:#ffb8ff;--px:-4;--py:6.4;--r:-1.4"><a class="print" href="about.html" aria-label="About" draggable="false"><picture><source media="(max-width: 760px)" srcset="assets/img/etchings/patrick-tiny.webp"><img src="assets/img/etchings/patrick-s.webp" srcset="assets/img/etchings/patrick-s.webp 700w, assets/img/etchings/patrick.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false"></picture></a></div>
       <span class="bit" style="--x:50.4;--y:3.6;--w:9.8;--c:#ffb8ff;--r:10deg"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="39" width="22" height="100" rx="11" transform="rotate(0 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(45 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(90 50 50)"/><rect x="39" width="22" height="100" rx="11" transform="rotate(135 50 50)"/></g><circle cx="50" cy="50" r="4" fill="#1a1a19"/></svg></span><span class="bit" style="--x:52.3;--y:34.6;--w:8.2;--c:#1a1a19;--r:-14deg"><svg viewBox="0 0 100 100" aria-hidden="true"><clipPath id="k7"><path d="M58 3C80 0 84 22 80 34S99 52 97 70S74 98 58 90S38 99 22 93S0 70 9 56S6 30 20 22S38 6 58 3Z"/></clipPath><g clip-path="url(#k7)"><g fill="currentColor"><rect x="0.0" y="0" width="2" height="100"/><rect x="4.6" y="0" width="2" height="100"/><rect x="9.2" y="0" width="2" height="100"/><rect x="13.8" y="0" width="2" height="100"/><rect x="18.4" y="0" width="2" height="100"/><rect x="23.0" y="0" width="2" height="100"/><rect x="27.6" y="0" width="2" height="100"/><rect x="32.2" y="0" width="2" height="100"/><rect x="36.8" y="0" width="2" height="100"/><rect x="41.4" y="0" width="2" height="100"/><rect x="46.0" y="0" width="2" height="100"/><rect x="50.6" y="0" width="2" height="100"/><rect x="55.2" y="0" width="2" height="100"/><rect x="59.8" y="0" width="2" height="100"/><rect x="64.4" y="0" width="2" height="100"/><rect x="69.0" y="0" width="2" height="100"/><rect x="73.6" y="0" width="2" height="100"/><rect x="78.2" y="0" width="2" height="100"/><rect x="82.8" y="0" width="2" height="100"/><rect x="87.4" y="0" width="2" height="100"/><rect x="92.0" y="0" width="2" height="100"/><rect x="96.6" y="0" width="2" height="100"/></g></g></svg></span>
     </header>
-    <div class="rows">
+    <div class="rows" id="grid">
       <article class="row l end" style="--c:#6ac4f5;--gap:6;--ink:-0.32;--tx:46.56">
         <div class="slot" style="--s:#ffb6d5;--px:8.6;--py:3.6;--r:1.5"><a class="print" href="gaze24.html" tabindex="-1" aria-hidden="true" draggable="false"><img src="assets/img/etchings/gaze24-s.webp" srcset="assets/img/etchings/gaze24-s.webp 700w, assets/img/etchings/gaze24.webp 1400w" sizes="(max-width: 760px) 80vw, 34vw" width="1400" height="2022" alt="" draggable="false" loading="lazy"></a></div>
         <a class="snap" href="gaze24.html" tabindex="-1" aria-hidden="true" draggable="false" style="--x:36.16;--y:4.9;--w:19.4;--ar:1.000;--r:-6deg"><img src="assets/img/heroes/gaze24.webp" width="1080" height="1080" alt="" draggable="false" loading="lazy"></a>
@@ -243,6 +247,7 @@
       <li><a href="Patrick_Feeney_Resume.pdf">Résumé (PDF)</a></li>
     </ul>
   </footer>
-  <script src="assets/js/home.js?v=77fa1175"></script>
+  <script src="assets/js/home.js?v=c4c7506e"></script>
+  <script src="assets/js/cv.js?v=8729421f"></script>
 </body>
 </html>

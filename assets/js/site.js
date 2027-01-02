@@ -33,14 +33,14 @@
     const read = () => { due = 0; const now = hops.map(colour); hops.forEach((a, i) => { if (a.style.getPropertyValue('--behind') !== now[i]) a.style.setProperty('--behind', now[i]); }); };
     const soon = () => { due ||= requestAnimationFrame(read); };
     addEventListener('scroll', soon, { passive: true });
-    new ResizeObserver(soon).observe(document.body);   // the page also moves when Process opens or the window changes
+    new ResizeObserver(soon).observe(document.body);   // the page also moves when the window changes
   }
 
   // Picture viewer
   const view = document.createElement('dialog');
-  view.className = 'viewer';
-  view.innerHTML = '<img alt="">';
-  view.addEventListener('click', () => view.close());
+  view.className = 'viewer'; view.tabIndex = -1;
+  view.innerHTML = '<img alt=""><button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2L22 22M22 2L2 22"/></svg></button>';
+  view.addEventListener('click', () => view.close());   // anywhere, the X included
   document.body.append(view);
   const open = (img, mate) => {               // mate: the facing page, when a spread is asked for
     view.classList.toggle('pair', !!mate); view.querySelector('.mate')?.remove();
@@ -51,7 +51,7 @@
     // shown as large as the window allows, but never past 120% of the original
     const n = +img.getAttribute('width'), h = +img.getAttribute('height');
     big.style.cssText = mate ? '' : `max-width: calc(${n * 1.2}px + 120px); max-height: calc(${h * 1.2}px + 120px); position: absolute; inset: 0; margin: auto`;
-    view.showModal();
+    view.showModal(); view.focus();   // or the X would be ringed from the start
   };
   const button = (el, img) => {   // anything that opens a picture can also be reached and pressed from the keyboard
     el.tabIndex = 0; el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Enlarge picture: ' + img.alt);
@@ -74,30 +74,6 @@
     };
     names.forEach(b => { b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(b); }); b.addEventListener('focus', () => show(b)); b.addEventListener('click', () => show(b)); });
     card.addEventListener('click', () => card.classList.toggle('over'));
-  }
-
-  // The process section stays closed until its band is pressed. It is a plain <details>, so it also works without this; here it slides.
-  const bench = document.getElementById('process');
-  if (bench) {
-    const bar = bench.querySelector('summary');
-    let slide = null;
-    const turn = on => {
-      const from = bench.offsetHeight, shut = bar.offsetHeight;
-      slide?.cancel();
-      bench.classList.toggle('on', on); bench.classList.toggle('dealing', on && !bench.open);
-      bench.open = true;
-      if (still) { bench.open = on; return; }
-      // only the part on screen needs to move: everything past the bottom of the window can jump
-      const shown = Math.min(bench.offsetHeight, Math.max(shut, innerHeight - bench.getBoundingClientRect().top));
-      slide = bench.animate({ height: [Math.min(from, shown) + 'px', (on ? shown : shut) + 'px'] }, { duration: on ? 650 : 450, easing: 'cubic-bezier(.4, 0, .1, 1)' });
-      slide.onfinish = () => { slide = null; bench.open = on; };
-    };
-    bar.addEventListener('click', e => { e.preventDefault(); turn(!bench.classList.contains('on')); });
-    bench.addEventListener('toggle', () => { if (!slide) bench.classList.toggle('on', bench.open); });   // opened by the browser itself, to show a word searched for
-    const asked = () => { if (location.hash === '#process') { bench.open = true; bench.classList.add('on'); bench.scrollIntoView(); } };   // old links lead straight here
-    asked(); addEventListener('hashchange', asked);
-    // its first pictures are fetched just before the band comes into view, so they are there when it opens
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); [...bench.querySelectorAll('img')].slice(0, 6).forEach(i => { i.loading = 'eager'; }); } }, { rootMargin: '600px 0px' }).observe(bar);
   }
 
   // Process bench: every scrap can be picked up and moved. A click without a drag enlarges it.
